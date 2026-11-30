@@ -184,6 +184,186 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
 .layer-body p { max-width: 70ch; }
 .data { padding-top: clamp(64px, 10vh, 112px); display: grid; gap: 16px; }
 
+/* ======================================================================================================
+   Five ways the next year could go: the reader picks one of the five cases; six steps tell what the studies say would have
+   to happen for it to come true, and the weekday tracker marks what has. Was its own page (reports-nvidia.html) until
+   30 November 2026. Every rule here is scoped to .five, because the section keeps the class names it had there. */
+:root {  
+  /* the five cases, bull to bear: two teals, a neutral middle, amber, red */
+  --k-sb: #0B6E62; --k-b: #3F9A8E; --k-base: #5E6B75; --k-be: #B4690E; --k-sbe: #B8374A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --k-sb: #46C7B5; --k-b: #8FD3C8; --k-base: #9AA7AF; --k-be: #E5A04A; --k-sbe: #E8667A; } }
+:root[data-theme="dark"] { --k-sb: #46C7B5; --k-b: #8FD3C8; --k-base: #9AA7AF; --k-be: #E5A04A; --k-sbe: #E8667A; }
+.five { padding-top: clamp(64px, 10vh, 112px); scroll-margin-top: 72px; }
+.five-head { display: grid; gap: 20px; }
+.five-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; max-width: 26ch; }
+.five #pick, .five #track, .five #all, .five #math { scroll-margin-top: 72px; }
+/* this page's .score is a grid; in the signs table it is a row */
+.five tr.score { display: table-row; }
+.five .answer { font-family: var(--font-title); font-size: clamp(1.2rem, 2.1vw, 1.6rem); line-height: 1.32; max-width: 44ch; margin: 0; }
+.five .now { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; max-width: 64rem; }
+@media (max-width: 760px) {
+  .five .now { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.five .now div { background: var(--surface); color: var(--ink); padding: 12px 14px; display: grid; gap: 2px; align-content: start; }
+.five .now b { font-family: var(--font-title); font-weight: 400; font-size: 1.7rem; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.five .now span { font-family: var(--font-label); font-size: .82rem; color: var(--muted); line-height: 1.35; }
+/* ---------- the five cases ---------- */
+.five .pick-head { padding-top: 40px; display: grid; gap: 6px; }
+.five .pick-head h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 700; }
+.five .pick-head p { margin: 0; color: var(--muted); max-width: 60ch; }
+.five .cases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+@media (max-width: 1000px) {
+  .five .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .five .cases { grid-template-columns: minmax(0, 1fr); }
+}
+.five .case { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 6px; align-content: start; padding: 14px 16px 16px; border-radius: 14px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-top: 5px solid var(--k); transition: border-color .15s, background-color .15s, transform .15s; }
+.five .case:hover { border-color: var(--k); }
+.five .case:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.five .case[aria-checked="true"] { border-color: var(--k); background: color-mix(in srgb, var(--k) 9%, var(--surface)); }
+.five .case b { font-family: var(--font-display); font-weight: 800; font-size: 1.08rem; }
+.five .case .cond { font-size: .88rem; color: var(--muted); line-height: 1.35; }
+.five .case .px { font-family: var(--font-title); font-size: 1.7rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.five .case .px small { font-family: var(--font-label); font-size: .84rem; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+.five .case .pr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; font-family: var(--font-label); font-size: .8rem; color: var(--muted); }
+.five .case .pr i { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.five .case .pr i::after { content: ""; display: block; height: 100%; width: var(--p); background: var(--k); }
+/* ---------- the story: board pinned left, steps scroll right ---------- */
+.five .story { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 28px; }
+.five .stage { position: sticky; top: 64px; align-self: start; max-height: calc(100svh - 72px); overflow: auto; display: grid; gap: 10px; padding: 8px 0 12px; min-width: 0; scrollbar-width: thin; }
+.five .panel { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+.five .panel h3 { font-family: var(--font-display); font-weight: 700; font-size: .98rem; margin: 0 0 2px; }
+/* site.css gives .sub a 40px top pad and grid gap; panels need a plain one-line subtitle */
+.five .panel .sub { display: block; padding: 0; font-size: .84rem; color: var(--muted); margin: 0 0 6px; }
+.five #path svg { display: block; width: 100%; height: auto; font-family: var(--font-display); overflow: visible; }
+.five #path .grid { stroke: var(--line); stroke-width: 1; }
+.five #path .base { stroke: var(--line-strong); stroke-width: 1; }
+.five #path .ax { fill: var(--muted); font-size: 12px; font-family: var(--font-mono); }
+.five #path .ref { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 2 4; }
+.five #path .reflab { fill: var(--muted); font-size: 12px; font-family: var(--font-label); }
+.five #path .hist { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.five #path .band { fill: var(--accent-soft); opacity: .7; }
+.five #path .bandlab { fill: var(--accent); font-size: 12px; font-family: var(--font-label); font-weight: 600; }
+.five #path .fut { fill: none; stroke-linecap: round; transition: opacity .3s; }
+.five #path .fut.other { stroke: var(--line-strong); stroke-width: 1.4; stroke-dasharray: 3 5; opacity: .6; }
+.five #path .fut.cmp { stroke-width: 2.2; stroke-dasharray: 6 4; }
+.five #path .fut.sel { stroke-width: 3.2; }
+.five #path .end { stroke: var(--surface); stroke-width: 2; }
+.five #path .endlab { font-size: 12.5px; font-weight: 700; }
+/* the metric charts: one per unit, grouped so metrics that share an axis sit together */
+.five .lgd { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 8px; font-family: var(--font-display); font-size: .84rem; }
+.five .lgd span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.five .lgd span.sel { color: var(--ink); font-weight: 700; }
+.five .lgd i { width: 11px; height: 11px; border-radius: 3px; background: var(--k); }
+.five .mcharts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 16px; }
+.five #mcharts { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px 14px; }
+.five .mc { grid-column: span var(--sp); min-width: 0; }
+.five .mc .mct { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0 2px; font-family: var(--font-display); font-weight: 700; font-size: .86rem; line-height: 1.3; }
+.five .mc .mct span { font-family: var(--font-label); font-weight: 500; color: var(--muted); margin-left: 4px; }
+.five .mc svg { display: block; width: 100%; height: auto; font-family: var(--font-display); overflow: visible; }
+.five .mc .grid { stroke: var(--line); stroke-width: 1; }
+.five .mc .zero { stroke: var(--line-strong); stroke-width: 1.2; }
+.five .mc .ax { fill: var(--muted); font-size: 12px; font-family: var(--font-mono); }
+.five .mc .ml { fill: var(--muted); font-size: 12px; font-family: var(--font-label); }
+.five .mc .ml.hot { fill: var(--ink); font-weight: 700; }
+.five .mc .hb { fill: var(--accent-soft); }
+.five .mc .vl { fill: var(--ink); font-size: 12px; font-weight: 700; font-family: var(--font-display); }
+.five .mc .ref { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.five .mc .reflab { fill: var(--muted); font-size: 12px; font-family: var(--font-label); }
+.five .mc .bar.sel { stroke: var(--ink); stroke-width: 1.5; }
+.five .mc .bar.cmp { opacity: .8; }
+.five .mc .hit { fill: transparent; }
+.five .mc .hit:hover { fill: var(--ink); fill-opacity: .06; }
+.five .mcharts.all .mc { grid-column: span var(--spa, var(--sp)); }
+@media (max-width: 760px) {
+  .five .mcharts.all { grid-template-columns: minmax(0, 1fr); }
+  .five .mcharts.all .mc { grid-column: auto; }
+}
+.five .cmp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-family: var(--font-label); font-size: .82rem; color: var(--muted); }
+.five .cmp button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); font-family: var(--font-display); font-weight: 600; font-size: .82rem; color: var(--ink); transition: border-color .15s, background-color .15s; }
+.five .cmp button i { width: 9px; height: 9px; border-radius: 50%; background: var(--k); }
+.five .cmp button:hover { border-color: var(--k); }
+.five .cmp button[aria-pressed="true"] { border-color: var(--k); background: color-mix(in srgb, var(--k) 14%, var(--surface)); }
+.five .cmp button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .five .cmp button { min-height: 44px; }
+}
+.five .steps { display: grid; }
+.five .step { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; gap: 12px; max-width: 30rem; opacity: .25; transition: opacity .4s; }
+.five .step.on { opacity: 1; }
+.five .step h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 700; line-height: 1.12; }
+.five .step .when { font-family: var(--font-label); font-size: .86rem; color: var(--muted); margin: -4px 0 0; }
+.five .step .ctx { font-size: .94rem; color: var(--muted); margin: 0; }
+.five .step .who { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: .9rem; margin: 4px 0 -4px; }
+.five .step .who i { width: 11px; height: 11px; border-radius: 3px; background: var(--k); }
+.five .step .txt { font-family: var(--font-title); font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.4; margin: 0; transition: opacity .25s; }
+.five .step .txt.swap { opacity: 0; }
+.five .step .mets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.five .step .mets li { font-family: var(--font-label); font-size: .84rem; background: var(--surface-2); border-radius: 8px; padding: 4px 9px; }
+.five .step .mets b { font-family: var(--font-mono); font-weight: 500; }
+.five .step .sig { font-size: .9rem; margin: 0; }
+.five .step .sig b { font-family: var(--font-display); }
+.five .step .also { font-size: .88rem; color: var(--muted); margin: 0; }
+.five .step .also span { color: var(--ink); }
+@media (max-width: 899px) {
+  .five .story { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .five .stage { top: 56px; z-index: 5; background: var(--bg); padding: 6px 0 8px; border-bottom: 1px solid var(--line); max-height: none; overflow: visible; }
+  .five .stage .panel.tbl { display: none; }
+  .five .step { min-height: 72vh; justify-content: flex-start; padding-top: 28px; }
+}
+/* ---------- after the story ---------- */
+.five .after { padding-top: 72px; display: grid; gap: 16px; }
+.five .after h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; }
+.five .after > p { max-width: 68ch; margin: 0; }
+.five .tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.five .tw table { border-collapse: collapse; width: 100%; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.five .tw th, .five .tw td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.five .tw tr:last-child td { border-bottom: 0; }
+.five .tw th:first-child, .five .tw td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); font-family: var(--font-label); }
+.five .tw thead th { background: var(--surface-2); font-family: var(--font-display); font-weight: 700; }
+.five .tw thead th i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--k); }
+.five .tw td { font-family: var(--font-mono); font-size: .84rem; }
+.five .src { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); line-height: 1.5; max-width: 90ch; margin: 0; }
+.five .two-t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) {
+  .five .two-t { grid-template-columns: minmax(0, 1fr); }
+}
+.five .tw caption { caption-side: top; text-align: left; padding: 10px 12px 6px; font-family: var(--font-display); font-weight: 700; font-size: .92rem; }
+.five .tw tr.sum td { font-weight: 700; color: var(--ink); background: var(--accent-soft); }
+.five .pts { margin: 0; padding-left: 1.2em; display: grid; gap: .5em; max-width: 72ch; }
+/* the tracker: marks on the frozen cases, filled in by the weekday task */
+.five .after .panel { display: grid; gap: 8px; }
+.five .after .panel h3 { margin: 0; }
+.five .trl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.five .trl li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 4px 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .92rem; line-height: 1.45; }
+.five .trl li:last-child { border-bottom: 0; }
+.five .trl li > span:first-child { font-family: var(--font-mono); font-size: .82rem; color: var(--muted); }
+.five .trl li.empty { grid-template-columns: minmax(0, 1fr); color: var(--muted); }
+.five .trl small { display: block; color: var(--muted); font-size: .84rem; }
+.five .st { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-label); font-size: .8rem; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.five .st i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.five .st.seen { background: color-mix(in srgb, var(--k) 16%, var(--surface)); color: var(--ink); }
+.five .st.seen i { background: var(--k); }
+.five .st.not-seen { color: var(--con-ink); background: var(--con-soft); }
+.five .st.partial { color: var(--mis-ink); background: var(--mis-soft); }
+.five .st.right { color: var(--accent); background: var(--accent-soft); }
+.five .st.wrong { color: var(--con-ink); background: var(--con-soft); }
+.five #trSig td { white-space: normal; text-align: left; vertical-align: top; font-family: var(--font-body); font-size: .84rem; min-width: 9.5rem; }
+.five #trSig td:first-child { font-family: var(--font-display); font-weight: 600; min-width: 11rem; }
+.five #trSig small { display: block; font-family: var(--font-label); font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; }
+.five #trSig td .st { margin-bottom: 4px; }
+.five #trSig tr.score td { font-family: var(--font-label); background: var(--surface-2); }
+.five #trAct td { white-space: normal; text-align: left; font-family: var(--font-body); font-size: .86rem; }
+.five #trAct td:first-child { font-family: var(--font-display); font-weight: 600; }
+.five #trAct small { display: block; color: var(--muted); font-family: var(--font-label); font-size: .8rem; }
+@media (max-width: 560px) {
+  .five .trl li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .five .step, .five .step .txt { transition: none; }
+}
+
 #tip { position: fixed; z-index: 50; left: 0; top: 0; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-size: .84rem; line-height: 1.35; padding: 8px 11px; border-radius: 8px; max-width: 19rem; }
 #tip b { font-weight: 700; display: block; }
 #tip span { display: flex; gap: 8px; align-items: center; }
@@ -213,9 +393,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
         <a class="site-sub" href="ecosystem.html">AI safety landscape</a>
         <a class="site-sub" href="hyperscale.html">Hyperscalers</a>
         <a href="experiments.html" aria-current="page">Experiments</a>
-        <span class="site-grp">Reports</span>
-        <a class="site-sub" href="reports.html">AI safety advice</a>
-        <a class="site-sub" href="reports-nvidia.html">NVIDIA scenarios</a>
+        <a href="reports.html">Reports</a>
         <a href="timelines.html">Timelines</a>
       </nav>
     </div>
@@ -244,7 +422,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
         <div><span>Share price, 12 months</span><b>Wide</b><small>Flat in the base case; $46 to $266 across cases</small></div>
       </div>
       <p class="meta">The valuation work is priced at the studies’ 20 November intraday reference of about $127; the stock closed that day at $125.53, 1.3% lower, which moves the implied long-run cash flow by about $4B. Built from NVIDIA’s filings and three desk reviews dated 20 and 21 November: a twelve-quarter due diligence review, a breakpoint study and a risk review. Where they disagree, the reconciliation below says which figure is used. Analysis, not investment advice.</p>
-      <p class="meta">A shorter version, case by case: <a href="reports-nvidia.html">Report: five ways NVIDIA’s next year could go</a>.</p>
+      <p class="meta">Short of time? Go to <a href="#five">five ways the next year could go</a>, case by case, and <a href="#track">what has happened since 20 November</a>.</p>
       <nav class="jump" aria-label="Questions in this report">
         <a class="chip" href="#q-what">What happened</a>
         <a class="chip" href="#q-sound">Is the accounting sound</a>
@@ -253,6 +431,8 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
         <a class="chip" href="#q-price">What the price assumes</a>
         <a class="chip" href="#q-break">What breaks it</a>
         <a class="chip" href="#q-likely">What is likely</a>
+        <a class="chip" href="#five">Five ways it could go</a>
+        <a class="chip" href="#track">Since 20 November</a>
         <a class="chip" href="#q-watch">What to watch</a>
         <a class="chip" href="#q-disagree">Where sources disagree</a>
       </nav>
@@ -461,6 +641,82 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
         <li><b>24 months:</b> FY2029 decides. Revenue above about $600B makes today’s price look cheap; below about $420B, expensive.</li>
       </ul>
     </section>
+
+    <!-- ============ FIVE CASES, STEP BY STEP ============ -->
+    <div class="five" id="five">
+    <section class="five-head">
+      <h2>Five ways NVIDIA’s next year could go</h2>
+      <p class="answer">The business has never been stronger, yet the stock has halved and already prices a peak next year. Which case comes true turns on 2027 AI budgets, financing, and whether investors trust the numbers again.</p>
+      <div class="now" aria-label="Where NVIDIA stands">
+        <div><b>$125.53</b><span>20 November close, down 47.5% from the $239.24 record</span></div>
+        <div><b>~8x</b><span>FY28 consensus earnings; the S&amp;P 500 trades at 18x</span></div>
+        <div><b>$136</b><span>the studies’ probability-weighted 12-month value, 8% above the close</span></div>
+        <div><b>$46 to $266</b><span>range across the five cases</span></div>
+      </div>
+    </section>
+
+    <section class="pick-head" id="pick">
+      <h2>Pick a case to follow</h2>
+      <p>Each runs through the same six steps and the same metrics. Probabilities are the studies’ judgement, not statistics.</p>
+      <div class="cases" id="cases" role="radiogroup" aria-label="The five cases"></div>
+    </section>
+
+    <section class="story" id="story" aria-label="The selected case, step by step">
+      <div class="stage">
+        <div class="panel">
+          <h3 id="pathTitle">Where the price could be in November 2027</h3>
+          <p class="sub">Daily closes, then a straight line to each case’s end point. Not a forecast path.</p>
+          <div id="path" role="img" aria-label="Chart of NVIDIA's share price since October 2026 and lines from the 20 November close to each case's value in November 2027."></div>
+        </div>
+        <div class="panel tbl">
+          <h3>The same metrics for every case</h3>
+          <p class="sub">Fixed scales, so added cases line up. Shaded: what the current step depends on.</p>
+          <div class="lgd" id="lg"></div>
+          <div class="mcharts" id="mcharts"></div>
+          <div class="cmp" id="cmp" role="group" aria-label="Compare with other cases"></div>
+        </div>
+      </div>
+      <div class="steps" id="steps"></div>
+    </section>
+
+    <section class="after" id="track">
+      <h2>Since 20 November: what has happened</h2>
+      <p class="answer" id="trAnswer"></p>
+      <p class="src" id="trMeta"></p>
+      <div class="panel">
+        <h3>Early signs, by step and case</h3>
+        <p class="sub">The early signs from the six steps above, marked as they appear. The cases and their figures never change; only these marks do.</p>
+        <div class="tw"><table id="trSig"></table></div>
+      </div>
+      <div class="two-t">
+        <div class="panel"><h3>Checkpoints</h3><ul class="trl" id="trCheck"></ul></div>
+        <div class="panel"><h3>Expected against actual</h3><div class="tw"><table id="trAct"></table></div></div>
+      </div>
+      <div class="panel"><h3>What the cases got right and wrong</h3><ul class="trl" id="trLessons"></ul></div>
+      <div class="panel"><h3>News log</h3><ul class="trl" id="trNews"></ul></div>
+    </section>
+
+    <section class="after" id="all">
+      <h2>All five, side by side</h2>
+      <div class="panel">
+        <div class="lgd" id="lgAll"></div>
+        <div class="mcharts all" id="mchartsAll"></div>
+      </div>
+      <div class="tw"><table id="allTbl"></table></div>
+    </section>
+
+    <section class="after" id="math">
+      <h2>How the weighted value is worked out</h2>
+      <p>The probabilities are the studies’ judgement, not a statistical estimate: each study assigns a weight to each case so that the five add up to 100%. The weighted value multiplies each case’s price by its weight and adds the results.</p>
+      <div class="two-t">
+        <div class="tw"><table id="mathA"></table></div>
+        <div class="tw"><table id="mathB"></table></div>
+      </div>
+      <ul class="pts" id="mathNotes"></ul>
+      <p class="src">Cases, probabilities and figures from the breakpoint study of 20 November 2026; risk review prices from the forensic and investment risk review of the same day. The studies priced at about $127; changes here are against the $125.53 close. FY27 revenue is taken as about $424B (nine months reported plus the $130B Q4 guide). Analysis, not investment advice.</p>
+      <p>The evidence behind every number is on this page: the <a href="#q-promises">commitments</a>, the <a href="#q-sound">accounting issues</a> and <a href="#q-disagree">where the sources disagree</a>.</p>
+    </section>
+    </div>
 
     <!-- ============ 8 WATCH ============ -->
     <section class="qs" id="q-watch">
@@ -887,6 +1143,403 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
   $("#tEarn").innerHTML = tbl([["Revenue", D.rev], ["Gross profit", D.gp], ["Net income", D.ni], ["Operating cash flow", D.cfo], ["Gross margin, %", pct(D.gp, D.rev), v => v.toFixed(1)], ["Cash ÷ net income, %", pct(D.cfo, D.ni), v => v.toFixed(1)]]);
   $("#tWc").innerHTML = tbl([["Receivables, net", D.ar], ["Inventories", D.inv], ["Accounts payable", D.ap], ["Days to collect", D.dso, v => v.toFixed(1)], ["Days in inventory", D.dio, v => v.toFixed(1)], ["Cash conversion cycle, days", D.ccc, v => v.toFixed(1)]]);
   $("#tLev").innerHTML = tbl([["Funded debt", D.debt], ["Shareholder equity", D.eq], ["Trailing operating EBITDA", D.ebitda], ["Guarantee caps disclosed", D.guar.map((v, i) => i < 7 ? null : v)]]);
+})();
+</script>
+<!-- five ways the next year could go, and the tracker -->
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const NOW = 125.53, FY27 = 424;
+
+  /* ---------- the five cases: one record each, the same fields for all ---------- */
+  const CASES = [
+    { id: "strong-bull", k: "--k-sb", name: "Strong bull", cond: "AI monetisation accelerates", p: 10, fy28: 780, gm: 73, fy29: 936, g29: 20, eps: 22.20, fcf: 453, loss: 0, lossT: "None", pe: 12, pet: "12x", price: 266, rr: 240, rrT: "$20.00 at 12x" },
+    { id: "bull", k: "--k-b", name: "Bull", cond: "Demand holds through FY29", p: 25, fy28: 740, gm: 72.5, fy29: 777, g29: 5, eps: 18.00, fcf: 367, loss: 0, lossT: "None", pe: 10, pet: "10x", price: 180, rr: 180, rrT: "$18.00 at 10x" },
+    { id: "base", k: "--k-base", name: "Base", cond: "Peak, then a gentle step down", p: 35, fy28: 680, gm: 71, fy29: 612, g29: -10, eps: 13.67, fcf: 279, loss: 5, lossT: "Minor", pe: 9, pet: "9x", price: 123, rr: 133, rrT: "$16.61 at 8x" },
+    { id: "bear", k: "--k-be", name: "Bear", cond: "Spending slows, margins slip", p: 20, fy28: 600, gm: 68, fy29: 420, g29: -30, eps: 8.46, fcf: 173, loss: 25, lossT: "~$25B", pe: 10, pet: "10x", price: 84, rr: 91, rrT: "$13.00 at 7x" },
+    { id: "severe-bear", k: "--k-sbe", name: "Severe bear", cond: "Financing stress, customer failures", p: 10, fy28: 520, gm: 62, fy29: 260, g29: -50, eps: 4.10, fcf: 84, loss: 90, lossT: "~$90B", pe: 12, pet: "12x trough", price: 46, rr: 54, rrT: "$9.00 at 6x" }
+  ];
+  const byId = Object.fromEntries(CASES.map(c => [c.id, c]));
+  const pct = v => (v >= 0 ? "+" : "−") + Math.abs(Math.round(v)) + "%";
+  const chg = c => (c.price / NOW - 1) * 100;
+
+  /* ---------- the thirteen metrics ---------- */
+  const M = [
+    { k: "p", t: "Probability", v: c => c.p, f: c => c.p + "%", bar: true },
+    { k: "fy28", t: "FY28 revenue", v: c => c.fy28, f: c => "$" + c.fy28 + "B", bar: true },
+    { k: "g28", t: "FY28 growth", f: c => pct((c.fy28 / FY27 - 1) * 100) },
+    { k: "gm", t: "Gross margin", f: c => c.gm + "%" },
+    { k: "fy29", t: "FY29 revenue", v: c => c.fy29, f: c => "$" + c.fy29 + "B", bar: true },
+    { k: "g29", t: "FY29 change", f: c => pct(c.g29) },
+    { k: "eps", t: "FY29 earnings a share", v: c => c.eps, f: c => "$" + c.eps.toFixed(2), bar: true },
+    { k: "fcf", t: "FY29 free cash flow", v: c => c.fcf, f: c => "~$" + c.fcf + "B", bar: true },
+    { k: "loss", t: "Commitment losses", v: c => c.loss, f: c => c.lossT, bar: true },
+    { k: "pe", t: "Multiple on FY29 earnings", f: c => c.pet },
+    { k: "price", t: "Price, November 2027", v: c => c.price, f: c => "$" + c.price, bar: true },
+    { k: "chg", t: "Against $125.53", f: c => pct(chg(c)) },
+    { k: "rr", t: "Risk review price", v: c => c.rr, f: c => "$" + c.rr, bar: true }
+  ];
+  const MAX = Object.fromEntries(M.filter(m => m.bar).map(m => [m.k, Math.max(...CASES.map(m.v))]));
+
+  /* ---------- six steps; each case's text is what the studies say must happen ---------- */
+  const STEPS = [
+    { id: "s1", h: "Does the next quarter clear the air?", when: "December 2026 to February 2027", hot: ["p"], band: ["2026-12-01", "2027-02-28"],
+      ctx: "The full Q3 10-Q is due by 4 December. Then come the SEC inquiry’s scope, the CEO search, and the Q4 report in late February against a $130B guide at a 71 to 72% gross margin.",
+      mets: c => [],
+      t: { "strong-bull": "The 10-Q adds nothing alarming, the SEC matter stays narrow and a credible permanent CEO is named. Q4 beats $130B at a gross margin of 72% or more, and customers start paying faster.",
+           "bull": "Q4 lands at or above $130B with a gross margin of 72% or more. A credible permanent CEO is named and the SEC matter stays narrow. Confidence starts to come back.",
+           "base": "Q4 comes in line. The SEC inquiry and the CEO search drag on without escalating, and NVIDIA’s first words on FY29 are cautious. The stock swings between about $100 and $160.",
+           "bear": "Q4 is in line, but the gross margin guide slips below 70% and inventory grows faster than revenue for a second quarter. Customers still take more than 65 days to pay.",
+           "severe-bear": "The SEC inquiry escalates: a Wells notice or subpoena is disclosed and a restatement becomes possible. Collections slip past 75 days, or a bad-debt charge appears." },
+      sig: { "strong-bull": "days to collect back below 55", "bull": "Q4 gross margin at 72% or more", "base": "Q4 revenue within $126B to $134B", "bear": "a gross margin guide below 70%", "severe-bear": "a Wells notice, subpoena or restatement" } },
+    { id: "s2", h: "Do the big buyers keep spending in 2027?", when: "January to February 2027 budgets", hot: ["fy29", "g29"], band: ["2027-01-15", "2027-02-28"],
+      ctx: "Alphabet, Amazon, Meta, Microsoft and Oracle guided $242B to $270B for Q4 2026 and promised significant increases for 2027. They buy 56% of NVIDIA’s data center chips, and several are projected to be cash-negative in 2027.",
+      mets: c => [],
+      t: { "strong-bull": "The hyperscalers raise their 2027 budgets again and GPU rental prices rise. Demand outruns supply into FY29.",
+           "bull": "All five keep the 2027 increases they promised, borrowing where needed, and investors accept the debt.",
+           "base": "Budgets still grow, but more slowly, while Google TPUs, Amazon Trainium and Broadcom-built chips keep taking share.",
+           "bear": "One hyperscaler, or Oracle, cuts its 2027 budget. One top-five cut matters more than every NVIDIA financing loop combined.",
+           "severe-bear": "Two or more of the top five cut. With several already cash-negative, debt markets stop funding the gap." },
+      sig: { "strong-bull": "2027 guidance raised again", "bull": "no top-five buyer flat on 2027", "base": "custom chips past about 28% of AI servers", "bear": "any top-five buyer flat or down", "severe-bear": "two or more cuts" } },
+    { id: "s3", h: "Do the AI labs and neoclouds stay financed?", when: "Through 2027", hot: ["loss"], band: ["2026-12-01", "2027-11-20"],
+      ctx: "NVIDIA holds $109.7B of stakes, backs $32B of neocloud capacity and guarantees up to $105B of OpenAI’s Ohio leases from FY29. OpenAI expects to burn about $57B in 2027.",
+      mets: c => [["Commitment losses", c.lossT]],
+      t: { "strong-bull": "OpenAI and Anthropic beat their revenue plans and neoclouds refinance at tighter spreads. NVIDIA’s stakes gain value and no backstop is used.",
+           "bull": "Funding continues on normal terms. The backstops go unused and the Ohio guarantee is never tested.",
+           "base": "Money keeps coming, at a higher price. NVIDIA is far more selective with financing deals, as it said on 17 November, and losses stay minor.",
+           "bear": "Neocloud refinancing stalls as GPU rental prices fall. Orders slip and backstops come into play: about $25B of losses on commitments.",
+           "severe-bear": "OpenAI or a large neocloud misses payments or raises money on distressed terms. Guarantees are called and stakes written down: about $90B of losses, hitting demand, the stake and sentiment at once." },
+      sig: { "strong-bull": "lab revenue ahead of plan", "bull": "neocloud debt at steady spreads", "base": "backstops keep shrinking from $32B", "bear": "debt raised at wider spreads", "severe-bear": "a distressed raise or covenant breach" } },
+    { id: "s4", h: "What does FY28 deliver?", when: "February 2027 to January 2028", hot: ["fy28", "g28", "gm"], band: ["2027-02-01", "2027-11-20"],
+      ctx: "Analysts expect $709B to $726B; management’s outlook is about $740B. $203B of supply purchases fall due in the year, about all its expected cost of goods.",
+      mets: c => [["FY28 revenue", "$" + c.fy28 + "B"], ["Growth", pct((c.fy28 / FY27 - 1) * 100)], ["Gross margin", c.gm + "%"]],
+      t: { "strong-bull": "$780B, up 84% and above management’s outlook, at a 73% gross margin. Every dollar of supply bought for the year is used.",
+           "bull": "$740B, management’s ~75% growth, with gross margin back at 72.5% as contracted price rises take effect.",
+           "base": "$680B, up 60%: a record year that still misses consensus by about 5%. Gross margin settles at 71%.",
+           "bear": "$600B, up 42% but about 15% below consensus, and gross margin falls to 68% as custom chips force price cuts. That is close to the studies’ −30% combination.",
+           "severe-bear": "$520B, up 23%, at a 62% gross margin. The $203B of supply due in the year exceeds what sales use, and memory contracts become losses." },
+      sig: { "strong-bull": "quarterly beats that keep growing", "bull": "guides at or above consensus", "base": "in-line guides", "bear": "a guide below consensus", "severe-bear": "write-downs of commitments or inventory" } },
+    { id: "s5", h: "Is FY28 the peak?", when: "FY29 outlook, priced by late 2027", hot: ["fy29", "g29", "eps", "fcf"], band: ["2027-08-15", "2027-11-20"],
+      ctx: "Today’s price assumes FY28 is the peak and long-run free cash flow settles near $240B a year. FY29 revenue above about $600B makes today’s price look cheap; below about $420B, expensive.",
+      mets: c => [["FY29 revenue", "$" + c.fy29 + "B, " + pct(c.g29)], ["Earnings a share", "$" + c.eps.toFixed(2)], ["Free cash flow", "~$" + c.fcf + "B"]],
+      t: { "strong-bull": "No. FY29 grows another 20% to $936B, and free cash flow reaches about $453B, nearly twice what today’s price assumes.",
+           "bull": "Only just: FY29 edges up 5% to $777B, with about $367B of free cash flow. The plateau investors fear turns out higher than they priced.",
+           "base": "Yes, gently: FY29 falls 10% to $612B and free cash flow to about $279B, close to what today’s price already assumes.",
+           "bear": "Yes, sharply: FY29 falls 30% to $420B and free cash flow to about $173B, below the $182B a year at which the studies say the thesis breaks.",
+           "severe-bear": "FY29 halves to $260B. Free cash flow of about $84B is below even this year’s level." },
+      sig: { "strong-bull": "a first FY29 outlook above FY28", "bull": "a flat FY29 outlook", "base": "a modest decline in the FY29 outlook", "bear": "hyperscaler 2028 plans cut", "severe-bear": "a FY29 outlook down by half" } },
+    { id: "s6", h: "What will investors pay?", when: "November 2027", hot: ["pe", "price", "chg", "rr"], band: ["2027-10-25", "2027-11-30"],
+      ctx: "Today the stock trades at about 8 times next year’s expected earnings, against 18 times for the S&P 500. A recovery needs confidence more than earnings.",
+      mets: c => [["Multiple", c.pet], ["Price", "$" + c.price + ", " + pct(chg(c))], ["Risk review", "$" + c.rr]],
+      t: { "strong-bull": "12 times FY29 earnings: about $266, more than double today and above the $239 record. It needs growth beyond FY28 and restored confidence; earnings alone are not enough.",
+           "bull": "10 times: about $180, up 43%. Confidence returns with a permanent CEO and a narrow SEC outcome.",
+           "base": "9 times: about $123, roughly where it is now. Analysts are about right on earnings, but the discount stays.",
+           "bear": "10 times lower earnings: about $84, down a third. Investors look through a weak year, but the earnings have gone.",
+           "severe-bear": "12 times depressed earnings, after about $90B of one-time losses: about $46, down nearly two thirds." },
+      sig: {} }
+  ];
+
+  /* ---------- state ---------- */
+  let sel = "base", cmp = new Set(["bull", "bear"]), active = 0;
+  try { const m = location.hash.match(/case=([a-z-]+)/); if (m && byId[m[1]]) sel = m[1]; } catch (e) {}
+
+  /* ---------- picker ---------- */
+  const casesEl = $("#cases");
+  casesEl.innerHTML = CASES.map(c => `<button class="case" type="button" role="radio" data-id="${c.id}" style="--k:var(${c.k});--p:${c.p * 2.5}%" aria-checked="false">
+      <b>${c.name}</b><span class="cond">${c.cond}</span>
+      <span class="px">$${c.price}<small>${pct(chg(c))}</small></span>
+      <span class="pr"><i></i>${c.p}% likely</span></button>`).join("");
+  casesEl.addEventListener("click", e => { const b = e.target.closest(".case"); if (b) choose(b.dataset.id, true); });
+  casesEl.addEventListener("keydown", e => {
+    if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) return;
+    e.preventDefault();
+    const i = CASES.findIndex(c => c.id === sel), n = (i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) + CASES.length) % CASES.length;
+    choose(CASES[n].id, false); casesEl.querySelector(`[data-id="${CASES[n].id}"]`).focus();
+  });
+
+  /* ---------- steps ---------- */
+  const stepsEl = $("#steps");
+  stepsEl.innerHTML = STEPS.map((s, i) => `<article class="step" data-i="${i}" id="${s.id}">
+      <h2>${s.h}</h2><p class="when">${s.when}</p>
+      <p class="ctx">${s.ctx}</p>
+      <p class="who"><i></i><span></span></p>
+      <p class="txt"></p>
+      <ul class="mets"></ul>
+      <p class="sig"></p>
+      <p class="also"></p>
+    </article>`).join("");
+
+  /* ---------- compare chips ---------- */
+  const cmpEl = $("#cmp");
+  cmpEl.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const id = b.dataset.id; cmp.has(id) ? cmp.delete(id) : cmp.add(id); render(false);
+  });
+
+  function choose(id, scroll) {
+    if (id === sel) { if (scroll) $("#story").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    sel = id; cmp.delete(id);
+    try { history.replaceState(null, "", "#case=" + id); } catch (e) {}
+    render(true);
+    if (scroll) $("#story").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const shown = () => [byId[sel], ...CASES.filter(c => cmp.has(c.id) && c.id !== sel)];
+
+  const stage = $(".five .stage");
+  function render(swap) {
+    const c = byId[sel], cols = shown();
+    casesEl.querySelectorAll(".case").forEach(b => { b.setAttribute("aria-checked", b.dataset.id === sel ? "true" : "false"); b.tabIndex = b.dataset.id === sel ? 0 : -1; });
+    $("#story").style.setProperty("--k", `var(${c.k})`);
+    // metric charts, in case order so a case keeps its place in every cluster
+    const ordered = CASES.filter(x => x.id === sel || cmp.has(x.id));
+    $("#lg").innerHTML = ordered.map(x => `<span class="${x.id === sel ? "sel" : ""}" style="--k:var(${x.k})"><i></i>${x.name}</span>`).join("");
+    cmpEl.innerHTML = `<span>Compare with</span>` + CASES.filter(x => x.id !== sel).map(x => `<button type="button" data-id="${x.id}" style="--k:var(${x.k})" aria-pressed="${cmp.has(x.id)}"><i></i>${x.name}</button>`).join("");
+    // steps
+    stepsEl.querySelectorAll(".step").forEach((el, i) => {
+      const s = STEPS[i], txt = el.querySelector(".txt");
+      const fill = () => {
+        txt.textContent = s.t[sel];
+        el.querySelector(".who span").textContent = "In the " + c.name.toLowerCase() + " case";
+        el.querySelector(".mets").innerHTML = s.mets(c).map(([k, v]) => `<li>${k} <b>${v}</b></li>`).join("");
+        el.querySelector(".sig").innerHTML = s.sig[sel] ? `<b>Early sign:</b> ${s.sig[sel]}.` : "";
+        const others = CASES.filter(x => cmp.has(x.id) && x.id !== sel);
+        el.querySelector(".also").innerHTML = others.length && s.mets(c).length ? others.map(x => `${x.name}: <span>${s.mets(x).map(([k, v]) => v).join(", ")}</span>`).join("; ") : "";
+        txt.classList.remove("swap");
+      };
+      if (swap && !matchMedia("(prefers-reduced-motion: reduce)").matches) { txt.classList.add("swap"); setTimeout(fill, 180); } else fill();
+    });
+    fitStage();
+    allTable();
+  }
+
+  /* ---------- the pinned stage fits one screen: chart heights shrink until nothing scrolls ---------- */
+  let fitK = 1;
+  function drawStage() {
+    drawMetrics($("#mcharts"), CASES.filter(x => x.id === sel || cmp.has(x.id)), STEPS[active].hot, true);
+    drawPath();
+  }
+  function fitStage() {
+    fitK = 1; drawStage();
+    if (innerWidth < 900) return;
+    for (let i = 0; i < 3; i++) {
+      const over = stage.scrollHeight - stage.clientHeight;
+      if (over <= 0 || fitK <= .5) break;
+      fitK = Math.max(.5, fitK - (over + 4) / 588);   // 588: price chart plus the two rows of metric charts at full height
+      drawStage();
+    }
+  }
+
+  /* ---------- the price chart ---------- */
+  const HIST = [["2026-10-01", 230.86], ["2026-10-02", 233.95], ["2026-10-05", 238.90], ["2026-10-06", 239.24], ["2026-10-07", 237.47], ["2026-10-08", 230.48], ["2026-10-09", 229.28],
+    ["2026-10-12", 226.32], ["2026-10-13", 228.52], ["2026-10-14", 221.30], ["2026-10-15", 217.23], ["2026-10-16", 214.13], ["2026-10-19", 217.09], ["2026-10-20", 216.47],
+    ["2026-10-21", 221.97], ["2026-10-22", 212.21], ["2026-10-23", 210.96], ["2026-10-26", 216.00], ["2026-10-27", 217.94], ["2026-10-28", 215.38], ["2026-10-29", 213.66],
+    ["2026-10-30", 204.64], ["2026-11-02", 202.06], ["2026-11-03", 206.69], ["2026-11-04", 200.13], ["2026-11-05", 181.60], ["2026-11-06", 186.64], ["2026-11-09", 178.67],
+    ["2026-11-10", 168.89], ["2026-11-11", 173.73], ["2026-11-12", 166.19], ["2026-11-13", 162.85], ["2026-11-16", 156.14], ["2026-11-17", 155.46], ["2026-11-18", 150.96],
+    ["2026-11-19", 145.98], ["2026-11-20", 125.53]];
+  function drawPath() {
+    const W = Math.max(300, Math.round($("#path").clientWidth || 720)), H = Math.round(Math.min(250, Math.max(170, W * .36)) * fitK), L = 40, R = 64, T = 14, B = 28;
+    const d0 = Date.parse("2026-10-01"), d1 = Date.parse("2027-11-30"), end = "2027-11-20", start = "2026-11-20";
+    const x = d => L + (Date.parse(d) - d0) / (d1 - d0) * (W - L - R);
+    const y = v => T + (300 - v) / 300 * (H - T - B);
+    const st = STEPS[active];
+    let s = `<rect class="band" x="${x(st.band[0])}" y="${T}" width="${x(st.band[1]) - x(st.band[0])}" height="${H - T - B}"/>`;
+    // the step label sits at the foot of its band, clear of the record line and the end labels
+    s += x(st.band[0]) > W / 2 ? `<text class="bandlab" x="${x(st.band[0]) - 6}" y="${H - B - 6}" text-anchor="end">${st.when}</text>` : `<text class="bandlab" x="${x(st.band[0]) + 6}" y="${H - B - 6}">${st.when}</text>`;
+    for (let v = 0; v <= 300; v += 100) s += `<line class="${v ? "grid" : "base"}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    [["2026-10-01", "Oct 2026"], ["2027-02-01", "Feb 2027"], ["2027-06-01", "Jun 2027"], ["2027-10-01", "Oct 2027"]].forEach(([d, l]) => { s += `<text class="ax" x="${x(d)}" y="${H - 8}" text-anchor="middle">${W < 480 ? l.replace(" 20", " ") : l}</text>`; });
+    s += `<line class="ref" x1="${L}" x2="${W - R}" y1="${y(239.24)}" y2="${y(239.24)}"/><text class="reflab" x="${x("2027-03-01")}" y="${y(239.24) - 6}">record close $239.24</text>`;
+    // closes logged by the tracker after the cases were set continue the same line
+    const LIVE = HIST.concat(((window.NV_TRACK || {}).prices || []).filter(p => p[0] > "2026-11-20"));
+    s += `<path class="hist" d="M${LIVE.map(([d, v]) => x(d).toFixed(1) + "," + y(v).toFixed(1)).join("L")}"/>`;
+    if (LIVE.length > HIST.length) { const [ld, lv] = LIVE[LIVE.length - 1]; s += `<circle cx="${x(ld)}" cy="${y(lv)}" r="4.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/><text class="reflab" x="${x(ld) + 8}" y="${y(lv) - 8}">$${lv.toFixed(2)}, ${ld.slice(5)}</text>`; }
+    const order = [...CASES.filter(c => !cmp.has(c.id) && c.id !== sel), ...CASES.filter(c => cmp.has(c.id) && c.id !== sel), byId[sel]];
+    order.forEach(c => {
+      const cls = c.id === sel ? "sel" : cmp.has(c.id) ? "cmp" : "other";
+      s += `<path class="fut ${cls}" d="M${x(start)},${y(NOW)}L${x(end)},${y(c.price)}" ${cls === "other" ? "" : `stroke="var(${c.k})"`}/>`;
+      if (cls !== "other") s += `<circle class="end" cx="${x(end)}" cy="${y(c.price)}" r="${cls === "sel" ? 6 : 4.5}" fill="var(${c.k})"/><text class="endlab" x="${x(end) + 10}" y="${y(c.price) + 4}" fill="var(${c.k})">$${c.price}</text>`;
+    });
+    s += `<circle cx="${x(start)}" cy="${y(NOW)}" r="4.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/>`;
+    $("#path").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  }
+
+  /* ---------- metric charts: one per unit, fixed scales so cases can be compared ---------- */
+  const V = { fy28: c => c.fy28, fy29: c => c.fy29, fcf: c => c.fcf, loss: c => c.loss, g28: c => (c.fy28 / FY27 - 1) * 100, g29: c => c.g29, chg: c => chg(c),
+    price: c => c.price, rr: c => c.rr, p: c => c.p, gm: c => c.gm, eps: c => c.eps, pe: c => c.pe };
+  const FMT = Object.fromEntries(M.map(m => [m.k, m.f]));
+  // sp: columns of twelve in the pinned panel (two rows); spa: columns of six in the side-by-side section.
+  // Each metric has a long and a short label; the short one is used when a cluster is narrow.
+  const G = [
+    { t: "Revenue, cash and losses", u: "US$ billions", sp: 7, spa: 3, mets: [["fy28", "FY28 revenue", "FY28"], ["fy29", "FY29 revenue", "FY29"], ["fcf", "FY29 free cash flow", "FY29 cash"], ["loss", "Commitment losses", "Losses"]], lo: 0, hi: 1000, ticks: [0, 250, 500, 750, 1000], tf: v => v },
+    { t: "Change", u: "%", sp: 5, spa: 3, mets: [["g28", "FY28 growth", "FY28"], ["g29", "FY29 change", "FY29"], ["chg", "Price vs today", "Price"]], lo: -75, hi: 125, ticks: [-50, 0, 50, 100], tf: v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) },
+    { t: "Share price", ts: "Share price", u: "US$", sp: 3, spa: 2, mets: [["price", "November 2027", "Nov 2027"], ["rr", "Risk review", "Review"]], lo: 0, hi: 300, ticks: [0, 100, 200, 300], tf: v => v, ref: [NOW, "today"] },
+    { t: "Probability and gross margin", ts: "Probability, margin", u: "%", sp: 3, spa: 2, mets: [["p", "Probability", "Prob."], ["gm", "Gross margin", "Margin"]], lo: 0, hi: 100, ticks: [0, 50, 100], tf: v => v },
+    { t: "FY29 earnings a share", ts: "FY29 EPS", u: "US$", sp: 3, spa: 1, mets: [["eps", "", ""]], lo: 0, hi: 25, ticks: [0, 10, 20], tf: v => v },
+    { t: "Multiple on FY29 earnings", ts: "FY29 multiple", u: "x", sp: 3, spa: 1, mets: [["pe", "", ""]], lo: 0, hi: 15, ticks: [0, 5, 10, 15], tf: v => v }
+  ];
+  function drawMetrics(el, cases, hot, labels) {
+    // first lay out the chart boxes, then draw each at its real width so text stays at true size
+    el.innerHTML = G.map(g => `<div class="mc${g.mets.some(([k]) => hot.includes(k)) ? " hot" : ""}" style="--sp:${g.sp};--spa:${g.spa}"><p class="mct"${labels && g.ts ? ` title="${g.t}"` : ""}>${labels && g.ts ? g.ts : g.t}<span>${g.u}</span></p><div class="sv"></div></div>`).join("");
+    el.querySelectorAll(".mc").forEach((box, gi) => { box.querySelector(".sv").innerHTML = chartSVG(G[gi], gi, Math.max(110, box.clientWidth), cases, hot, labels); });
+    el.querySelectorAll(".hit").forEach(r => {
+      const c = byId[r.dataset.c], m = M.find(m => m.k === r.dataset.k);
+      r.addEventListener("pointermove", e => showTip(e, `<b>${c.name}</b>${m.t}: ${m.f(c)}`));
+      r.addEventListener("pointerleave", hideTip);
+    });
+  }
+  function chartSVG(g, gi, W, cases, hot, labels) {
+    {
+      const H = Math.round((g.mets.length > 2 ? 178 : 160) * (labels ? fitK : 1));
+      const L = 38, R = 6, T = 18, B = g.mets[0][1] ? 24 : 8, pw = W - L - R, ph = H - T - B;
+      const y = v => T + (g.hi - v) / (g.hi - g.lo) * ph;
+      const n = cases.length, cw = pw / g.mets.length, gap = 2;
+      const bw = Math.min(26, (cw * .8 - (n - 1) * gap) / n);
+      const short = g.mets.some(([, lab]) => lab.length * 7 > cw - 6);
+      let s = "";
+      g.mets.forEach(([k, lab, sh], mi) => {
+        const cx = L + cw * (mi + .5);
+        if (hot.includes(k)) s += `<rect class="hb" x="${L + cw * mi + 2}" y="${T - 14}" width="${cw - 4}" height="${ph + 14 + (B > 10 ? B : 4)}" rx="6"/>`;
+        if (lab) s += `<text class="ml${hot.includes(k) ? " hot" : ""}" x="${cx}" y="${H - 6}" text-anchor="middle">${short ? sh : lab}</text>`;
+      });
+      // short charts keep only the end and zero ticks so the labels do not collide
+      (ph < 90 ? g.ticks.filter((v, i, a) => !i || i === a.length - 1 || v === 0) : g.ticks).forEach(v => { s += `<line class="${v === 0 ? "zero" : "grid"}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${g.tf(v)}</text>`; });
+      if (g.ref) s += `<line class="ref" x1="${L}" x2="${W - R}" y1="${y(g.ref[0])}" y2="${y(g.ref[0])}"/>` + (ph < 90 ? "" : `<text class="reflab" x="${L + 4}" y="${y(g.ref[0]) - 5}">${g.ref[1]}</text>`);
+      g.mets.forEach(([k], mi) => {
+        const x0 = L + cw * (mi + .5) - (n * bw + (n - 1) * gap) / 2;
+        cases.forEach((c, ci) => {
+          const v = V[k](c), x = x0 + ci * (bw + gap), y0 = y(0), y1 = y(v), r = Math.min(3, bw / 2, Math.abs(y1 - y0) / 2);
+          const cls = c.id === sel ? "sel" : cmp.has(c.id) ? "cmp" : "";
+          let d;
+          if (Math.abs(y1 - y0) < 1.5) d = `M${x},${y0 - 1.5}h${bw}v1.5h${-bw}Z`;
+          else if (v >= 0) d = `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 + r}V${y0}Z`;
+          else d = `M${x},${y0}V${y1 - r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 - r}V${y0}Z`;
+          s += `<path class="bar ${labels ? cls : ""}" d="${d}" fill="var(${c.k})"/>`;
+          if (labels && c.id === sel) s += `<text class="vl" x="${x + bw / 2}" y="${v >= 0 ? y1 - 5 : y1 + 14}" text-anchor="middle">${FMT[k](c).replace("~", "")}</text>`;
+          s += `<rect class="hit" data-g="${gi}" data-k="${k}" data-c="${c.id}" x="${x - gap / 2}" y="${T}" width="${bw + gap}" height="${ph}"/>`;
+        });
+      });
+      return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${g.t}: ${g.mets.map(([k, l]) => (l || g.t) + " " + cases.map(c => c.name + " " + FMT[k](c)).join(", ")).join("; ")}">${s}</svg>`;
+    }
+  }
+  // redraw at the new widths when the window changes size
+  let rz;
+  addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => render(false), 150); });
+  const tip = $("#tip");
+  function showTip(e, html) {
+    tip.innerHTML = html; tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = e.clientX + 14, yy = e.clientY + 14;
+    if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+    if (yy + h > innerHeight - 8) yy = e.clientY - h - 14;
+    tip.style.transform = `translate(${x}px,${yy}px)`;
+  }
+  const hideTip = () => { tip.hidden = true; };
+
+  /* ---------- the tracker: what has happened since the cases were set ---------- */
+  function renderTrack() {
+    const T = window.NV_TRACK;
+    if (!T) return;
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    const lk = (u, t) => /^https:\/\//.test(u || "") ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+    const day = s => new Date(s + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    // price against each case's straight line from the 20 November close to its November 2027 value
+    const [ld, lv] = T.prices[T.prices.length - 1];
+    const t = (Date.parse(ld) - Date.parse("2026-11-20")) / (365 * 864e5);
+    const near = CASES.map(c => [c, Math.abs(NOW + (c.price - NOW) * t - lv)]).sort((a, b) => a[1] - b[1])[0][0];
+    const seen = T.signals.filter(s => s.status !== "open");
+    $("#trAnswer").textContent = T.prices.length < 2
+      ? "Tracking starts from the 20 November close of $125.53. The first weekday update runs after Monday’s close."
+      : `Last close $${lv.toFixed(2)} on ${day(ld)}, ${pct((lv / NOW - 1) * 100)} since the cases were set. ${seen.length ? `${seen.length} of 25 early signs have resolved.` : "No early sign has resolved yet."} On price alone the stock is nearest the ${near.name.toLowerCase()} line${t < .25 ? ", which says little this early" : ""}.`;
+    $("#trMeta").innerHTML = `Updated ${day(T.updated)} by the weekday tracker. The five cases are frozen in <a href="nvidia-hypotheses.json">nvidia-hypotheses.json</a> (fingerprint ${esc(T.hypotheses.sha256.slice(0, 12))}); only the marks, values and notes below change.`;
+    // early signs: steps down, cases across
+    const S = Object.fromEntries(T.signals.map(s => [s.id, s]));
+    const LAB = { open: "Not yet", seen: "Seen", "not-seen": "Did not happen", partial: "Partly" };
+    const rows = STEPS.filter(s => Object.keys(s.sig).length).map(s => `<tr><td>${s.h}<small>${s.when}</small></td>${CASES.map(c => {
+      const g = S[`${s.id}-${c.id}`] || { status: "open" };
+      const ev = g.evidence ? `<small>${lk(g.url, g.evidence)}${g.date ? ", " + day(g.date) : ""}</small>` : "";
+      return `<td style="--k:var(${c.k})"><span class="st ${g.status}"><i></i>${LAB[g.status] || g.status}</span><div>${s.sig[c.id]}</div>${ev}</td>`;
+    }).join("")}</tr>`).join("");
+    const score = CASES.map(c => {
+      const mine = T.signals.filter(g => g.id.endsWith("-" + c.id) && g.status !== "open");
+      const hit = mine.filter(g => g.status === "seen").length + .5 * mine.filter(g => g.status === "partial").length;
+      return `<td>${mine.length ? `${hit} of ${mine.length} resolved signs seen` : "None resolved yet"}</td>`;
+    }).join("");
+    $("#trSig").innerHTML = `<thead><tr><th>Step</th>${CASES.map(c => `<th style="--k:var(${c.k})"><i></i>${c.name}</th>`).join("")}</tr></thead><tbody>${rows}<tr class="score"><td>So far</td>${score}</tr></tbody>`;
+    $("#trCheck").innerHTML = T.checkpoints.map(k => `<li><span>${esc(k.due)}</span><div>${esc(k.what)} <span class="st ${k.status === "done" ? "seen" : ""}" style="--k:var(--accent)"><i></i>${esc(k.status)}</span>${k.result ? `<small>${lk(k.url, k.result)}</small>` : ""}</div></li>`).join("");
+    $("#trAct").innerHTML = `<thead><tr><th>Measure</th><th>Expected on 20 Nov</th><th>Actual</th></tr></thead><tbody>${T.actuals.map(a => `<tr><td>${esc(a.metric)}</td><td>${esc(a.expected)}</td><td>${a.actual ? `${lk(a.url, a.actual)}${a.date ? `<small>${day(a.date)}</small>` : ""}` : "Not known yet"}</td></tr>`).join("")}</tbody>`;
+    $("#trLessons").innerHTML = T.lessons.length ? T.lessons.slice().reverse().map(l => `<li><span>${esc(l.date)}</span><div><span class="st ${l.verdict === "right" ? "right" : l.verdict === "wrong" ? "wrong" : "partial"}"><i></i>${esc(l.verdict)}</span> ${esc(l.text)}${l.why ? `<small>${esc(l.why)}</small>` : ""}</div></li>`).join("")
+      : `<li class="empty">Nothing has resolved yet. A lesson is written when a sign, checkpoint or expected value is settled, right or wrong.</li>`;
+    const lean = id => byId[id] ? `<span class="st seen" style="--k:var(${byId[id].k})"><i></i>points to ${byId[id].name.toLowerCase()}</span>` : "";
+    $("#trNews").innerHTML = T.news.length ? T.news.slice().reverse().slice(0, 25).map(n => `<li><span>${esc(n.date)}</span><div>${lk(n.url, n.title)} ${lean(n.leans)}<small>${esc(n.source)}${n.note ? ": " + esc(n.note) : ""}</small></div></li>`).join("")
+      : `<li class="empty">The first news is logged after Monday’s close.</li>`;
+  }
+
+  /* ---------- the weighted value, worked through for both studies ---------- */
+  // The risk review gives its own weights: 8, 22, 35, 25 and 10% from strong bull to severe bear.
+  const RRW = { "strong-bull": 8, "bull": 22, "base": 35, "bear": 25, "severe-bear": 10 };
+  function mathTables() {
+    const money = v => "$" + v.toFixed(2);
+    const build = (cap, w, price) => {
+      let sum = 0, tot = 0;
+      const rows = CASES.map(c => { const part = w(c) / 100 * price(c); sum += part; tot += w(c);
+        return `<tr><td style="--k:var(${c.k})">${c.name}</td><td>${w(c)}%</td><td>$${price(c)}</td><td>${money(part)}</td></tr>`; }).join("");
+      return { sum, html: `<caption>${cap}</caption><thead><tr><th>Case</th><th>Weight</th><th>Price</th><th>Weight × price</th></tr></thead><tbody>${rows}<tr class="sum"><td>Weighted value</td><td>${tot}%</td><td></td><td>${money(sum)}</td></tr></tbody>` };
+    };
+    const a = build("Breakpoint study, 12 months", c => c.p, c => c.price), b = build("Risk review, November 2027", c => RRW[c.id], c => c.rr);
+    $("#mathA").innerHTML = a.html; $("#mathB").innerHTML = b.html;
+    const above = (w, price) => CASES.filter(c => price(c) > NOW).reduce((s, c) => s + w(c), 0);
+    const aUp = above(c => c.p, c => c.price), bUp = above(c => RRW[c.id], c => c.rr);
+    $("#mathNotes").innerHTML = [
+      `<b>Breakpoint study:</b> 0.10 × $266 + 0.25 × $180 + 0.35 × $123 + 0.20 × $84 + 0.10 × $46 = ${money(a.sum)}, which is ${pct((a.sum / NOW - 1) * 100)} on the $125.53 close (the study rounds to $136, +7% on its $127 price).`,
+      `<b>Risk review:</b> its own weights on its own prices give ${money(b.sum)}, ${pct((b.sum / NOW - 1) * 100)} on the close. The two studies agree within about $3.`,
+      `<b>The average is not the likeliest outcome.</b> In the breakpoint study only the two bull cases, ${aUp}% of the weight, end above today; the base case, the single most likely at 35%, is slightly below at $123. The average still sits above today because the upside cases are larger than the downside ones: +112% against −63%.`,
+      `<b>Where the studies differ:</b> the risk review’s base case keeps consensus earnings at 8 times, $133, so ${bUp}% of its weight ends above today. The gap is one judgement: whether the base case holds analysts’ FY28 earnings ($16.61) or a lower FY29 ($13.67).`,
+      `<b>How sensitive it is:</b> moving 10 points of weight from the base case to the bear case lowers the breakpoint study’s value by 0.10 × ($123 − $84) = $3.90; moving it to the bull case raises it by 0.10 × ($180 − $123) = $5.70.`
+    ].map(t => `<li>${t}</li>`).join("");
+  }
+
+  /* ---------- full table ---------- */
+  function allTable() {
+    mathTables();
+    $("#lgAll").innerHTML = CASES.map(x => `<span class="sel" style="--k:var(${x.k})"><i></i>${x.name}</span>`).join("");
+    drawMetrics($("#mchartsAll"), CASES, [], false);
+    $("#allTbl").innerHTML = `<thead><tr><th>Metric</th>${CASES.map(c => `<th style="--k:var(${c.k})"><i></i>${c.name}</th>`).join("")}</tr></thead><tbody>` +
+      M.map(m => `<tr><td>${m.t}</td>${CASES.map(c => `<td>${m.f(c)}</td>`).join("")}</tr>`).join("") +
+      `<tr><td>Risk review: FY28 earnings and multiple</td>${CASES.map(c => `<td>${c.rrT}</td>`).join("")}</tr></tbody>`;
+  }
+
+  /* ---------- which step is being read ---------- */
+  const stepEls = [...stepsEl.querySelectorAll(".step")];
+  function onScroll() {
+    const line = innerHeight * 0.55;
+    let i = 0;
+    stepEls.forEach((el, j) => { if (el.getBoundingClientRect().top < line) i = j; });
+    stepEls.forEach((el, j) => el.classList.toggle("on", j === i));
+    if (i === active) return;
+    active = i;
+    drawStage();
+    revealHot();
+  }
+  // the charts can be taller than the pinned stage: keep the shaded ones in view
+  function revealHot() {
+    if (stage.scrollHeight <= stage.clientHeight + 2) return;
+    const rows = [...$("#mcharts").querySelectorAll(".mc.hot")];
+    if (!rows.length) return;
+    const sr = stage.getBoundingClientRect(), a = rows[0].getBoundingClientRect(), b = rows[rows.length - 1].getBoundingClientRect();
+    if (b.bottom > sr.bottom - 24) stage.scrollBy({ top: b.bottom - sr.bottom + 48, behavior: "smooth" });
+    else if (a.top < sr.top + 8) stage.scrollBy({ top: a.top - sr.top - 48, behavior: "smooth" });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+
+  render(false);
+  onScroll();
+  // The tracker file changes every weekday, so it is loaded with an hourly cache key rather than a fixed script tag.
+  const trs = document.createElement("script");
+  trs.src = "nvidia-tracker-data.js?h=" + new Date().toISOString().slice(0, 13);
+  trs.onload = () => { renderTrack(); fitStage(); };
+  trs.onerror = () => { $("#track").hidden = true; };
+  document.head.appendChild(trs);
+  stepEls[0].classList.add("on");
 })();
 </script>
 <script>document.documentElement.classList.remove("pre");</script>
