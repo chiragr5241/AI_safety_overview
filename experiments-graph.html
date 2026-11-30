@@ -370,9 +370,9 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
         <div class="lphead"><span>Method</span><span>Average precision; the bar spans the four years, the thin line is chance</span><span>Mean</span><span>AUC</span></div>
         <div id="lpPlot"></div>
       </div>
-      <p>The four networks average 0.097 to 0.109, against 0.089 for counting links and 0.094 once recency is added. No method leads every year: recency does in 2023, GATv2 in 2024, GraphSAGE in 2025 and Adamic-Adar in 2026. With about 100 new ties to learn from, they cannot be told apart. An earlier run on uncorrected names made the networks look better than this.</p>
+      <p>The four networks average 0.098 to 0.108, against 0.089 for counting links and 0.094 once recency is added. No method leads every year: recency does in 2023, GATv2 in 2024, GraphSAGE in 2025 and Adamic-Adar in 2026. With about 100 new ties to learn from, they cannot be told apart. An earlier run on uncorrected names made the networks look better than this.</p>
       <h3>Ties published elsewhere, with no grant row</h3>
-      <p>Thirteen ties on the ecosystem map and in METR’s donor list have no row in the database. <span data-v="hN"></span> could be scored, among <span data-v="cand"></span> candidates: <span data-v="hList"></span>. GINE puts them at the 82nd percentile on average, and simply counting an organisation’s funders puts them at the 87th. Missing ties go to organisations that already have many funders; shape adds nothing beyond that.</p>
+      <p>Thirteen ties on the ecosystem map and in METR’s donor list have no row in the database. <span data-v="hN"></span> could be scored, among <span data-v="cand"></span> candidates: <span data-v="hList"></span>. GINE puts them at the 84th percentile on average, and simply counting an organisation’s funders puts them at the 87th. Missing ties go to organisations that already have many funders; shape adds nothing beyond that.</p>
       <div class="layers">
         <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">How each method ranks those ties</span></span></summary><div class="layer-body"><div class="tw"><table id="hiTbl"></table></div></div></details>
         <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">The four backtests</span></span></summary><div class="layer-body"><div class="tw"><table id="lpFold"></table></div></div></details>
@@ -409,7 +409,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
           <li>Whether METR’s individual donors hold shares in a lab is not published, and was not guessed.</li>
           <li>“No lab tie on record” means none in the sources read. Share portfolios of foundations and governments were not examined.</li>
           <li>Staff ties are thin: 26 roles, from the site’s control evidence.</li>
-          <li>Totals here use AISafety.fund’s own list of aliases, which assigns $38.5M more to 25 organisations than the rest of this site does (Resolution, formerly Timaeus, $18.3M; FAR.AI $2.7M; Redwood $1.1M). Other pages have not been rebuilt.</li>
+          <li>Totals here use AISafety.fund’s own list of aliases, as does the rest of this site. It assigns $38.5M to 24 organisations that name matching alone misses (Resolution, formerly Timaeus, $18.3M; FAR.AI $2.7M; Redwood $1.1M).</li>
           <li>Temporal graph networks and subgraph methods (TGN, SEAL) were not run: too few dated events, and one funder’s neighbourhood is most of the graph.</li>
           <li>Nothing was scored for suspicion. There are no labels to learn from, and none would be fair to make up.</li>
         </ul></div>
@@ -434,10 +434,10 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
 
 <script src="site.js?v=4"></script>
 <script src="explore.js?v=6"></script>
-<script src="field-data.js?v=7"></script>
-<script src="reports-data.js?v=8"></script>
-<script src="dependency-data.js?v=2"></script>
-<script src="experiments-graph-data.js?v=2"></script>
+<script src="field-data.js?v=8"></script>
+<script src="reports-data.js?v=9"></script>
+<script src="dependency-data.js?v=3"></script>
+<script src="experiments-graph-data.js?v=3"></script>
 <script src="experiments-graph-upstream.js?v=2"></script>
 <script src="experiments-graph.js?v=2"></script>
 <i id="page-end" hidden></i>

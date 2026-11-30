@@ -1,4 +1,4 @@
-/* Data for reports.html, read on 12 November 2026; grant figures rebuilt on 27 November 2026.
+/* Data for reports.html, read on 12 November 2026; grant figures rebuilt on 30 November 2026.
    'fund' is itemised grants to each organisation in AISafety.fund's database (CC BY-NC-SA 4.0). Each figure adds every spelling of the recipient the database lists
    ("X", "X (via Jaan Tallinn)", an earlier name). Rows the database leaves out of its totals (conditional matching pledges,
    repeats of one gift) are left out here too. An entry with no figure has no grant row.
@@ -10,36 +10,39 @@ window.REPORT = {
 
   /* Technical safety research: each of the 50 looked up by name. */
   /* Every entry's counted grants in AISafety.fund, from the local copy of its database (evidence/aisafety_fund, pulled through its MCP server
-     on 27 November 2026, data version 19206) and matched to map entries by evidence/aisafety_fund/build.py. An entry not listed has no row. */
+     on 27 November 2026, data version 19206) and matched to map entries by evidence/aisafety_fund/build.py, by name and then
+     by AISafety.fund's own aliases (read 30 November 2026). An entry not listed has no row. */
   fund: {
-    lawzero: 228985396, resolution: 160000000, redwood_research: 139324971, cset: 122073000, epoch_ai: 94761872, rand: 83430751, far_ai: 66639276,
-    mats: 58931127, kairos: 53437080, govai: 48608352, iaps: 35256182, bluedot: 30149324, openai: 30000000, constellation: 26250000, miri: 23662373,
-    metr: 23417000, lightcone: 17844815, cais: 17647788, ai_digest: 16633505, beri: 15366022, aigi: 14833018, longview: 14729707, geodesic: 14296046,
-    lawai: 12879479, palisade: 12244177, arcadia_impact: 12229609, caif: 11422847, cltr: 10816746, cbai: 10726303, simon_institute: 10003633,
-    ought: 9328333, metaculus: 8194788, talos_fellowship: 7589189, chai: 6747550, apollo: 6672180, aifp: 5389022, aiss: 5235352, averi: 5000000,
-    lisa: 4702962, ai_impacts: 4536210, arc: 4535043, meridian: 4299534, successif: 4054570, iaseai: 4000000, era_ai_fellowship: 3766402,
-    pivotal_fellowship: 3751690, ashgro: 3718896, princint: 3644555, simplex: 3355700, acs: 3318700, pai: 3305000, fli: 3239000,
-    foresight_institute: 3148000, clr: 3136627, manifold_markets: 3084000, heron: 3055164, chinatalk: 3020017, encode: 3000000, ari: 3000000,
-    vista_institute: 2989873, good_impressions: 2835000, eip: 2790000, aoi: 2752000, fri: 2747850, eleutherai: 2642273, lesswrong: 2303760,
-    carma: 2300000, good_ancestors: 2278356, aipi: 2277000, pauseai: 2120574, nightingale: 1963400, rational_animations: 1946249, tfs: 1879000,
-    ist: 1840773, saif: 1747513, saferai: 1669515, secure_ai_project: 1641064, tfi: 1633659, aiaf: 1570000, fig_fellowship: 1552586, arena: 1435258,
-    apart: 1428838, catalyze: 1415963, pibbss: 1411000, poseidon: 1315200, aisc: 1221938, lasst: 1218000, ceealar: 1185046, iliad: 1175496,
-    conjecture: 1149083, ai_standards_lab: 1130000, ml4good: 1095293, cesia: 1090310, dovetail: 1019000, gcp: 1008465, mai: 831196,
-    legal_safety_lab: 811000, cltc: 808353, forethought: 788999, sash: 779167, ilina: 764170, aether: 756570, orthogonal: 753000, nonlinear: 599000,
-    gcri: 575850, resi: 571429, modeling_cooperation: 571416, coral: 560300, neo_research: 553000, alter: 552800, caml: 534000, rob_miles: 507537,
-    aistof: 500000, affine: 477000, lens: 452000, cadenza_labs: 441549, roman_yampolskiy: 429000, equistamp: 400000, non_trivial: 350195,
-    convergence: 338000, xlab_fellowship: 329000, future_matters: 299460, lasr_labs: 288732, cser: 283500, aiwi: 251000, founders_pledge: 232668,
-    cfg: 223834, algoverse: 216769, vanessa_kosoy: 200000, zvi_mowshowitz: 200000, aed: 190330, spar: 189350, alignment_journal: 170000,
-    aisafety_info: 162000, manifund: 155000, luthien: 150000, aisafety_com: 150000, dylan_hadfield_menell: 134175, evitable: 109602, athena: 91600,
-    softmax: 90000, cavendish_labs: 88000, formation_research: 87300, ero: 78484, harmony: 54270, axrp: 51102, humans_in_control: 48000,
-    transluce: 40250, gwwc: 36000, tmp: 31000, tara: 14901, base: 14400, dr_waku: 10000, odyssean_institute: 7900, ai_plans: 5370
+    lawzero: 228985396, resolution: 178305572, redwood_research: 140422971, cset: 122073000, epoch_ai: 94761872, rand: 84430751,
+    far_ai: 69385376, mats: 58931127, kairos: 53437080, govai: 48625352, iaps: 35658182, bluedot: 30149324, openai: 30000000,
+    constellation: 26250000, miri: 23662373, metr: 23417000, lightcone: 17844815, cais: 17687788, ai_digest: 16633505, beri: 15366022,
+    aigi: 14833018, longview: 14729707, lawai: 14450979, geodesic: 14296046, palisade: 12244177, arcadia_impact: 12229609, cltr: 11789746,
+    caif: 11422847, cbai: 10726303, simon_institute: 10003633, maisi: 10000000, ought: 9328333, metaculus: 8194788, talos_fellowship: 7589189,
+    chai: 6747550, apollo: 6672180, aifp: 5389022, aiss: 5235352, averi: 5000000, lisa: 4702962, meridian: 4645900, ai_impacts: 4536210,
+    arc: 4535043, era_ai_fellowship: 4184992, successif: 4054570, iaseai: 4000000, princint: 3883555, pivotal_fellowship: 3751690,
+    ashgro: 3718896, simplex: 3355700, acs: 3318700, pai: 3305000, fli: 3291000, foresight_institute: 3148000, clr: 3136627,
+    manifold_markets: 3084000, heron: 3055164, chinatalk: 3020017, encode: 3000000, ari: 3000000, vista_institute: 2989873,
+    good_impressions: 2835000, eip: 2790000, aoi: 2752000, fri: 2747850, eleutherai: 2642273, lesswrong: 2303760, carma: 2300000,
+    good_ancestors: 2278356, aipi: 2277000, pauseai: 2120574, nightingale: 1963400, rational_animations: 1946249, tfs: 1879000, ist: 1840773,
+    saif: 1747513, saferai: 1669515, secure_ai_project: 1641064, tfi: 1633659, aiaf: 1570000, fig_fellowship: 1552586, arena: 1435258,
+    catalyze: 1431940, apart: 1428838, pibbss: 1411000, poseidon: 1315200, aisc: 1221938, lasst: 1218000, ml4good: 1200096, ceealar: 1185046,
+    iliad: 1175496, conjecture: 1149083, ai_standards_lab: 1130000, lasr_labs: 1129953, cesia: 1091309, dovetail: 1019000, gcp: 1008465,
+    mai: 831196, legal_safety_lab: 811000, cltc: 808353, forethought: 788999, sash: 779167, ilina: 764170, aether: 756570, orthogonal: 753000,
+    nonlinear: 603500, coral: 600300, gcri: 575850, resi: 571429, modeling_cooperation: 571416, neo_research: 553000, alter: 552800,
+    convergence: 552000, caml: 534000, rob_miles: 507537, aistof: 500000, affine: 477000, lens: 452000, cadenza_labs: 441549,
+    roman_yampolskiy: 429000, equistamp: 400000, non_trivial: 350195, xlab_fellowship: 329000, future_matters: 299460, cser: 283500,
+    aiwi: 251000, founders_pledge: 232668, cfg: 223834, algoverse: 216769, vanessa_kosoy: 200000, zvi_mowshowitz: 200000, aed: 190330,
+    spar: 189350, alignment_journal: 170000, aisafety_info: 162000, manifund: 155000, luthien: 150000, aisafety_com: 150000,
+    dylan_hadfield_menell: 134175, evitable: 109602, athena: 91600, softmax: 90000, cavendish_labs: 88000, formation_research: 87300, ero: 78484,
+    buddhism_ai_initiative: 60000, harmony: 54270, axrp: 51102, humans_in_control: 48000, transluce: 40250, gwwc: 36000, tmp: 31000,
+    haaiss: 21000, tara: 14901, base: 14410, dr_waku: 10000, odyssean_institute: 7900, ai_plans: 5370
   },
 
   /* Notes shown beside a figure in the audit table. */
   fundNote: {
     metr: "Eight counted rows: the Audacious Project ($17M, 2024), SFF and Jaan Tallinn, the Future of Life Institute, Longview. METR says it raised about $71M in the six months to 14 August 2026; most of that is not itemised by donor.",
     truthfulai: "No row under this name. Three grants to its director, Owain Evans, come to $0.7M. The site’s Coefficient Giving record has $7.8M.",
-    resolution: "One row: Coefficient Giving’s announced $160M. The site’s record keeps a $52M conditional tranche apart.",
+    resolution: "Coefficient Giving’s announced $160M, and $18.3M in 23 rows under its earlier name, Timaeus. The site’s record keeps a $52M conditional tranche apart.",
     goodfire: "A company funded by investors.",
     ssi: "A company funded by investors. No grant row.",
     gray_swan: "A company funded by investors. No grant row.",

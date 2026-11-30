@@ -194,7 +194,7 @@ window.EXPERIMENTS = {
         { name: "Simplex", g: "Founded by alumni", id: "f_simplex", note: "Part of the Astera Institute, founded by Jed McCaleb" },
         { name: "SL5 Taskforce", g: "Founded by alumni", raw: "SL5 Task Force" },
         { name: "StakeOut AI", g: "Founded by alumni" },
-        { name: "Timaeus", g: "Founded by alumni", raw: "Timaeus" },
+        { name: "Timaeus", g: "Founded by alumni", id: "f_resolution", note: "Row shown is all of Resolution, under which AISafety.fund lists it" },
         { name: "Theorem Labs", g: "Founded by alumni", raw: "Theorem Labs" },
         { name: "Watertight AI", g: "Founded by alumni" },
         { name: "WeaveMind", g: "Founded by alumni" },
@@ -231,7 +231,7 @@ window.EXPERIMENTS = {
         { name: "MIT Tegmark Group", g: "Hires alumni", raw: "Massachusetts Institute of Technology (Tegmark group)" },
 
         { name: "Resolution", g: "Summer 2026 partner", id: "f_resolution",
-          note: "Founded in 2026 by staff from the UK AI Security Institute and Timaeus. Coefficient Giving announced $160m in July 2026; the $108m base is counted, and $52m tied to hiring and compute targets is not", src: "resolution" },
+          note: "Founded in 2026 by staff from the UK AI Security Institute and Timaeus. Coefficient Giving announced $160m in July 2026: a $108m base and $52m tied to hiring and compute needs. AISafety.fund counts both, and $18.3m under its earlier name, Timaeus", src: "resolution" },
         { name: "Asymmetric Security", g: "Summer 2026 partner" }
       ]
     },
