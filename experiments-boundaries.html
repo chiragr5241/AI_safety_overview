@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operational boundaries · AI Safety Overview</title>
+<meta name="description" content="Experiment 04: what governments mean by an AI system’s intended use, and a definition of operational boundaries for Montana’s proposed AI procurement bill.">
+<meta name="color-scheme" content="light dark">
+<script>var t = null; try { t = localStorage.getItem("wam-theme"); } catch (e) {} document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+document.documentElement.classList.add("pre"); setTimeout(function () { document.documentElement.classList.remove("pre"); }, 2500);</script>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}</script>
+<link rel="expect" href="#page-end" blocking="render">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="explore.css?v=3">
+<style>
+/* Experiment 04. A definition for the Montana bill, each part beside the wording it was built from, with that wording's status.
+   Component styles are the ones experiment 03 uses. */
+:root { --wrap: 1320px; }
+.xnav { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 28px; }
+.xnav a[aria-current] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.hero { padding: clamp(28px, 6vh, 64px) 0 8px; display: grid; gap: 22px; }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.hero .answer { max-width: 40ch; }
+.answer { font-family: var(--font-title); font-size: clamp(1.2rem, 2.1vw, 1.6rem); line-height: 1.32; max-width: 44ch; }
+.meta { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); max-width: 72ch; line-height: 1.5; }
+.verdicts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+@media (max-width: 900px) { .verdicts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .verdicts { grid-template-columns: minmax(0, 1fr); } }
+.verdicts div { background: var(--surface); color: var(--ink); padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.verdicts span { font-family: var(--font-label); font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.verdicts b { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1.1; }
+.verdicts small { font-size: .86rem; color: var(--muted); line-height: 1.4; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.qs { padding-top: clamp(64px, 10vh, 112px); display: grid; gap: 20px; scroll-margin-top: 72px; }
+.qs > h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; max-width: 26ch; }
+.qs > p:not(.answer):not(.src), .qs > ul { max-width: 68ch; }
+.qs ul.pts { margin: 0; }
+.card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+.qs p, .card p { margin: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.src { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); line-height: 1.45; max-width: 90ch; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.tw table { border-collapse: collapse; width: 100%; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.tw th, .tw td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: top; }
+.tw tr:last-child td { border-bottom: 0; }
+.tw th:first-child, .tw td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+.tw thead th { background: var(--surface-2); font-family: var(--font-label); font-weight: 600; }
+.tw thead th:first-child { background: var(--surface-2); }
+.tw td { font-family: var(--font-mono); font-size: .82rem; }
+.tw td:first-child { font-family: var(--font-display); font-size: .86rem; }
+.tw.words td, .tw.words th { white-space: normal; text-align: left; font-family: var(--font-body); font-size: .86rem; min-width: 11rem; }
+.tw.words td:first-child { font-family: var(--font-display); font-weight: 600; min-width: 9rem; }
+.tw tr.hl td { background: var(--accent-soft); }
+.tw tr.hl td:first-child { background: var(--accent-soft); }
+.pts { margin: 0; padding-left: 1.2em; display: grid; gap: .5em; max-width: 72ch; }
+.statute { display: grid; gap: 14px; max-width: 60rem; padding: 24px 26px; }
+.statute ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.statute li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); }
+.statute li > span { font-family: var(--font-mono); font-size: .86rem; color: var(--muted); padding-top: .25em; }
+.parts h3 { display: flex; justify-content: space-between; gap: 12px; }
+.parts h3 small { font-family: var(--font-mono); font-weight: 400; font-size: .84rem; color: var(--muted); white-space: nowrap; }
+.parts dl { margin: 10px 0 0; display: grid; gap: 12px; }
+.parts dt { font-family: var(--font-display); font-weight: 600; font-size: .92rem; line-height: 1.35; }
+.parts dt .tag { margin-left: 4px; font-weight: 400; }
+.parts dd { margin: 2px 0 0; font-size: .94rem; line-height: 1.5; color: var(--muted); }
+.tag.con { background: var(--con-soft); color: var(--con-ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .three { grid-template-columns: minmax(0, 1fr); } }
+.three .pts { margin-top: 10px; font-size: .94rem; }
+.qs a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="site-name" href="index.html" aria-label="AI Safety Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>AI Safety Overview</span></a>
+    <button class="toc-btn" id="tocBtn" type="button" aria-expanded="false" aria-controls="chapters"><span id="tocName">Operational boundaries</span></button>
+    <nav class="chapters" id="chapters" aria-label="Experiments">
+      <a href="experiments.html">Who funds AI safety</a>
+      <a href="experiments-cycles.html">Cycles in Why Nations Fail</a>
+      <a href="experiments-nvidia.html">NVIDIA due diligence</a>
+      <a href="experiments-boundaries.html" class="active" aria-current="page">Operational boundaries</a>
+    </nav>
+    <div class="site-menu">
+      <button class="site-btn" id="siteBtn" type="button" aria-expanded="false" aria-controls="siteLinks" title="Site pages"><span class="site-page" id="sitePage">Experiments</span></button>
+      <nav class="site-links" id="siteLinks" aria-label="Site pages">
+        <a href="index.html">Goals</a>
+        <a href="terms.html"><span class="n">1</span>Terms</a>
+        <a href="multi-agent-risks.html"><span class="n">2</span>Multi-agent risks</a>
+        <span class="site-grp"><span class="n">3</span>Ecosystem</span>
+        <a class="site-sub" href="ecosystem.html">AI safety landscape</a>
+        <a class="site-sub" href="hyperscale.html">Hyperscalers</a>
+        <a href="experiments.html" aria-current="page">Experiments</a>
+        <span class="site-grp">Reports</span>
+        <a class="site-sub" href="reports.html">AI safety advice</a>
+        <a class="site-sub" href="reports-nvidia.html">NVIDIA scenarios</a>
+        <a href="timelines.html">Timelines</a>
+      </nav>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <nav class="xnav" aria-label="Experiments">
+      <a class="chip" href="experiments.html">Who funds AI safety</a>
+      <a class="chip" href="experiments-cycles.html">Cycles in Why Nations Fail</a>
+      <a class="chip" href="experiments-nvidia.html">NVIDIA due diligence</a>
+      <a class="chip" href="experiments-boundaries.html" aria-current="page">Operational boundaries</a>
+    </nav>
+
+    <!-- ============ EXPERIMENT 04 ============ -->
+    <section class="hero" id="answer">
+      <h1>Where should a government AI system stop?</h1>
+      <p class="answer">A definition of “intended operational boundaries” for Montana’s proposed AI procurement bill, built from wording in other governments’ rules.</p>
+      <div class="verdicts" aria-label="Four findings">
+        <div><span>The phrase itself</span><b>Not found</b><small>In none of the laws read here; they say “intended use”, “purpose” or “scope”</small></div>
+        <div><span>Common ground</span><b>Six parts</b><small>Plus two rules: watch use, and control changes</small></div>
+        <div><span>Closest US state text</span><b>Colorado</b><small>SB 26-189, from January 2027; it replaced the 2024 act</small></div>
+        <div><span>Main headwind</span><b>2026 rollbacks</b><small>Colorado narrowed its act; HHS dropped its health-IT model card</small></div>
+      </div>
+      <p class="meta">A draft for discussion, not legal advice. Sources read 27 to 30 November 2026. The bill’s Safety Card asks vendors for this; see <a href="reports.html">Reports</a> for what makes outside advice independent.</p>
+      <nav class="jump" aria-label="Questions on this page">
+        <a class="chip" href="#q-def">The definition</a><a class="chip" href="#q-parts">Where each part comes from</a><a class="chip" href="#q-ideas">Two ideas to borrow</a><a class="chip" href="#q-phases">How to phase it in</a><a class="chip" href="#q-against">What cuts against it</a><a class="chip" href="#q-who">Who works on this</a><a class="chip" href="#q-src">Sources</a>
+      </nav>
+    </section>
+
+    <section class="qs" id="q-def">
+      <h2>The definition</h2>
+      <div class="card statute">
+        <p>“Intended Operational Boundaries” means the limits, stated by the vendor in the Standardized Model Safety Card and incorporated into the procurement contract, within which a High-Stakes Government AI System has been designed, tested, and validated for use, including at a minimum:</p>
+        <ol>
+          <li><span>(a)</span><p><b>Purpose:</b> the specific decision or task the system supports, and the outputs it produces;</p></li>
+          <li><span>(b)</span><p><b>Decision role:</b> whether the output informs, recommends, or determines a decision, and the human review required under MCA 2-21-104;</p></li>
+          <li><span>(c)</span><p><b>Population and setting:</b> the persons, programs, and geographic and operational settings for which the system was validated;</p></li>
+          <li><span>(d)</span><p><b>Inputs:</b> the data the system requires, and the conditions under which inputs fall outside its validated range;</p></li>
+          <li><span>(e)</span><p><b>Out-of-scope uses:</b> the tasks, situations, or populations for which use is cautioned against, and known harmful or inappropriate uses, including reasonably foreseeable misuse; and</p></li>
+          <li><span>(f)</span><p><b>Performance limits:</b> the metrics and thresholds below which the system should not be relied upon.</p></li>
+        </ol>
+        <p>A vendor’s intended uses include uses it promotes in labeling, marketing or sales materials, or statements to the agency.</p>
+      </div>
+    </section>
+
+    <section class="qs" id="q-parts">
+      <h2>Where does each part come from?</h2>
+      <p class="legend"><span class="tag accent">In force</span><span class="tag">Voluntary</span><span class="tag warn">Not yet, or ending</span><span class="tag con">Repealed</span></p>
+      <div class="two parts">
+        <article class="card"><h3>Purpose and task <small>(a)</small></h3><dl>
+          <div><dt>EU AI Act, Art. 3(12) <span class="tag warn">From 2027</span></dt><dd>“the use for which an AI system is intended by the provider, including the specific context and conditions of use”</dd></div>
+          <div><dt>Colorado SB 26-189, §6-1-1702(1)(a) <span class="tag warn">From 2027</span></dt><dd>“a general statement describing the intended uses”</dd></div>
+          <div><dt>OMB M-25-21, §4(b), impact assessment item A <span class="tag accent">In force</span></dt><dd>“the intended purpose for the AI and its expected benefit”</dd></div>
+          <div><dt>China, Generative AI Measures, Art. 10 <span class="tag accent">In force</span></dt><dd>the service’s uses (用途), specified and made public</dd></div>
+          <div><dt>Health IT, 45 CFR 170.315(b)(11)(iv)(B)(2) <span class="tag warn">Being removed</span></dt><dd>“intended use of the intervention”</dd></div>
+        </dl></article>
+        <article class="card"><h3>Decision role <small>(b)</small></h3><dl>
+          <div><dt>Montana, MCA 2-21-104 <span class="tag accent">In force</span></dt><dd>AI output affecting a person’s rights, duties or privileges is reviewed by “a human in an appropriate responsible position”; the phrase is not defined</dd></div>
+          <div><dt>Texas, Gov’t Code §2054.003 <span class="tag accent">In force</span></dt><dd>“controlling factor”; “principal basis” means use without human review or “meaningful consideration by a human”</dd></div>
+          <div><dt>Colorado SB 26-189, §6-1-1701(15) <span class="tag warn">From 2027</span></dt><dd>“meaningful human review”: a trained reviewer who can override and “does not default to the system output”</dd></div>
+          <div><dt>OMB M-25-21, §5 <span class="tag accent">In force</span></dt><dd>high-impact when output “serves as a principal basis for decisions or actions”</dd></div>
+          <div><dt>Canada, automated decisions directive, App. C <span class="tag accent">In force</span></dt><dd>at the higher impact levels, “the final decision must be made by a human”</dd></div>
+          <div><dt>Health IT, 45 CFR 170.315(b)(11)(iv)(B)(2)(iv) <span class="tag warn">Being removed</span></dt><dd>decision role: “informs, augments, replaces”</dd></div>
+        </dl></article>
+        <article class="card"><h3>Population and setting <small>(c)</small></h3><dl>
+          <div><dt>China, Generative AI Measures, Art. 10 <span class="tag accent">In force</span></dt><dd>applicable groups (适用人群) and occasions (场合)</dd></div>
+          <div><dt>EU AI Act, Art. 10(4) <span class="tag warn">From 2027</span></dt><dd>the “geographical, contextual, behavioural or functional setting”</dd></div>
+          <div><dt>NIST AI RMF, MAP 1.1 <span class="tag">Voluntary</span></dt><dd>“prospective settings in which the AI system will be deployed”</dd></div>
+          <div><dt>Health IT, 45 CFR 170.315(b)(11)(iv)(B)(2), (4) <span class="tag warn">Being removed</span></dt><dd>intended population and users; relevance of training data to the “intended deployed setting”</dd></div>
+        </dl></article>
+        <article class="card"><h3>Inputs <small>(d)</small></h3><dl>
+          <div><dt>EU AI Act, Art. 26(4) <span class="tag warn">From 2027</span></dt><dd>input data “relevant and sufficiently representative in view of the intended purpose”</dd></div>
+          <div><dt>Colorado SB 26-189, §6-1-1701(15)(d) <span class="tag warn">From 2027</span></dt><dd>the reviewer can understand the output’s “categories of inputs”</dd></div>
+        </dl></article>
+        <article class="card"><h3>Out-of-scope uses <small>(e)</small></h3><dl>
+          <div><dt>Colorado SB 26-189, §6-1-1702(1)(a), (c) <span class="tag warn">From 2027</span></dt><dd>“known harmful or inappropriate uses”; “circumstances in which the covered ADMT should not be used”</dd></div>
+          <div><dt>EU AI Act, Art. 3(13), 13(3)(b)(iii) <span class="tag warn">From 2027</span></dt><dd>“reasonably foreseeable misuse”</dd></div>
+          <div><dt>UK transparency record (ATRS) v4, field 2.2.1 <span class="tag accent">In force</span></dt><dd>scope, “as well as limitations or contexts where it does not apply”</dd></div>
+          <div><dt>Health IT, 45 CFR 170.315(b)(11)(iv)(B)(3) <span class="tag warn">Being removed</span></dt><dd>“known risks, inappropriate settings, inappropriate uses, or known limitations”</dd></div>
+        </dl></article>
+        <article class="card"><h3>Performance limits <small>(f)</small></h3><dl>
+          <div><dt>EU AI Act, Art. 9(8), 26(5) <span class="tag warn">From 2027</span></dt><dd>“prior defined metrics and probabilistic thresholds”; deployers “shall suspend the use of that system”</dd></div>
+          <div><dt>OMB M-25-21, §4(a) <span class="tag accent">In force</span></dt><dd>a non-compliant high-impact use must be “safely” discontinued</dd></div>
+          <div><dt>NIST AI RMF, MANAGE 2.4 <span class="tag">Voluntary</span></dt><dd>“supersede, disengage, or deactivate” systems inconsistent with intended use</dd></div>
+          <div><dt>China, Generative AI Measures, Art. 14 <span class="tag accent">In force</span></dt><dd>against illegal use: warning, limiting functions, suspending or ending service</dd></div>
+        </dl></article>
+        <article class="card"><h3>Watching use against the boundaries <small>phase 2</small></h3><dl>
+          <div><dt>OMB M-25-21, §4(b), ongoing monitoring <span class="tag accent">In force</span></dt><dd>detect “changes to the context of use or associated data”</dd></div>
+          <div><dt>Colorado SB 26-189, §6-1-1702(1)(d) <span class="tag warn">From 2027</span></dt><dd>instructions for “appropriate use, monitoring, and meaningful human review”</dd></div>
+          <div><dt>Colorado SB 24-205, §6-1-1703(3)(c) <span class="tag con">Repealed</span></dt><dd>after a substantial modification, whether use was “consistent with, or varied from, the developer’s intended uses”</dd></div>
+        </dl></article>
+        <article class="card"><h3>Changes to the boundaries <small>phase 2</small></h3><dl>
+          <div><dt>OMB M-25-21, §5 <span class="tag accent">In force</span></dt><dd>a significant modification includes “significantly changing the context, scope, or intended purpose”</dd></div>
+          <div><dt>Texas, Gov’t Code §2054.703(b)(2)(B) <span class="tag accent">In force</span></dt><dd>reassess on a material change to the system, its data, or “the intended use of the system”</dd></div>
+          <div><dt>Canada, directive 6.1.3 and scope guide <span class="tag accent">In force</span></dt><dd>update when “functionality or scope” changes; the guide adds “changing the population of clients affected”</dd></div>
+          <div><dt>Colorado SB 26-189, §6-1-1702(2)(a) <span class="tag warn">From 2027</span></dt><dd>notice of “changes to the intended use of, limitations for, or risk mitigation”</dd></div>
+          <div><dt>EU AI Act, Art. 25(1)(c) <span class="tag warn">From 2027</span></dt><dd>a deployer whose change of purpose makes a system high-risk is treated as its provider</dd></div>
+        </dl></article>
+      </div>
+      <p class="src">Status is for the regime’s own subject: OMB binds federal agencies, the Canadian directive and UK record bind their governments, and the health-IT rule covers certified software. EU definitions already apply; the high-risk duties follow on 2 December 2027.</p>
+    </section>
+
+    <section class="qs" id="q-ideas">
+      <h2>Two ideas to borrow</h2>
+      <div class="two">
+        <div class="card"><h3>Marketing counts</h3><p>The EU reads intended purpose from sales material as well as instructions (Art. 3(12)). FDA reads it from labeling, advertising and statements (21 CFR 801.4). Colorado asks what was “intended, documented, marketed, advertised, configured, or contracted”. A vendor cannot sell a tool broadly and disclaim it narrowly.</p></div>
+        <div class="card"><h3>Boundaries bind both sides</h3><p>EU deployers must follow the instructions for use (Art. 26(1)). Colorado clears a developer of a deployer’s use outside what it intended or contracted for, and keeps the deployer answerable for it (§6-1-1707(5) and (6)). Montana’s contract can do the same.</p></div>
+      </div>
+    </section>
+
+    <section class="qs" id="q-phases">
+      <h2>How to phase it in</h2>
+      <p class="answer">Disclose, then operate within the limits, then verify. The dates are placeholders around the bill’s 2029 audit.</p>
+      <div class="three">
+        <div class="card"><p class="src">Phase 1 · On enactment</p><h3>Disclose</h3><ul class="pts"><li>The vendor states parts (a) to (f) in the Safety Card, on a template the Department of Administration publishes.</li><li>The contract holds the agency to the stated boundaries.</li><li><b>Equivalence:</b> papers made for EU AI Act Art. 13 or Colorado §6-1-1702 count where they cover each part.</li></ul></div>
+        <div class="card"><p class="src">Phase 2 · Suggested: July 2028</p><h3>Operate within them</h3><ul class="pts"><li><b>Out-of-bounds use is a material change.</b> A new purpose, population or decision role triggers the Pillar 2 re-pilot.</li><li><b>Stop rule:</b> below a stated threshold the agency stops relying on the system and tells the vendor.</li><li><b>Yearly statement:</b> each agency reports whether use was consistent with, or varied from, the intended uses.</li></ul></div>
+        <div class="card"><p class="src">Phase 3 · From 2029</p><h3>Verify</h3><ul class="pts"><li>The audit confirms that validation covers the population and setting in (c).</li><li>Vendors may file a change-control plan, as FDA’s device guidance allows. Changes inside it need no new pilot.</li></ul></div>
+      </div>
+      <div class="tw words"><table><thead><tr><th>Wording that leaves room to grow</th><th>What it does</th></tr></thead><tbody><tr><td>“including at a minimum”</td><td>parts can be added later</td></tr><tr><td>“in a form prescribed by the Department”</td><td>the template can tighten</td></tr><tr><td>“the Department may by rule add elements consistent with nationally or internationally recognized standards”</td><td>the definition grows by rule</td></tr><tr><td>“to the extent known”</td><td>eases phase 1 (Colorado uses it for training data); drop it in phase 3</td></tr></tbody></table></div>
+    </section>
+
+    <section class="qs" id="q-against">
+      <h2>What cuts against it?</h2>
+      <ul class="pts">
+        <li><b>Two models retreated this year.</b> Colorado dropped <a href="https://www.skadden.com/insights/publications/2026/06/colorado-repeals-and-replaces-its-ai-act">impact assessments and risk programs</a>. HHS dropped the health-IT source attributes, the most detailed US list of intended-use fields found here.</li>
+        <li><b>Little of the strongest wording binds anyone yet.</b> The EU’s high-risk duties and Colorado’s new act both start in 2027.</li>
+        <li><b>A vendor may not know.</b> A company building on someone else’s model can state its own product’s limits, but not always the model’s.</li>
+        <li><b>Thresholds are the hard part.</b> No source here sets a number for part (f). They ask for a metric and leave the level open.</li>
+      </ul>
+    </section>
+
+    <section class="qs" id="q-who">
+      <h2>Who works on this?</h2>
+      <p class="answer">Few are funded for it: one grant in AISafety.fund’s data mentions procurement.</p>
+      <details class="layer"><summary><span class="layer-kind">5 organisations</span><span class="layer-what"><span class="layer-title">Government use of AI</span><span class="layer-inside">procurement, benefits, courts</span></span></summary><div class="layer-body"><div class="tw words"><table><thead><tr><th>Organisation</th><th>All grants in the data</th><th>Closest grant</th><th>Start with</th></tr></thead><tbody><tr><td>Center for Democracy and Technology</td><td>$1.3M</td><td>$40k, MacArthur 2022: federal procurement reforms for AI</td><td><a href="https://cdt.org/insights/report-the-federal-governments-power-of-the-purse-enacting-procurement-policies-and-practices-to-support-responsible-ai-use/">The Federal Government’s Power of the Purse</a> (2024)</td></tr><tr><td>Upturn</td><td>$1.7M</td><td>$900k, MacArthur 2024: courts, housing, labor, public benefits</td><td>Its public-benefits work</td></tr><tr><td>AI Now Institute</td><td>$3.9M</td><td>$2.0M, MacArthur 2025: general support, public accountability</td><td><a href="https://ainowinstitute.org/publications/policy-brief/ai-now-submission-to-the-office-and-management-and-budget-on-ai-guidelines">Submission to OMB on AI guidelines</a></td></tr><tr><td>Federation of American Scientists</td><td>$3.0M</td><td>Five grants; none names procurement</td><td><a href="https://fas.org/publication/how-governments-purchase-ai-fair/">How governments purchase AI</a></td></tr><tr><td>Brennan Center for Justice</td><td>$450k</td><td>$450k, MacArthur 2024: limits to government AI use</td><td>Its Liberty and National Security program</td></tr></tbody></table></div></div></details>
+      <details class="layer"><summary><span class="layer-kind">5 organisations</span><span class="layer-what"><span class="layer-title">Standards and definitions</span><span class="layer-inside">for exact wording</span></span></summary><div class="layer-body"><div class="tw words"><table><thead><tr><th>Organisation</th><th>All grants in the data</th><th>Closest grant</th><th>Start with</th></tr></thead><tbody><tr><td>AI Standards Lab</td><td>$1.1M</td><td>$470k, Coefficient Giving 2026: AI policy standards development</td><td>Its standards work</td></tr><tr><td>Berkeley Center for Long-Term Cybersecurity</td><td>$808k</td><td>$200k, Coefficient Giving 2024: AI risk management frameworks</td><td><a href="https://cltc.berkeley.edu/berkeley-gpai-profile-v1-2/">GPAI risk profile v1.2</a></td></tr><tr><td>Stanford, Transparency Index</td><td>$250k est.</td><td>AI Safety Fund 2024, this project only</td><td><a href="https://arxiv.org/pdf/2512.10169">2025 index</a>, downstream indicators</td></tr><tr><td>SaferAI</td><td>$1.7M</td><td>$115k, Longview 2025: AI risk management standards</td><td>Its risk-management standards</td></tr><tr><td>Partnership on AI</td><td>$3.3M</td><td>$750k, MacArthur 2025: general support</td><td>Its documentation work</td></tr></tbody></table></div></div></details>
+      <details class="layer"><summary><span class="layer-kind">6 organisations</span><span class="layer-what"><span class="layer-title">Audits and evaluations</span><span class="layer-inside">for the attestation section</span></span></summary><div class="layer-body"><div class="tw words"><table><thead><tr><th>Organisation</th><th>All grants in the data</th><th>Closest grant</th><th>Start with</th></tr></thead><tbody><tr><td>AVERI</td><td>$5.0M</td><td>$5.0M, Coefficient Giving 2025: third-party AI auditing</td><td><a href="https://www.averi.org/about">About AVERI</a></td></tr><tr><td>METR</td><td>$23.4M</td><td>$17.8M of it for evaluations</td><td>Evaluation reports</td></tr><tr><td>RAND CAST</td><td>$21.0M</td><td>$21.0M, The Audacious Project</td><td>Evaluation research</td></tr><tr><td>UC Berkeley, Algorithm Auditing Project</td><td>$500k</td><td>$500k, MacArthur 2023, this project only</td><td>Policy guidance on accountability</td></tr><tr><td>Trinity College Dublin, AI Accountability Lab</td><td>$400k</td><td>$400k, MacArthur 2024, this project only</td><td>Audit frameworks</td></tr><tr><td>OpenMined</td><td>$19.6M</td><td>$10.9M, Coefficient Giving 2025: secure enclaves for evaluation</td><td>Auditor-access tools</td></tr></tbody></table></div></div></details>
+      <div class="card"><h3>Outside the grant data</h3><ul class="pts"><li><a href="https://sanjoseca.gov/your-government/departments-offices/information-technology/ai-reviews-algorithm-register/govai-coalition">GovAI Coalition</a>: public agencies, started by San José. Vendors complete an AI FactSheet that is kept in a shared registry. The closest working version of the card.</li><li><a href="https://hai.stanford.edu/assets/files/hai-reglab-issue-brief-blueprint-for-evaluating-ai-public-administration.pdf">Stanford RegLab</a>: a blueprint for evaluating AI in public administration.</li><li><a href="https://www.open-contracting.org/2026/04/01/is-your-government-ready-to-buy-ai/">Open Contracting Partnership</a>: is your government ready to buy AI? (2026)</li><li><a href="https://www.aaas.org/sites/default/files/2025-09/AI_Procurement_Taraaz_CRCR_2025.pdf">Taraaz and CRCR</a>: a guide to buying public-sector AI (2025).</li></ul></div>
+      <p class="src">Itemised grants from <a href="https://aisafety.fund/">AISafety.fund</a> (CC BY-NC-SA 4.0), US$, pulled 29 and 30 November 2026. Totals are for all of an organisation’s grants unless marked. The data follows AI-safety funders, so public-interest technology money is under-counted. The listed publications are starting points and have not been reviewed here. Nobody has been contacted.</p>
+    </section>
+
+    <section class="qs" id="q-src">
+      <h2>Sources, and how each was read</h2>
+      <div class="tw words"><table><thead><tr><th>Source</th><th>Read</th><th>Note</th></tr></thead><tbody>
+        <tr><td><a href="https://leg.colorado.gov/bills/sb26-189">Colorado SB 26-189</a></td><td><span class="tag accent">Text</span></td><td>Enrolled act. Signed 14 May 2026; applies from 1 January 2027. Attorney General rules due by then.</td></tr>
+        <tr><td><a href="https://leg.colorado.gov/bills/sb24-205">Colorado SB 24-205</a></td><td><span class="tag accent">Text</span></td><td>Enrolled 2024 act. Repealed by SB 26-189 before its duties applied.</td></tr>
+        <tr><td><a href="https://capitol.texas.gov/tlodocs/89R/billtext/html/SB01964F.htm">Texas SB 1964 (2025)</a></td><td><span class="tag accent">Text</span></td><td>Enrolled act, effective 1 September 2025. Agency rules not checked.</td></tr>
+        <tr><td><a href="https://mca.legmt.gov/bills/mca/title_0020/chapter_0210/part_0010/section_0040/0020-0210-0010-0040.html">Montana MCA 2-21-103 and 104</a></td><td><span class="tag accent">Text</span></td><td>MCA 2025, from HB 178.</td></tr>
+        <tr><td><a href="https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf">OMB M-25-21 (April 2025)</a></td><td><span class="tag accent">Text</span></td><td>Replaced M-24-10. Pilots are exempt if limited, certified and tracked.</td></tr>
+        <tr><td><a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/">NIST AI RMF 1.0</a></td><td><span class="tag accent">Text</span></td><td>A revision is in progress.</td></tr>
+        <tr><td><a href="https://www.law.cornell.edu/cfr/text/45/170.315">Health IT, 45 CFR 170.315(b)(11)</a></td><td><span class="tag accent">Text</span></td><td>Read before the change. The <a href="https://www.mcguirewoods.com/client-resources/alerts/2026/10/hhs-finalizes-hti-5-narrowing-health-it-certification-and-deferring-information-blocking-changes/">HTI-5 rule</a> (28 October 2026) drops the requirement. The rule’s general effective date is 28 December; the date for this criterion was not confirmed.</td></tr>
+        <tr><td><a href="https://www.law.cornell.edu/cfr/text/21/801.4">FDA, 21 CFR 801.4</a></td><td><span class="tag accent">Text</span></td><td>Intended uses of devices.</td></tr>
+        <tr><td><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence">FDA change-control plans (August 2025)</a></td><td><span class="tag warn">Part of text</span></td><td>Landing page and passages on intended use.</td></tr>
+        <tr><td><a href="https://artificialintelligenceact.eu/article/3/">EU AI Act, Arts. 3, 9, 10, 13, 25, 26</a></td><td><span class="tag warn">Part of text</span></td><td>Unofficial mirror, with some passages cut off. Check EUR-Lex. High-risk duties apply from 2 December 2027 under the <a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">amendment in force since July 2026</a>.</td></tr>
+        <tr><td><a href="https://www.gov.uk/government/publications/algorithmic-transparency-template">UK ATRS template v4 (May 2025)</a></td><td><span class="tag accent">Text</span></td><td>Template file and guidance.</td></tr>
+        <tr><td><a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/guide-scope-directive-automated-decision-making.html">Canada, automated decisions directive</a></td><td><span class="tag warn">Part of text</span></td><td>A November 2024 redline and the scope guide. Final June 2025 text not read.</td></tr>
+        <tr><td><a href="https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm">China, Generative AI Measures (2023)</a></td><td><span class="tag accent">Text</span></td><td>Official Chinese text; English is our own.</td></tr>
+        <tr><td><a href="https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways">Korea, AI Basic Act (2026)</a></td><td><span class="tag warn">Summaries</span></td><td>No intended-use wording found, so it is not in the cards.</td></tr>
+      </tbody></table></div>
+      <p class="src">Not covered: Brazil, Japan, the Council of Europe convention, and California’s automated decision rules.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="res">
+      <a href="experiments.html">Experiment 01: who funds AI safety</a>
+      <a href="experiments-cycles.html">Experiment 02: cycles in Why Nations Fail</a>
+      <a href="experiments-nvidia.html">Experiment 03: NVIDIA due diligence</a>
+      <a href="timelines.html">Timelines</a>
+      <a href="index.html">All goals of this site</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js?v=4"></script>
+<i id="page-end" hidden></i>
+<script>document.documentElement.classList.remove("pre");</script>
+</body>
+</html>
