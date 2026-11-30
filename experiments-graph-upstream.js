@@ -12,7 +12,7 @@
   const pct1 = x => (x * 100).toFixed(1) + "%";
   const NS = "http://www.w3.org/2000/svg";
   const CLS = ["lab", "stake", "none", "unknown"];
-  const CLSNAME = { lab: "A lab pays", stake: "Giver named as an investor in a lab", none: "No lab tie on record", unknown: "Cannot be traced" };
+  const CLSNAME = { lab: "A lab pays", stake: "Giver named as an investor in a lab", none: "No lab tie on record", unknown: "Donors not named" };
   const orgOf = Object.fromEntries(D.orgs.map(o => [o.k, o]));
   const entOf = Object.fromEntries(F.entries.map(e => [e.id.replace(/^f_/, ""), e]));
   const name = k => (entOf[k] || {}).name || k, short = k => (entOf[k] || {}).short || k;
@@ -30,7 +30,7 @@
 
   /* ---------- a path in words ---------- */
   function pathText(k, p) {
-    const [so, c, fs, x] = p, S = D.sources[so];
+    const [so, c, fs] = p, S = D.sources[so];
     const chain = [S.name].concat(fs.filter(f => f !== "investment").map(f => f.startsWith("@") ? short(f.slice(1)) : D.funders[f] || f), [short(k)]);
     const uniq = chain.filter((v, i) => i === 0 || v !== chain[i - 1]);
     return (c === "stake" ? "Stake in " + (S.lab === "anthropic" ? "Anthropic" : "a lab") + ", held by " : "") + uniq.join(" → ");
@@ -44,10 +44,10 @@
 
   /* ---------- scene A: the four, traced upstream ---------- */
   const FOUR = ["redwood_research", "apollo", "metr", "goodfire"];
-  const FUND_ORDER = ["coefficient-giving", "sff", "frontier-model-forum-ai-safety-fund", "advanced-research-invention-agency", "manifund", "longview-philanthropy", "future-of-life-institute", "audacious-project", "notitem", "vc"];
-  const FUND_NAME = { "notitem": "Donors METR names, amounts not published", "vc": "Goodfire’s investors", "sff": "Survival and Flourishing Fund" };
-  const GIVERS = ["moskovitz", "tallinn", "schmidt", "macro", "fmf", "anthropic", "uk", "buterin", "unk"];
-  const GIVER_NAME = { unk: "Cannot be traced", fmf: "The labs, through their forum", anthropic: "Anthropic, as an investor", macro: "Macroscopic", moskovitz: "Dustin Moskovitz and Cari Tuna", schmidt: "Eric Schmidt" };
+  const FUND_ORDER = ["coefficient-giving", "sff", "frontier-model-forum-ai-safety-fund", "advanced-research-invention-agency", "manifund", "longview-philanthropy", "future-of-life-institute", "audacious-project", "commit", "gfA", "gfB"];
+  const FUND_NAME = { commit: "METR’s $71M of commitments, 2026", gfA: "Goodfire’s Series A, 2025", gfB: "Goodfire’s Series B, 2026", sff: "Survival and Flourishing Fund" };
+  const GIVERS = ["moskovitz", "tallinn", "schmidt", "macro", "fmf", "uk", "unk", "buterin", "packard", "g_aud", "g_metr", "anthropic", "g_gfa", "g_gfb"];
+  const GIVER_NAME = { unk: "Donors not named", g_aud: "Audacious donors, a named group", g_metr: "Supporters METR names, no amounts", g_gfa: "Menlo, Lightspeed and four others", g_gfb: "B Capital, Lightspeed and seven others", fmf: "The labs, through their forum", anthropic: "Anthropic, as an investor", macro: "Macroscopic", moskovitz: "Dustin Moskovitz and Cari Tuna", schmidt: "Eric Schmidt" };
   const LABS = [["openai", "OpenAI"], ["anthropic", "Anthropic"], ["deepmind", "Google DeepMind"], ["meta", "Meta"], ["amazon", "Amazon"]];
   /* named by the organisation itself, with no amount */
   const NAMED = [["schmidt", "metr", "METR names Schmidt Sciences among the donors to its $71M. No amount."], ["schmidt", "goodfire", "Goodfire names Eric Schmidt in its Series B. No amount."], ["macro", "apollo", "Apollo names Macroscopic Ventures in its seed round. No amount."]];
@@ -58,8 +58,10 @@
   const ribbons = [];
   FOUR.forEach(k => orgOf[k].paths.forEach(p => {
     const [so, c, fs, x] = p;
-    const f = so === "notitem" ? "notitem" : so === "vc" || fs[0] === "investment" ? "vc" : fs[fs.length - 1];
-    ribbons.push({ k, g: c === "unknown" ? "unk" : so, f, c, x, p });
+    const f = so === "g_metr" || so === "packard" ? "commit" : so === "g_gfb" ? "gfB" : fs[0] === "investment" ? "gfA" : fs[fs.length - 1];
+    /* a group whose split is not published is drawn in two parts, the estimated share with a lab stake and the rest */
+    if (c === "group") { const m = D.groups[so].sim[0]; [["stake", m], ["none", 1 - m]].forEach(([cc, w]) => { if (w > 0) ribbons.push({ k, g: so, f, c: cc, x: x * w, p, est: true }); }); }
+    else ribbons.push({ k, g: c === "unknown" ? "unk" : so, f, c, x, p });
   }));
   const sum = (key, v) => ribbons.filter(r => r[key] === v).reduce((a, r) => a + r.x, 0);
 
@@ -98,8 +100,8 @@
     const gR1 = el("g", { class: "c-g" }, svg), gR2 = el("g", {}, svg);
     ribbons.forEach(r => {
       const sw = Math.max(r.x * k, 1.4);
-      r.e1 = el("path", { class: "rb r1", "data-c": r.c, d: curve(X.g + nw, r.yg, X.f, r.yf1), "stroke-width": sw }, gR1);
-      r.e2 = el("path", { class: "rb r2", "data-c": r.c, d: curve(X.f + nw, r.yf2, X.o, r.yo), "stroke-width": sw }, gR2);
+      r.e1 = el("path", { class: "rb r1" + (r.est ? " est" : ""), "data-c": r.c, d: curve(X.g + nw, r.yg, X.f, r.yf1), "stroke-width": sw }, gR1);
+      r.e2 = el("path", { class: "rb r2" + (r.est ? " est" : ""), "data-c": r.c, d: curve(X.f + nw, r.yf2, X.o, r.yo), "stroke-width": sw }, gR2);
       [r.e1, r.e2].forEach(e => { e.__r = r; });
     });
     /* stakes and named givers: lines, not flows */
@@ -135,7 +137,7 @@
     cols.g.forEach(n => {
       const z = HELD[n.id] && !n.v;
       if (z) el("circle", { class: "nd named", cx: X.g + nw / 2, cy: n.mid, r: 4 }, gN); else el("rect", { class: "nd", x: X.g, y: n.y, width: nw, height: n.h, rx: 2 }, gG);
-      out += tag("g" + (z ? " nm" : ""), X.g + nw + 7, n.mid, colW.g, n.label, z ? "named, no amount" : n.id === "unk" ? pct(n.v / 4) + " of the four’s money, each weighed the same" : "");
+      out += tag("g" + (z ? " nm" : ""), X.g + nw + 7, n.mid, colW.g, n.label, z ? "named, no amount" : /^g_/.test(n.id) ? (D.groups[n.id].sim[0] ? "about " + pct(D.groups[n.id].sim[0]) + " with a lab stake, estimated" : "no lab stake on record") : "");
     });
     LABS.forEach(([id, t]) => { el("circle", { class: "nd labn", "data-lab": id, cx: X.lab + 7, cy: LY[id], r: wide ? 7 : 5 }, gL); out += tag("l" + (id === "meta" || id === "amazon" ? " late" : ""), X.lab + 20, LY[id], colW.lab, t); });
     $$('[data-lab="meta"],[data-lab="amazon"]', gL).forEach(e => e.classList.add("late"));
@@ -146,6 +148,8 @@
     const p = e.target.closest && e.target.closest("path"), r = p && p.__r, st = +A.dataset.s;
     if (r && st !== 3) {
       if (hot !== r) { hot = r; A.classList.add("hov"); ribbons.forEach(z => [z.e1, z.e2].forEach(x => x.classList.toggle("hot", z === r))); }
+      const gr = r.est && D.groups[r.p[0]];
+      if (gr && st > 0) { tipAt(e, `<b>${esc(D.sources[r.p[0]].name)}: ${esc(pct(r.p[3]))} of ${esc(short(r.k))}’s recorded money</b>${esc(gr.members.map(m => m[0] + (m[1] ? " (lab stake)" : "")).join(", "))}. Split not published. Estimated part with a stake: ${pct(gr.sim[0])}, range ${pct(gr.sim[1])} to ${pct(gr.sim[2])}.`); return; }
       const body = st === 0 ? (FUND_NAME[r.f] || D.funders[r.f] || r.f) + " → " + short(r.k) : pathText(r.k, r.p);
       tipAt(e, `<b>${esc(pct(st === 0 ? ribbons.filter(z => z.k === r.k && z.f === r.f).reduce((a, z) => a + z.x, 0) : r.x))} of ${esc(short(r.k))}’s recorded money</b>${esc(body)}${st > 0 && r.c === "stake" ? ". Inferred, " + (r.p[2].length + 1) + " steps." : ""}`);
     } else if (p && p.__t) tipAt(e, p.__t); else clearA();
@@ -162,8 +166,8 @@
   const groupOf = k => { if (R.home[k]) return R.home[k][0]; const e = entOf[k]; return R.groups.find(g => e.cats.includes(g)) || "other"; };
   const catLabel = Object.fromEntries(F.cats.map(c => [c.id, c.label]));
   const rows = R.groups.concat(["other"]).map(g => ({ g, items: D.orgs.filter(o => groupOf(o.k) === g) })).filter(r => r.items.length);
-  const dom = (o, mode) => { const c = o.c.slice(), m = mode ? mtOf(o) : 0; c[1] -= m; c[2] += m; return CLS[c.indexOf(Math.max(...c))]; };
-  const val = (o, mode) => Math.max(0, linked(o) - (mode ? mtOf(o) : 0));
+  const dom = (o, mode) => { const c = o.e.slice(), m = mode ? mtOf(o) : 0; c[1] -= m; c[2] += m; return CLS[c.indexOf(Math.max(...c))]; };
+  const val = (o, mode) => Math.max(0, o.e[0] + o.e[1] - (mode ? mtOf(o) : 0));
   let dots = [];
   function drawB() {
     const [w, h] = size(B);
@@ -200,7 +204,7 @@
         return at;
       });
       r.items.forEach(o => {
-        const g = el("g", { class: "dot" + (FOUR.includes(o.k) ? " pk" : "") }, svg), c = el("circle", { r: rad(o) }, g);
+        const g = el("g", { class: "dot" + (FOUR.includes(o.k) ? " pk" : "") + (o.lv[1] > 0.5 ? " est" : "") }, svg), c = el("circle", { r: rad(o) }, g);
         g.__o = o; dots.push({ o, g, c, p: [pos[0].get(o.k), pos[1].get(o.k)] });
       });
       y += rh;
@@ -229,31 +233,44 @@
     if (!g) { tip.hidden = true; return; }
     const o = g.__o, mode = +B.dataset.m;
     const best = o.paths.filter(p => p[1] !== "unknown").slice(0, 2).map(p => `${pct(p[3])}: ${pathText(o.k, p)}`);
-    tipAt(e, `<b>${esc(name(o.k))}, ${money(o.usd)}</b>${mode ? pct(val(o, 1)) + " without Moskovitz and Tuna" : pct(val(o, 0)) + " traces to a lab or a stakeholder"}; ${pct(o.c[3])} cannot be traced.${best.length ? "<br>" + best.map(esc).join("<br>") : ""}`);
+    tipAt(e, `<b>${esc(name(o.k))}, ${money(o.usd)}</b>${mode ? pct(val(o, 1)) + " without Moskovitz and Tuna" : pct(val(o, 0)) + " traces to a lab or a stakeholder"}${o.lv[1] > 0.05 ? ", estimated, range " + pct(Math.max(0, o.r[0] - (mode ? mtOf(o) : 0))) + " to " + pct(Math.max(0, o.r[1] - (mode ? mtOf(o) : 0))) : ""}. Givers named with amounts ${pct(o.lv[0])}, named without ${pct(o.lv[1])}, decider only ${pct(o.lv[2] + o.lv[3])}.${best.length ? "<br>" + best.map(esc).join("<br>") : ""}`);
   });
   B.addEventListener("pointerleave", () => { tip.hidden = true; });
 
   /* ---------- scene C: all of it, by giver ---------- */
-  const LATE = { moskovitz: { stake: "Dustin Moskovitz and Cari Tuna, since May 2021", none: "Dustin Moskovitz and Cari Tuna, before the stake" }, tallinn: { stake: "Jaan Tallinn, since May 2021", none: "Jaan Tallinn, before the stake" }, notitem: { unknown: "METR’s donors, amounts not published" }, vc: { unknown: "Investors, split not published" } };
+  const LATE = { moskovitz: { stake: "Dustin Moskovitz and Cari Tuna, since May 2021", none: "Dustin Moskovitz and Cari Tuna, before the stake" }, tallinn: { stake: "Jaan Tallinn, since May 2021", none: "Jaan Tallinn, before the stake" }, cgother: { unknown: "Other Coefficient Giving donors, not named" } };
   function drawC() {
     const top = D.meta.src.filter(z => z[2] / T >= 0.0035), labRow = [["labs", "lab", D.meta.tot[0]]];
     const list = top.filter(z => z[1] !== "lab").concat(labRow).sort((a, b) => b[2] - a[2]);
     const rest = {}; D.meta.src.filter(z => z[1] !== "lab" && z[2] / T < 0.0035).forEach(z => { rest[z[1]] = (rest[z[1]] || 0) + z[2]; });
-    const max = list[0][2], tot = D.meta.tot;
+    const max = list[0][2], tot = D.meta.tot, grp = D.meta.src.filter(z => z[1] === "group").reduce((a, z) => a + z[2], 0);
+    const seg = [["lab", tot[0], "a lab pays"], ["stake", tot[1], "giver named as an investor in a lab"], ["none", tot[2], "no lab tie on record"], ["group", grp, "givers named, split not published"], ["unknown", tot[3] - grp, "donors not named"]];
     C.innerHTML = `<p class="mcap"><b>${money(T)} on record to ${D.orgs.length} third parties, by what it traces to.</b></p>` +
-      `<div class="uband">${tot.map((v, i) => `<i data-c="${CLS[i]}" style="--w:${(v / T * 100).toFixed(2)}"></i>`).join("")}</div>` +
-      `<div class="ukey">${tot.map((v, i) => `<span><i data-c="${CLS[i]}"></i><b>${pct1(v / T)}</b> ${CLSNAME[CLS[i]].toLowerCase()}</span>`).join("")}</div>` +
+      `<div class="uband">${seg.map(z => `<i data-c="${z[0]}" style="--w:${(z[1] / T * 100).toFixed(2)}"></i>`).join("")}</div>` +
+      `<div class="ukey">${seg.map(z => `<span><i data-c="${z[0]}"></i><b>${pct1(z[1] / T)}</b> ${z[2]}</span>`).join("")}</div>` +
       `<div class="ubars">${list.map(([so, c, v]) => `<div><span>${esc(so === "labs" ? "The labs themselves" : (LATE[so] && LATE[so][c]) || D.sources[so].name)}</span><i data-c="${c}" style="--w:${(v / max).toFixed(4)}"></i><em>${pct1(v / T)}</em></div>`).join("")}</div>` +
       `<p class="mcap">Givers under 0.35% are left out of the bars and kept in the totals. Fees that labs pay for evaluations and benchmarks are not published, so the labs’ share is a lower bound.</p>`;
   }
 
+  /* ---------- how well each is traced ---------- */
+  const LV = [["A", "Giver named, amount published"], ["B", "Givers named, split not published"], ["C", "Only the decider named"], ["D", "Nothing named"]];
+  const bar = (lab, lv, note) => `<div class="lvrow"><span>${esc(lab)}</span><i>${lv.map((v, i) => v > 0 ? `<u data-l="${LV[i][0]}" style="--w:${(v * 100).toFixed(3)}"></u>` : "").join("")}</i><em>${note}</em></div>`;
+  const over = n => D.orgs.filter(o => o.lv.slice(0, n).reduce((a, b) => a + b, 0) > 0.5).length;
+  $("#lvBars").innerHTML = FOUR.map(k => { const o = orgOf[k]; return bar(short(k), o.lv, pct(o.lv[0] + o.lv[1])); }).join("") + bar("All " + D.orgs.length + ", by money", D.meta.ltot.map(v => v / T), pct((D.meta.ltot[0] + D.meta.ltot[1]) / T));
+  $("#lvKey").innerHTML = LV.map(z => `<span><i data-l="${z[0]}"></i>${z[1]}</span>`).join("");
+  put("ovA", over(1)); put("ovB", over(2)); put("ovC", over(3)); put("ovN", D.orgs.length);
+  const rest = D.orgs.filter(o => o.lv[0] + o.lv[1] <= 0.5); put("ovR", rest.length); put("ovRusd", money(rest.reduce((a, o) => a + o.usd, 0))); put("ovRn", rest.map(o => short(o.k)).join(", "));
+  put("uEst", pct1((D.meta.etot[1]) / T)); put("uEr0", pct1(D.meta.erange[0] / T)); put("uEr1", pct1(D.meta.erange[1] / T));
+  put("gfS", pct(orgOf.goodfire.e[1])); put("gfR0", pct(orgOf.goodfire.r[0])); put("gfR1", pct(orgOf.goodfire.r[1])); put("mtS", pct(orgOf.metr.e[1])); put("mtR0", pct(orgOf.metr.r[0])); put("mtR1", pct(orgOf.metr.r[1]));
+  $("#grTbl").innerHTML = `<thead><tr><th>Group</th><th>Who is named, lab stakes marked</th><th>Where the stake is on record</th><th>Estimated part with a stake</th></tr></thead><tbody>` + Object.entries(D.groups).map(([g, v]) => `<tr><td>${esc(D.sources[g].name)}${D.sources[g].url ? ` <a href="${esc(D.sources[g].url)}">Source</a>` : ""}</td><td>${v.members.map(m => (m[1] ? "<b>" + esc(m[0]) + "</b>" : esc(m[0])) + (v.lead.includes(m[0]) ? " (lead)" : "")).join(", ")}. ${esc(v.note)}</td><td>${esc(v.members.filter(m => m[1]).map(m => m[0] + ": " + m[2]).join("; ") || "None found in the sources read")}</td><td>${pct(v.sim[0])}, range ${pct(v.sim[1])} to ${pct(v.sim[2])}</td></tr>`).join("") + "</tbody>";
+
   /* ---------- the controls ---------- */
   const pick = (nav, fn) => { const bs = $$("button", nav); bs.forEach(b => b.addEventListener("click", () => { bs.forEach(z => z.setAttribute("aria-pressed", String(z === b))); fn(+b.dataset.v); })); };
-  const NOTE = ["Who pays the four, on record. Every bar on the right is one organisation’s money, drawn the same height.", "The people and governments behind the funders. Grey cannot be traced.", "Dashed lines are stakes in a lab, or gifts with no published amount. No money comes down them from a lab.", "Access is not money: models, tokens, data and staff time. The money fades so the two are not added."];
+  const NOTE = ["Who pays the four, on record. Every bar on the right is one organisation’s money, drawn the same height.", "The people, firms and governments behind the funders. Striped bands are givers who are named with no published split; their colours are estimates. Grey donors are not named.", "Dashed lines are stakes in a lab, or gifts with no published amount. No money comes down them from a lab.", "Access is not money: models, tokens, data and staff time. The money fades so the two are not added."];
   const setA = v => { A.dataset.s = v; $("#upNote").textContent = NOTE[v]; clearA(); };
   pick($("#upNavA"), setA); pick($("#upNavB"), v => { B.dataset.m = v; placeB(); });
   const build = () => { drawA(); drawB(); drawC(); };
-  $$(".upKey:not(.gkey)").forEach(k => { k.innerHTML = CLS.map(c => `<span><i data-c="${c}"></i>${CLSNAME[c]}</span>`).join(""); });
+  $$(".upKey:not(.gkey)").forEach(k => { k.innerHTML = CLS.map(c => `<span><i data-c="${c}"></i>${CLSNAME[c]}</span>`).join("") + `<span><i class="est"></i>Striped or pale: givers named, split estimated</span>`; });
   setA(1); build();
   let rz = 0;
   window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(build, 180); });
@@ -262,9 +279,9 @@
   /* ---------- tables ---------- */
   const th = cs => `<thead><tr>${cs.map(c => `<th>${c}</th>`).join("")}</tr></thead>`, tr = cs => `<tr>${cs.map(c => `<td>${c}</td>`).join("")}</tr>`;
   const rng = (lo, hi) => lo.toFixed(2) === hi.toFixed(2) ? lo.toFixed(2) : lo.toFixed(2) + " to " + hi.toFixed(2);
-  $("#upB2").innerHTML = th(["Organisation", "Lab", "Stake", "No tie", "Untraced", "Budget score B, recorded lab money", "B, a stake counted in full"]) + "<tbody>" +
-    FOUR.map(k => { const c = orgOf[k].c, [l, s, , u] = c; return tr([esc(name(k))].concat(c.map(pct), [(1 - l).toFixed(2), rng(Math.max(0, 1 - l - s - u), 1 - l - s)])); }).join("") + "</tbody>";
+  $("#upB2").innerHTML = th(["Organisation", "Named, with amounts", "Named, no amounts", "Decider only", "Stake, published", "Stake, estimated", "Range", "Budget score B, recorded lab money", "B, a stake counted in full"]) + "<tbody>" +
+    FOUR.map(k => { const c = orgOf[k].c, [l, s, , u] = c; const o = orgOf[k]; return tr([esc(name(k)), pct(o.lv[0]), pct(o.lv[1]), pct(o.lv[2] + o.lv[3]), pct(s), pct(o.e[1]), pct(o.r[0] - l) + " to " + pct(o.r[1] - l), (1 - l).toFixed(2), rng(Math.max(0, 1 - o.r[1]), 1 - o.r[0])]); }).join("") + "</tbody>";
   $("#upSrc").innerHTML = th(["Giver", "Class", "Why"]) + "<tbody>" + Object.entries(D.sources).filter(([, s]) => s.why).map(([, s]) => tr([esc(s.name), CLSNAME[s.cls] + (s.cls === "stake" ? ", from " + s.since : ""), esc(s.why) + (s.url ? ` <a href="${esc(s.url)}">Source</a>` : "")])).join("") + "</tbody>";
-  $("#upTbl").innerHTML = th(["Organisation", "On record", "Lab", "Stake", "No tie", "Untraced", "Largest path"]) + "<tbody>" +
-    D.orgs.map(o => tr([esc(name(o.k)), money(o.usd)].concat(o.c.map(pct), [o.paths.length ? pct(o.paths[0][3]) + ": " + esc(pathText(o.k, o.paths[0])) + (o.paths[0][1] === "stake" ? " (inferred)" : "") : ""]))).join("") + "</tbody>";
+  $("#upTbl").innerHTML = th(["Organisation", "On record", "Named, with amounts", "Named, no amounts", "Decider only", "Lab", "Stake, published", "Stake, estimated", "Largest path"]) + "<tbody>" +
+    D.orgs.map(o => tr([esc(name(o.k)), money(o.usd), pct(o.lv[0]), pct(o.lv[1]), pct(o.lv[2] + o.lv[3]), pct(o.c[0]), pct(o.c[1]), pct(o.e[1])].concat([o.paths.length ? pct(o.paths[0][3]) + ": " + esc(pathText(o.k, o.paths[0])) + (o.paths[0][1] === "stake" ? " (inferred)" : "") : ""]))).join("") + "</tbody>";
 })();

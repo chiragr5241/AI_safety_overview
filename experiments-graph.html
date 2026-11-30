@@ -136,7 +136,19 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
 #tip b { font-weight: 700; display: block; }
 /* the upstream figure */
 [data-c="lab"] { --c: var(--u-lab); } [data-c="stake"] { --c: var(--u-stake); } [data-c="none"] { --c: var(--u-none); } [data-c="unknown"] { --c: var(--u-unknown); }
+.uband i[data-c="group"], .ukey i[data-c="group"], .ubars i[data-c="group"] { background: repeating-linear-gradient(135deg, var(--k-else) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--k-else); }
+.ubars i[data-c="group"] { transform: none; clip-path: inset(0 calc(100% - var(--w) * 100%) 0 0); box-shadow: none; }
+.upKey i.est { background: repeating-linear-gradient(90deg, var(--muted) 0 3px, transparent 3px 5px); }
+.lvbars { display: grid; gap: 8px; font-family: var(--font-label); font-size: .86rem; }
+.lvrow { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 4rem; gap: 12px; align-items: center; }
+.lvrow > i { display: flex; gap: 2px; height: 20px; }
+.lvrow u { flex: var(--w) 0 1px; text-decoration: none; }
+.lvrow em { font-style: normal; font-family: var(--font-mono); font-size: .82rem; text-align: right; }
+[data-l="A"] { background: var(--accent); } [data-l="B"] { background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--accent); } [data-l="C"] { background: var(--u-unknown); } [data-l="D"] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.lvkey { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--font-label); font-size: .8rem; color: var(--muted); } .lvkey span { display: inline-flex; gap: 6px; align-items: center; } .lvkey i { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+@media (max-width: 700px) { .lvrow { grid-template-columns: 7rem minmax(0, 1fr) 3rem; font-size: .76rem; } }
 .rb { fill: none; stroke: var(--c); stroke-opacity: .5; transition: stroke .6s, stroke-opacity .4s; }
+.rb.est { stroke-dasharray: 7 3; stroke-opacity: .42; }
 .rb.hot { stroke-opacity: .95; } .hov .rb:not(.hot) { stroke-opacity: .18; }
 .nd { fill: var(--ink); } .nd.named { fill: var(--u-stake); }
 .tie { fill: none; stroke-width: 1.8; } .tie.stk, .tie.nam { stroke: var(--u-stake); stroke-dasharray: 5 4; } .tie.pay, .tie.acc { stroke: var(--u-lab); } .tie.acc { stroke-width: 2; stroke-opacity: .8; }
@@ -163,6 +175,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
 .dot { transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); }
 .dot circle { fill: var(--c); stroke: var(--surface); stroke-width: 1; transition: fill .8s; }
 .dot[data-c="unknown"] circle { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.dot.est circle { fill-opacity: .45; stroke: var(--c); stroke-width: 1.5; stroke-dasharray: 3 2; }
 .dot.pk circle { stroke: var(--ink); stroke-width: 2; }
 .ul.pkn { left: 0; top: 0; font-size: .78rem; font-weight: 700; white-space: nowrap; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 6px var(--surface); }
 #upC { display: grid; gap: 12px; font-family: var(--font-label); }
@@ -240,7 +253,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
       <div class="tw words"><table>
         <thead><tr><th>Method</th><th>What was asked</th><th>Result</th><th>The check</th><th>Held up?</th></tr></thead>
         <tbody>
-          <tr><td>1. Upstream trace</td><td>How much of third parties’ money traces to a lab, or to a giver with a stake in one?</td><td>Labs 0.2%; givers with a stake <span id="uStake0"></span></td><td>Seven readings of the same data move it from <span data-v="sLo"></span> to <span data-v="sHi"></span></td><td><span class="hv p">Turns on one judgement</span></td></tr>
+          <tr><td>1. Upstream trace</td><td>How much of third parties’ money traces to a lab, or to a giver with a stake in one?</td><td>Labs 0.2%; givers with a stake <span id="uStake0"></span> on published amounts, <span id="uEst"></span> with named splits estimated</td><td>Eight readings of the same data move it from <span data-v="sLo"></span> to <span data-v="sHi"></span></td><td><span class="hv p">Turns on one judgement</span></td></tr>
           <tr><td>2. Knock-outs</td><td>Who does the field depend on?</td><td>Without Moskovitz and Tuna, <span data-v="k1"></span> of <span data-v="kn"></span> organisations lose over half</td><td>Arithmetic on the trace</td><td><span class="hv y">Yes, given the trace</span></td></tr>
           <tr><td>3. Betweenness</td><td>Who are the go-betweens?</td><td>SFF, FLI, the Long-Term Future Fund and Coefficient Giving</td><td>200 resamples; unnamed donors removed</td><td><span class="hv y">Yes</span></td></tr>
           <tr><td>4. HITS, PageRank, Katz</td><td>Who matters beyond dollars?</td><td>Katz repeats the count of funders; PageRank lifts a small funder’s main grantee</td><td>Rank correlation with plain counts</td><td><span class="hv p">Little added</span></td></tr>
@@ -249,9 +262,9 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
           <tr><td>7. Reach from labs (personalised PageRank)</td><td>Which organisations do labs reach, and how?</td><td><span data-v="pAll"></span> of <span data-v="pN"></span>; <span data-v="pNo"></span> if stakes are dropped</td><td>Each kind of tie dropped in turn</td><td><span class="hv p">Reach yes, ranking no</span></td></tr>
           <tr><td>8. Shortest paths (Yen)</td><td>By what routes is a lab tied to each of the four?</td><td>Listed below</td><td>Descriptive</td><td><span class="hv y">Yes, as a list</span></td></tr>
           <tr><td>9. Loops (Tarjan, Johnson)</td><td>Does money come back to where it started?</td><td><span data-v="cycT"></span> loop, two legs years apart</td><td>The data counts each dollar once, which hides loops</td><td><span class="hv p">Cannot settle it</span></td></tr>
-          <tr><td>10. Communities (Leiden)</td><td>Are there funding blocs?</td><td>Ten groups, modularity <span data-v="Q"></span></td><td>200 random graphs with the same degrees: <span data-v="Qn"></span></td><td><span class="hv n">No</span></td></tr>
+          <tr><td>10. Communities (Leiden)</td><td>Are there funding blocs?</td><td><span data-v="cn"></span> groups, modularity <span data-v="Q"></span></td><td>200 random graphs with the same degrees: <span data-v="Qn"></span></td><td><span class="hv n">No</span></td></tr>
           <tr><td>11. Co-funding triangles</td><td>Do some funders move together?</td><td><span data-v="tri"></span> triangles</td><td>400 random graphs: <span data-v="trin"></span></td><td><span class="hv n">No</span></td></tr>
-          <tr><td>12. Link prediction, heuristics and graph neural networks</td><td>Can shape predict the next grant?</td><td>Best average precision <span data-v="apBest"></span>, against <span data-v="apBase"></span> from counting links</td><td>Four yearly backtests, <span data-v="foldPos"></span> new ties</td><td><span class="hv p">A little</span></td></tr>
+          <tr><td>12. Link prediction, heuristics and graph neural networks</td><td>Can shape predict the next grant?</td><td>Best average precision <span data-v="apBest"></span>, against <span data-v="apBase"></span> from counting links</td><td>Four yearly backtests, <span data-v="foldPos"></span> new ties</td><td><span class="hv n">Not clearly</span></td></tr>
         </tbody>
       </table></div>
     </section>
@@ -270,23 +283,28 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
     <section class="qs" id="q-trace">
       <h2>How far upstream does the money go?</h2>
       <p>Four organisations, traced to the money behind their funders. A path is worth the product of the shares along it.</p>
+      <h3>How much of it can be traced, and how well</h3>
+      <div class="figwrap"><div class="lvbars" id="lvBars"></div><div class="lvkey" id="lvKey"></div></div>
+      <p class="src">The figure at the right is the part that reaches a named giver. <span id="ovA"></span> of <span id="ovN"></span> third parties pass half on published amounts alone, <span id="ovB"></span> when named givers without amounts count, and <span id="ovC"></span> when a named decision maker counts. The other <span id="ovR"></span> hold <span id="ovRusd"></span> between them, from funds that do not publish their donors: <span id="ovRn"></span>. AISafety.fund asks that undisclosed donors not be identified, so the trace stops there.</p>
+      <p>METR’s donors are public and their amounts are not. One published gift fits its $71M: $350,000 from the Packard Foundation. A reconstruction from 11,583 public documents found no other, and METR does not say its list of supporters is complete. Estimated over 20,000 random splits among the supporters it names, <span id="mtS"></span> of METR’s money comes from givers with a lab stake (range <span id="mtR0"></span> to <span id="mtR1"></span>). For Goodfire it is <span id="gfS"></span> (<span id="gfR0"></span> to <span id="gfR1"></span>): Menlo, Lightspeed, Salesforce Ventures and Eric Schmidt are all named in Anthropic’s own rounds, and DFJ Growth lists xAI.</p>
       <div class="figwrap">
         <div class="pickrow" id="upNavA" role="group" aria-label="Layer"><button type="button" class="chip" data-v="0" aria-pressed="false">Who gives</button><button type="button" class="chip" data-v="1" aria-pressed="true">Whose money</button><button type="button" class="chip" data-v="2" aria-pressed="false">Stakes in labs</button><button type="button" class="chip" data-v="3" aria-pressed="false">Access</button></div>
         <p class="src" id="upNote"></p>
         <div class="plot" id="upA" data-s="1"></div>
         <div class="upKey"></div>
       </div>
-      <p>Then every third party with money on record. <span id="uOver"></span> of <span id="uN"></span> trace more than half to a lab or a stakeholder; <span id="uOver2"></span> once Moskovitz and Tuna’s gifts are set aside. They moved their stake to a nonprofit in early 2025, so as not to profit from it.</p>
+      <p>Then every third party with money on record. <span id="uOver"></span> of <span id="uN"></span> trace more than half to a lab or a stakeholder on published amounts alone; <span id="uOver2"></span> once Moskovitz and Tuna’s gifts are set aside. They moved their stake to a nonprofit in early 2025, so as not to profit from it.</p>
       <div class="figwrap">
         <div class="pickrow" id="upNavB" role="group" aria-label="Reading"><button type="button" class="chip" data-v="0" aria-pressed="true">Every stake counted</button><button type="button" class="chip" data-v="1" aria-pressed="false">Without Moskovitz and Tuna</button></div>
         <div class="plot" id="upB" data-m="0"></div>
         <div class="upKey"></div>
       </div>
       <div class="figwrap"><div id="upC"></div></div>
-      <h3>The same data, read seven ways</h3>
+      <h3>The same data, read eight ways</h3>
       <p class="src">Share of third parties’ recorded money that traces to a giver named as an investor in a lab.</p>
       <div class="hbars" id="senBars"></div>
       <div class="layers">
+        <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">Named givers without a published split</span><span class="layer-inside">Who is in each group, whose lab stake is on record, and the estimate</span></span></summary><div class="layer-body"><div class="tw words"><table id="grTbl"></table></div><p class="src">Estimated with 20,000 random splits among the named givers. A lead investor holds the largest part of its round. The range is the middle 90% of those splits.</p></div></details>
         <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">The four, and their budget score read two ways</span></span></summary><div class="layer-body"><div class="tw"><table id="upB2"></table></div><p class="src">B is the budget part of the OECD index used in the <a href="reports.html#measures">report</a>. A range covers money that cannot be traced.</p></div></details>
         <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">Givers, and why each is classed as it is</span></span></summary><div class="layer-body"><div class="tw words"><table id="upSrc"></table></div></div></details>
         <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">Every third party with money on record</span></span></summary><div class="layer-body"><div class="tw"><table id="upTbl"></table></div></div></details>
@@ -352,13 +370,12 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
         <div class="lphead"><span>Method</span><span>Average precision; the bar spans the four years, the thin line is chance</span><span>Mean</span><span>AUC</span></div>
         <div id="lpPlot"></div>
       </div>
-      <p>All four graph networks beat counting links on average, and GINE beats it in every year (0.053 to 0.166, against 0.030 to 0.118). It is still weak: about three of its top twenty guesses came true. Common neighbours, Adamic-Adar and the rest of the shared-neighbour family do no better than counting.</p>
+      <p>The four networks average 0.097 to 0.109, against 0.089 for counting links and 0.094 once recency is added. No method leads every year: recency does in 2023, GATv2 in 2024, GraphSAGE in 2025 and Adamic-Adar in 2026. With about 100 new ties to learn from, they cannot be told apart. An earlier run on uncorrected names made the networks look better than this.</p>
       <h3>Ties published elsewhere, with no grant row</h3>
-      <p>Thirteen ties on the ecosystem map and in METR’s donor list have no row in the database. <span data-v="hN"></span> could be scored, among <span data-v="cand"></span> candidates: <span data-v="hList"></span>. GINE puts them at the 82nd percentile on average, and simply counting an organisation’s funders puts them at the 85th. Missing ties go to organisations that already have many funders; shape adds nothing beyond that.</p>
+      <p>Thirteen ties on the ecosystem map and in METR’s donor list have no row in the database. <span data-v="hN"></span> could be scored, among <span data-v="cand"></span> candidates: <span data-v="hList"></span>. GINE puts them at the 82nd percentile on average, and simply counting an organisation’s funders puts them at the 87th. Missing ties go to organisations that already have many funders; shape adds nothing beyond that.</p>
       <div class="layers">
         <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">How each method ranks those ties</span></span></summary><div class="layer-body"><div class="tw"><table id="hiTbl"></table></div></div></details>
         <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">The four backtests</span></span></summary><div class="layer-body"><div class="tw"><table id="lpFold"></table></div></div></details>
-        <details class="layer"><summary><span class="layer-kind">Forecast</span><span class="layer-what"><span class="layer-title">Ten links the best method expects next</span><span class="layer-inside">To check against 2027 grants. Not claims that a tie exists</span></span></summary><div class="layer-body"><ol class="pts" id="nxOut"></ol></div></details>
       </div>
     </section>
 
@@ -379,20 +396,25 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
           <li>Coefficient Giving is credited to Good Ventures in full until 2024, then 90% and 85%: AISafety.fund’s best guesses.</li>
           <li>A stake counts only for gifts made after the giver is first named as an investor.</li>
           <li>The Frontier Model Forum’s AI Safety Fund counts as lab money, because the forum decides. Four philanthropies also pay in.</li>
-          <li>Money with no published giver or split goes to “cannot be traced”. It is never filled in.</li>
+          <li>Every path has an evidence level. A: giver named, amount published. B: givers named, split not published, so the split is estimated and kept apart from published figures. C: only the decider is named. D: nothing is named.</li>
+          <li>A lab stake counts when the lab’s own announcement, or the investor’s own site, names it.</li>
+          <li>Checked against AISafety.fund live on 30 November 2026 (data version 19268): all 8,382 of our rows are there unchanged, and 43 have been added since, worth $40,070 (0.002% of the total). Of the 50 largest recipients on the map, 44 match to the dollar; the other six differ by a known choice of who a grant belongs to.</li>
           <li>Link prediction uses only ties dated before each cutoff. A first run used undated totals that leaked later activity, and was thrown away.</li>
         </ul></div>
         <div class="card"><h3>Not in it</h3><ul class="pts">
           <li>Fees labs pay for evaluations and benchmarks (Apollo Research, Epoch AI, FAR.AI). They are not published, so lab money is a lower bound.</li>
           <li>Individuals from Jane Street are named among METR’s donors. The firm bought Anthropic shares in 2024. The two are not linked: METR names people, not the firm.</li>
+          <li>AISafety.fund has $17M from the Audacious Project to METR. METR’s chief executive put it at “a bit under $16m” over three years in September 2025.</li>
+          <li>Transluce publishes that 32% of its 2025 revenue came from Anthropic employees’ own holdings and 6% from OpenAI employees’. Grant records cannot see that kind of tie, and no other organisation here was found to publish it.</li>
+          <li>Whether METR’s individual donors hold shares in a lab is not published, and was not guessed.</li>
           <li>“No lab tie on record” means none in the sources read. Share portfolios of foundations and governments were not examined.</li>
           <li>Staff ties are thin: 26 roles, from the site’s control evidence.</li>
-          <li>One of Redwood Research’s grant rows ($1.1M, filed as Redwood Research Group Inc.) is not matched to it.</li>
+          <li>Totals here use AISafety.fund’s own list of aliases, which assigns $38.5M more to 25 organisations than the rest of this site does (Resolution, formerly Timaeus, $18.3M; FAR.AI $2.7M; Redwood $1.1M). Other pages have not been rebuilt.</li>
           <li>Temporal graph networks and subgraph methods (TGN, SEAL) were not run: too few dated events, and one funder’s neighbourhood is most of the graph.</li>
           <li>Nothing was scored for suspicion. There are no labels to learn from, and none would be fair to make up.</li>
         </ul></div>
       </div>
-      <p class="src">Sources: <a href="https://aisafety.fund/">AISafety.fund</a> (CC BY-NC-SA 4.0, data version 19206); <a href="https://aisafety.com/map">AISafety.com’s map</a>; <a href="https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems">Anthropic, Series A</a> and <a href="https://www.anthropic.com/index/anthropic-raises-series-b-to-build-safe-reliable-ai">Series B</a>; <a href="https://lesswrong.com/posts/wzgQ7gopzWMeaEoE9/one-of-anthropic-s-biggest-i-p-o-winners-feels-a-bit-uneasy">New York Times on Moskovitz and Tuna’s stake</a>, as excerpted on LessWrong; <a href="https://metr.org/blog/2026-08-14-funding-update/">METR, funding update</a>; <a href="https://www.goodfire.com/blog/announcing-our-50m-series-a">Goodfire, Series A</a> and <a href="https://www.goodfire.com/blog/our-series-b">Series B</a>; <a href="https://www.apolloresearch.ai/blog/apollo-research-is-becoming-a-pbc">Apollo Research</a>; <a href="https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/">OpenAI with Apollo</a>; <a href="https://www.anthropic.com/research/alignment-faking">Anthropic with Redwood</a>; <a href="https://fortune.com/2026/11/16/sam-bankman-fried-former-employer-jane-street-35-billion-windfall-purchase-anthropic-shares-ftx-bankruptcy/">Fortune on Jane Street</a>; other ties from the <a href="ecosystem.html">ecosystem map</a>, each with its source there. Code: evidence/dependency and evidence/funding_graph.</p>
+      <p class="src">Sources: <a href="https://aisafety.fund/">AISafety.fund</a> (CC BY-NC-SA 4.0, data version 19206); <a href="https://aisafety.com/map">AISafety.com’s map</a>; <a href="https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems">Anthropic, Series A</a> and <a href="https://www.anthropic.com/index/anthropic-raises-series-b-to-build-safe-reliable-ai">Series B</a>; <a href="https://lesswrong.com/posts/wzgQ7gopzWMeaEoE9/one-of-anthropic-s-biggest-i-p-o-winners-feels-a-bit-uneasy">New York Times on Moskovitz and Tuna’s stake</a>, as excerpted on LessWrong; <a href="https://metr.org/blog/2026-08-14-funding-update/">METR, funding update</a>; <a href="https://www.packard.org/grantee/model-evaluation-and-threat-research/">Packard Foundation, grant to METR</a>; <a href="https://www.greaterwrong.com/posts/yrephKDBFL6h9zAFv/beth-barnes-s-shortform/comment/w3e6cbHeozQJaJH5c">METR’s chief executive on funding</a>; <a href="https://github.com/kevinnbass/metr-deep">a public-records reconstruction of METR’s funding</a>, used to find filings, not for its claims; Anthropic, <a href="https://www.anthropic.com/news/anthropic-series-c">Series C</a>, <a href="https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation">E</a>, <a href="https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation">F</a>, <a href="https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation">G</a> and <a href="https://www.anthropic.com/news/series-h">H</a>; <a href="https://dfjgrowth.com/team/randy-glein/">DFJ Growth</a>; <a href="https://juniper.xyz/">Juniper Ventures</a>; <a href="https://transluce.org/independence-and-transparency-policy">Transluce, independence policy</a>; <a href="https://www.goodfire.com/blog/announcing-our-50m-series-a">Goodfire, Series A</a> and <a href="https://www.goodfire.com/blog/our-series-b">Series B</a>; <a href="https://www.apolloresearch.ai/blog/apollo-research-is-becoming-a-pbc">Apollo Research</a>; <a href="https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/">OpenAI with Apollo</a>; <a href="https://www.anthropic.com/research/alignment-faking">Anthropic with Redwood</a>; <a href="https://fortune.com/2026/11/16/sam-bankman-fried-former-employer-jane-street-35-billion-windfall-purchase-anthropic-shares-ftx-bankruptcy/">Fortune on Jane Street</a>; other ties from the <a href="ecosystem.html">ecosystem map</a>, each with its source there. Code: evidence/dependency and evidence/funding_graph.</p>
     </section>
   </div>
 </main>
@@ -414,10 +436,10 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
 <script src="explore.js?v=6"></script>
 <script src="field-data.js?v=7"></script>
 <script src="reports-data.js?v=8"></script>
-<script src="dependency-data.js?v=1"></script>
-<script src="experiments-graph-data.js?v=1"></script>
-<script src="experiments-graph-upstream.js?v=1"></script>
-<script src="experiments-graph.js?v=1"></script>
+<script src="dependency-data.js?v=2"></script>
+<script src="experiments-graph-data.js?v=2"></script>
+<script src="experiments-graph-upstream.js?v=2"></script>
+<script src="experiments-graph.js?v=2"></script>
 <i id="page-end" hidden></i>
 <script>document.documentElement.classList.remove("pre");</script>
 </body>

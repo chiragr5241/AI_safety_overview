@@ -25,7 +25,7 @@
   put("k1", K.giver[0][2]); put("kn", K.n); put("k1left", pct(K.giver[0][1])); put("kcg", K.funder[0][2]); put("kcgleft", pct(K.funder[0][1])); put("k4", K.giver[3][2]); put("k4left", pct(K.giver[3][1]));
   put("r1", G.routes.one); put("rn", G.routes.n); put("r1usd", money(G.routes.usd_one));
   put("pAll", G.ppr.reached.all); put("pNo", G.ppr.reached["without stakes"]); put("pN", G.ppr.orgs);
-  put("Q", C.Q.toFixed(3)); put("Qn", C.nullQ[0].toFixed(3)); put("Qz", C.z); put("ari", C.ari_seeds[0]); put("nmiL", C.nmi_lead); put("nmiG", C.nmi_group); put("nmiLn", C.nmi_lead_null); put("nmiGn", C.nmi_group_null);
+  put("cn", C.n); put("Q", C.Q.toFixed(3)); put("Qn", C.nullQ[0].toFixed(3)); put("Qz", C.z); put("ari", C.ari_seeds[0]); put("nmiL", C.nmi_lead); put("nmiG", C.nmi_group); put("nmiLn", C.nmi_lead_null); put("nmiGn", C.nmi_group_null);
   put("tr", F.transitivity[0].toFixed(2)); put("trn", F.transitivity[1].toFixed(2)); put("tri", F.triangles[0]); put("trin", F.triangles[1].toFixed(0)); put("pairs", F.tests); put("bonf", F.beyond_bonferroni);
   const sv = G.sensitivity.map(z => z[1]); put("sLo", pct(Math.min(...sv))); put("sHi", pct(Math.max(...sv)));
   const bl = L.summary.find(z => z[0].startsWith("Number of links")), bm = L.summary[0], bh = L.summary.find(z => z[1] === "heuristic");
@@ -137,7 +137,6 @@
   table("hiTbl", ["Method", "Average percentile", "Lowest"], L.hidden.summary.map(h => tr([esc(h[0]), pct(h[1]), pct(h[2])])));
   put("hN", L.hidden.usable.length); put("hAsk", L.hidden.asked); put("hList", L.hidden.usable.map(u => u.join(" to ")).join(", ")); put("hBest", L.hidden.summary.length ? pct(L.hidden.summary[0][1]) : ""); put("hBestName", L.hidden.summary.length ? L.hidden.summary[0][0] : "");
   put("cand", L.hidden.cand.toLocaleString()); put("foldPos", L.folds.reduce((a, f) => a + f.pos, 0)); put("foldPairs", L.folds.reduce((a, f) => a + f.pairs, 0).toLocaleString());
-  $("#nxOut").innerHTML = L.next.slice(0, 10).map(n => `<li>${esc(n[0])} to ${esc(n[1])}</li>`).join("");
 
   /* ---------- concentration by year ---------- */
   const Y = G.years.filter(y => y[0] >= 2015);
