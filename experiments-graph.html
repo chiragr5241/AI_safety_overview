@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The funding graph · AI Safety Overview</title>
+<meta name="description" content="Experiment 05: AI safety’s money as one typed, dated graph. Upstream traces, go-betweens, knock-outs, independent routes, loops, blocs and link prediction, each set against a null or a plain baseline.">
+<meta name="color-scheme" content="light dark">
+<script>var t = null; try { t = localStorage.getItem("wam-theme"); } catch (e) {} document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+document.documentElement.classList.add("pre"); setTimeout(function () { document.documentElement.classList.remove("pre"); }, 2500);</script>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}</script>
+<link rel="expect" href="#page-end" blocking="render">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="explore.css?v=3">
+<style>
+/* Experiment 05. One graph of the money, and what each method says about it, with the check it was put to.
+   Frame and tables are the ones experiments 03 and 04 use; the upstream figure is drawn by experiments-graph-upstream.js. */
+:root { --wrap: 1320px; }
+.xnav { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 28px; }
+.xnav a[aria-current] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.hero { padding: clamp(28px, 6vh, 64px) 0 8px; display: grid; gap: 22px; }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.hero .answer { max-width: 40ch; }
+.answer { font-family: var(--font-title); font-size: clamp(1.2rem, 2.1vw, 1.6rem); line-height: 1.32; max-width: 44ch; }
+.meta { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); max-width: 72ch; line-height: 1.5; }
+.verdicts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+@media (max-width: 900px) { .verdicts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .verdicts { grid-template-columns: minmax(0, 1fr); } }
+.verdicts div { background: var(--surface); color: var(--ink); padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.verdicts span { font-family: var(--font-label); font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.verdicts b { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1.1; }
+.verdicts small { font-size: .86rem; color: var(--muted); line-height: 1.4; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.qs { padding-top: clamp(64px, 10vh, 112px); display: grid; gap: 20px; scroll-margin-top: 72px; }
+.qs > h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; max-width: 26ch; }
+.qs > p:not(.answer):not(.src), .qs > ul { max-width: 68ch; }
+.qs ul.pts { margin: 0; }
+.card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+.qs p, .card p { margin: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.src { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); line-height: 1.45; max-width: 90ch; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.tw table { border-collapse: collapse; width: 100%; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.tw th, .tw td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: top; }
+.tw tr:last-child td { border-bottom: 0; }
+.tw th:first-child, .tw td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+.tw thead th { background: var(--surface-2); font-family: var(--font-label); font-weight: 600; }
+.tw thead th:first-child { background: var(--surface-2); }
+.tw td { font-family: var(--font-mono); font-size: .82rem; }
+.tw td:first-child { font-family: var(--font-display); font-size: .86rem; }
+.tw.words td, .tw.words th { white-space: normal; text-align: left; font-family: var(--font-body); font-size: .86rem; min-width: 11rem; }
+.tw.words td:first-child { font-family: var(--font-display); font-weight: 600; min-width: 9rem; }
+.tw tr.hl td { background: var(--accent-soft); }
+.tw tr.hl td:first-child { background: var(--accent-soft); }
+.pts { margin: 0; padding-left: 1.2em; display: grid; gap: .5em; max-width: 72ch; }
+.qs a { overflow-wrap: anywhere; }
+
+:root { --u-lab: #16202A; --u-stake: #C2571A; --u-none: #2D6CAF; --u-unknown: #A3AEA8; --u-plain: #B9C2BC; --k-funder: #17784A; --k-else: #74828A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --u-lab: #E6ECE9; --u-stake: #D9772F; --u-none: #4C8FD6; --u-unknown: #4C5A63; --u-plain: #3A4852; --k-funder: #4CC38A; --k-else: #6E7F8A; } }
+:root[data-theme="dark"] { --u-lab: #E6ECE9; --u-stake: #D9772F; --u-none: #4C8FD6; --u-unknown: #4C5A63; --u-plain: #3A4852; --k-funder: #4CC38A; --k-else: #6E7F8A; }
+.qs > h2 { max-width: 30ch; }
+.chip[aria-pressed] { cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.pickrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.hv { font-family: var(--font-label); font-weight: 700; white-space: nowrap; }
+.hv.y { color: var(--accent); } .hv.p { color: var(--mis-ink); } .hv.n { color: var(--con-ink); }
+.tw.words td:nth-child(5) { font-family: var(--font-label); min-width: 6rem; }
+.figbox { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; }
+.figbox svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.up-lbs { position: absolute; inset: 0; pointer-events: none; }
+.figpad { padding: 16px; }
+#upA { height: min(640px, 78vh); } #upB { height: min(660px, 80vh); } #yrBox { height: 300px; }
+.figwrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.figwrap .plot { position: relative; min-width: 0; }
+.figwrap .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.upKey { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--font-label); font-size: .8rem; color: var(--muted); }
+.upKey span { display: inline-flex; gap: 6px; align-items: center; }
+.upKey i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); flex: none; }
+/* the graph */
+.gwrap { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 999px) { .gwrap { grid-template-columns: minmax(0, 1fr); } }
+#gBox { height: min(660px, 80vh); }
+#gSide { display: grid; gap: 10px; align-content: start; min-width: 0; }
+#gSide h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin: 0; }
+.rank { display: grid; }
+.rank > div { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--line); font-family: var(--font-label); font-size: .84rem; }
+.rank > div > i { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--w)); }
+.rank em { font-style: normal; font-family: var(--font-mono); font-size: .78rem; color: var(--muted); text-align: right; }
+.linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.ge { stroke: var(--line-strong); stroke-opacity: .28; stroke-width: 1; }
+.ge.st { stroke: var(--u-stake); stroke-opacity: .7; stroke-dasharray: 4 3; }
+.ge.ac { stroke: var(--u-lab); stroke-opacity: .6; }
+.sel .ge { stroke-opacity: .06; } .sel .ge.hot { stroke-opacity: .9; stroke-width: 1.6; }
+.gn { stroke: var(--surface); stroke-width: 1; cursor: pointer; transition: opacity .3s; }
+.gn[data-k="lab"] { fill: var(--u-lab); } .gn[data-k="giver"] { fill: var(--u-stake); } .gn[data-k="funder"] { fill: var(--k-funder); } .gn[data-k="org"] { fill: var(--u-none); } .gn[data-k="else"] { fill: var(--k-else); }
+.gn.off { fill-opacity: .45; } .sel .gn:not(.near) { opacity: .12; }
+.gkey i[data-k="lab"] { background: var(--u-lab); } .gkey i[data-k="giver"] { background: var(--u-stake); } .gkey i[data-k="funder"] { background: var(--k-funder); } .gkey i[data-k="org"] { background: var(--u-none); } .gkey i[data-k="else"] { background: var(--k-else); }
+.gkey i { border-radius: 50%; }
+.ul.gnm b { font-size: .76rem; white-space: nowrap; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 6px var(--surface); }
+/* bars */
+.hbars { display: grid; gap: 7px; font-family: var(--font-label); }
+.hbars > div { display: grid; grid-template-columns: 17rem minmax(0, 1fr) 3.6rem; gap: 12px; align-items: center; font-size: .86rem; line-height: 1.25; }
+.hbars > .ko { grid-template-columns: 15rem minmax(0, 1fr) 3rem 3rem; }
+.hbars i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--w)); }
+.hbars em { font-style: normal; font-family: var(--font-mono); font-size: .82rem; text-align: right; }
+.hbars .base span { font-weight: 700; }
+.kohead { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 3rem 3rem; gap: 12px; font-family: var(--font-label); font-size: .76rem; color: var(--muted); line-height: 1.2; }
+.kohead span:nth-child(n+3) { text-align: right; }
+@media (max-width: 700px) { .hbars > div { grid-template-columns: 8.6rem minmax(0, 1fr) 3rem; font-size: .74rem; } .hbars > .ko, .kohead { grid-template-columns: 8rem minmax(0, 1fr) 2.6rem 2.4rem; } }
+/* paths */
+#pOut { list-style: none; margin: 0; padding: 4px 18px; display: grid; gap: 0; }
+#pOut li:last-child { border-bottom: 0; }
+#pOut li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--font-label); font-size: .88rem; padding: 10px 0; border-bottom: 1px solid var(--line); }
+#pOut b { padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 8px; font-weight: 600; }
+#pOut span { color: var(--muted); font-size: .78rem; display: inline-flex; align-items: center; gap: 6px; }
+#pOut span::before, #pOut span::after { content: ""; width: 14px; height: 1px; background: var(--line-strong); }
+/* link prediction */
+.lphead, .lp { display: grid; grid-template-columns: 14rem minmax(0, 1fr) 3.6rem 3rem; gap: 12px; align-items: center; font-family: var(--font-label); font-size: .84rem; }
+.lphead { font-size: .76rem; color: var(--muted); padding-bottom: 4px; } .lphead span:nth-child(n+3) { text-align: right; }
+.lp { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.lp i { position: relative; display: block; height: 16px; }
+.lp u { position: absolute; left: 0; top: 7px; height: 2px; width: 100%; background: var(--line-strong); clip-path: inset(0 calc(100% - var(--b) * 100%) 0 calc(var(--a) * 100%)); text-decoration: none; }
+.lp s { position: absolute; top: 3px; left: calc(var(--m) * 100% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--k-else); }
+.lp.gnn s { background: var(--accent); } .lp.gnn > span { font-weight: 700; }
+.lp q { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 100%); width: 1px; background: var(--u-stake); quotes: none; }
+.lp em { font-style: normal; font-family: var(--font-mono); font-size: .8rem; text-align: right; }
+@media (max-width: 700px) { .lphead, .lp { grid-template-columns: 8.4rem minmax(0, 1fr) 3rem 2.4rem; font-size: .74rem; gap: 8px; } }
+.yl { fill: none; stroke: var(--accent); stroke-width: 2; } .yd { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.layers { display: grid; gap: 10px; }
+#tip { position: fixed; z-index: 50; left: 0; top: 0; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-size: .84rem; line-height: 1.3; padding: 7px 10px; border-radius: 8px; max-width: 20rem; }
+#tip b { font-weight: 700; display: block; }
+/* the upstream figure */
+[data-c="lab"] { --c: var(--u-lab); } [data-c="stake"] { --c: var(--u-stake); } [data-c="none"] { --c: var(--u-none); } [data-c="unknown"] { --c: var(--u-unknown); }
+.rb { fill: none; stroke: var(--c); stroke-opacity: .5; transition: stroke .6s, stroke-opacity .4s; }
+.rb.hot { stroke-opacity: .95; } .hov .rb:not(.hot) { stroke-opacity: .18; }
+.nd { fill: var(--ink); } .nd.named { fill: var(--u-stake); }
+.tie { fill: none; stroke-width: 1.8; } .tie.stk, .tie.nam { stroke: var(--u-stake); stroke-dasharray: 5 4; } .tie.pay, .tie.acc { stroke: var(--u-lab); } .tie.acc { stroke-width: 2; stroke-opacity: .8; }
+.c-g, .c-lab, .c-named, .c-acc, .ul.g, .ul.l, .ul.acct, .late { transition: opacity .6s; }
+#upA[data-s="0"] .r2 { stroke: var(--u-plain); stroke-opacity: .8; }
+#upA[data-s="0"] .c-g, #upA[data-s="0"] .ul.g { opacity: 0; pointer-events: none; }
+#upA:not([data-s="2"]):not([data-s="3"]) .c-lab, #upA:not([data-s="2"]):not([data-s="3"]) .ul.l { opacity: 0; pointer-events: none; }
+#upA:not([data-s="2"]) .c-named, #upA:not([data-s="2"]) .ul.nm { opacity: 0; pointer-events: none; }
+#upA:not([data-s="3"]) .c-acc, #upA:not([data-s="3"]) .ul.acct, #upA:not([data-s="3"]) .late { opacity: 0; pointer-events: none; }
+#upA[data-s="3"] .rb { stroke-opacity: .1; }
+#upA[data-s="3"] .tie.stk, #upA[data-s="3"] .tie.pay { opacity: 0; }
+#upA[data-s="3"] .ul.f:not(.hd), #upA[data-s="3"] .ul.g:not(.hd) { opacity: .25; }
+.ul { position: absolute; transform: translateY(-50%); font-family: var(--font-label); line-height: 1.15; color: var(--ink); }
+.ul b { display: block; font-size: .8rem; font-weight: 700; }
+.ul small { display: block; font-size: .72rem; color: var(--muted); line-height: 1.2; margin-top: 1px; }
+.ul.f b, .ul.g b { font-weight: 500; font-size: .76rem; }
+.ul.f b, .ul.g b, .ul.g small, .ul.o small, .ul.l b { text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 6px var(--surface); }
+.ul.hd { top: 4px; font-size: .76rem; color: var(--muted); white-space: nowrap; transform: none; line-height: 1; }
+.compact .ul b, .compact .ul.f b, .compact .ul.g b { font-size: .6rem; } .compact .ul small { font-size: .54rem; } .compact .ul.hd { font-size: .58rem; }
+.gl { stroke: var(--line); stroke-width: 1; } .rl { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.ul.ax { transform: translateX(-50%); font-family: var(--font-mono); font-size: .72rem; color: var(--muted); line-height: 1; }
+.ul.axt { transform: none; font-size: .78rem; color: var(--muted); text-align: center; }
+.ul.rw b { font-size: .8rem; font-weight: 500; } .ul.rw small { font-family: var(--font-mono); } .ul.rw.s { transform: none; }
+.dot { transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); }
+.dot circle { fill: var(--c); stroke: var(--surface); stroke-width: 1; transition: fill .8s; }
+.dot[data-c="unknown"] circle { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.dot.pk circle { stroke: var(--ink); stroke-width: 2; }
+.ul.pkn { left: 0; top: 0; font-size: .78rem; font-weight: 700; white-space: nowrap; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 6px var(--surface); }
+#upC { display: grid; gap: 12px; font-family: var(--font-label); }
+#upC .mcap { font-size: .84rem; line-height: 1.4; color: var(--muted); margin: 0; } #upC .mcap b { color: var(--ink); }
+.uband { display: flex; gap: 2px; height: 30px; } .uband i { flex: var(--w) 0 2px; background: var(--c); }
+.uband i:first-child { border-radius: 4px 0 0 4px; } .uband i:last-child { border-radius: 0 4px 4px 0; }
+.ukey { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .82rem; color: var(--muted); } .ukey span { display: inline-flex; gap: 6px; align-items: center; }
+.ukey b { color: var(--ink); font-family: var(--font-mono); font-weight: 500; } .ukey i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); flex: none; }
+.ubars { display: grid; gap: 6px; } .ubars > div { display: grid; grid-template-columns: 19rem minmax(0, 1fr) 3.4rem; gap: 12px; align-items: center; font-size: .82rem; line-height: 1.25; }
+.ubars i { display: block; height: 12px; border-radius: 0 4px 4px 0; background: var(--c); transform-origin: left; transform: scaleX(var(--w)); } .ubars em { font-style: normal; font-family: var(--font-mono); font-size: .78rem; text-align: right; }
+@media (max-width: 700px) { .ubars > div { grid-template-columns: 9rem minmax(0, 1fr) 2.8rem; font-size: .7rem; } }
+@media (prefers-reduced-motion: reduce) { .rb, .dot, .dot circle, .ul.pkn, .gn { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="site-name" href="index.html" aria-label="AI Safety Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>AI Safety Overview</span></a>
+    <button class="toc-btn" id="tocBtn" type="button" aria-expanded="false" aria-controls="chapters"><span id="tocName">The funding graph</span></button>
+    <nav class="chapters" id="chapters" aria-label="Experiments">
+      <a href="experiments.html">Who funds AI safety</a>
+      <a href="experiments-cycles.html">Cycles in Why Nations Fail</a>
+      <a href="experiments-nvidia.html">NVIDIA due diligence</a>
+      <a href="experiments-boundaries.html">Operational boundaries</a>
+      <a href="experiments-graph.html" class="active" aria-current="page">The funding graph</a>
+    </nav>
+    <div class="site-menu">
+      <button class="site-btn" id="siteBtn" type="button" aria-expanded="false" aria-controls="siteLinks" title="Site pages"><span class="site-page" id="sitePage">Experiments</span></button>
+      <nav class="site-links" id="siteLinks" aria-label="Site pages">
+        <a href="index.html">Goals</a>
+        <a href="terms.html"><span class="n">1</span>Terms</a>
+        <a href="multi-agent-risks.html"><span class="n">2</span>Multi-agent risks</a>
+        <span class="site-grp"><span class="n">3</span>Ecosystem</span>
+        <a class="site-sub" href="ecosystem.html">AI safety landscape</a>
+        <a class="site-sub" href="hyperscale.html">Hyperscalers</a>
+        <a href="experiments.html" aria-current="page">Experiments</a>
+        <a href="reports.html">Reports</a>
+        <a href="timelines.html">Timelines</a>
+      </nav>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <nav class="xnav" aria-label="Experiments">
+      <a class="chip" href="experiments.html">Who funds AI safety</a>
+      <a class="chip" href="experiments-cycles.html">Cycles in Why Nations Fail</a>
+      <a class="chip" href="experiments-nvidia.html">NVIDIA due diligence</a>
+      <a class="chip" href="experiments-boundaries.html">Operational boundaries</a>
+      <a class="chip" href="experiments-graph.html" aria-current="page">The funding graph</a>
+    </nav>
+
+    <!-- ============ EXPERIMENT 05 ============ -->
+    <section class="hero" id="answer">
+      <h1>What does the shape of the money show?</h1>
+      <p class="answer">AI safety’s money as one typed, dated graph. Each method on this page is set against a null or a plain count, and the table says whether it held up.</p>
+      <div class="verdicts" aria-label="The graph in four numbers">
+        <div><span>Nodes</span><b data-v="nodes"></b><small>Givers, governments, labs, funders, organisations and their grantees</small></div>
+        <div><span>Ties</span><b data-v="edges"></b><small>Grants, money paid into funds, stakes, access, commissions and roles</small></div>
+        <div><span>Grants on the graph</span><b data-v="usd"></b><small>Each dollar counted once, at the funder that chose</small></div>
+        <div><span>Left out</span><b data-v="skip"></b><small>Grants to anonymised or unnamed people, <span data-v="skipUsd"></span>; never drawn, never inferred on</small></div>
+      </div>
+      <p class="meta">Grants from AISafety.fund, pulled 27 November 2026. A go-between here is a funder many routes pass through, and a predicted tie is a forecast to check. Neither is a sign of anything wrong.</p>
+      <nav class="jump" aria-label="Sections on this page">
+        <a class="chip" href="#q-held">What held up</a><a class="chip" href="#q-graph">The graph</a><a class="chip" href="#q-trace">Upstream</a><a class="chip" href="#q-cut">Go-betweens and knock-outs</a><a class="chip" href="#q-routes">Independent routes</a><a class="chip" href="#q-reach">Reach from the labs</a><a class="chip" href="#q-paths">Paths</a><a class="chip" href="#q-loops">Loops</a><a class="chip" href="#q-blocs">Blocs</a><a class="chip" href="#q-next">Prediction</a><a class="chip" href="#q-years">By year</a><a class="chip" href="#q-how">How it was built</a>
+      </nav>
+    </section>
+
+    <section class="qs" id="q-held">
+      <h2>Which methods held up?</h2>
+      <div class="tw words"><table>
+        <thead><tr><th>Method</th><th>What was asked</th><th>Result</th><th>The check</th><th>Held up?</th></tr></thead>
+        <tbody>
+          <tr><td>1. Upstream trace</td><td>How much of third parties’ money traces to a lab, or to a giver with a stake in one?</td><td>Labs 0.2%; givers with a stake <span id="uStake0"></span></td><td>Seven readings of the same data move it from <span data-v="sLo"></span> to <span data-v="sHi"></span></td><td><span class="hv p">Turns on one judgement</span></td></tr>
+          <tr><td>2. Knock-outs</td><td>Who does the field depend on?</td><td>Without Moskovitz and Tuna, <span data-v="k1"></span> of <span data-v="kn"></span> organisations lose over half</td><td>Arithmetic on the trace</td><td><span class="hv y">Yes, given the trace</span></td></tr>
+          <tr><td>3. Betweenness</td><td>Who are the go-betweens?</td><td>SFF, FLI, the Long-Term Future Fund and Coefficient Giving</td><td>200 resamples; unnamed donors removed</td><td><span class="hv y">Yes</span></td></tr>
+          <tr><td>4. HITS, PageRank, Katz</td><td>Who matters beyond dollars?</td><td>Katz repeats the count of funders; PageRank lifts a small funder’s main grantee</td><td>Rank correlation with plain counts</td><td><span class="hv p">Little added</span></td></tr>
+          <tr><td>5. Independent routes (max flow)</td><td>How many separate chains of givers does an organisation have?</td><td><span data-v="r1"></span> of <span data-v="rn"></span> have one</td><td>Exact on the recorded ties</td><td><span class="hv y">Yes</span></td></tr>
+          <tr><td>6. Vertex cut</td><td>How few funders stand between one couple and the field?</td><td>Three</td><td>Exact on the recorded ties</td><td><span class="hv y">Yes</span></td></tr>
+          <tr><td>7. Reach from labs (personalised PageRank)</td><td>Which organisations do labs reach, and how?</td><td><span data-v="pAll"></span> of <span data-v="pN"></span>; <span data-v="pNo"></span> if stakes are dropped</td><td>Each kind of tie dropped in turn</td><td><span class="hv p">Reach yes, ranking no</span></td></tr>
+          <tr><td>8. Shortest paths (Yen)</td><td>By what routes is a lab tied to each of the four?</td><td>Listed below</td><td>Descriptive</td><td><span class="hv y">Yes, as a list</span></td></tr>
+          <tr><td>9. Loops (Tarjan, Johnson)</td><td>Does money come back to where it started?</td><td><span data-v="cycT"></span> loop, two legs years apart</td><td>The data counts each dollar once, which hides loops</td><td><span class="hv p">Cannot settle it</span></td></tr>
+          <tr><td>10. Communities (Leiden)</td><td>Are there funding blocs?</td><td>Ten groups, modularity <span data-v="Q"></span></td><td>200 random graphs with the same degrees: <span data-v="Qn"></span></td><td><span class="hv n">No</span></td></tr>
+          <tr><td>11. Co-funding triangles</td><td>Do some funders move together?</td><td><span data-v="tri"></span> triangles</td><td>400 random graphs: <span data-v="trin"></span></td><td><span class="hv n">No</span></td></tr>
+          <tr><td>12. Link prediction, heuristics and graph neural networks</td><td>Can shape predict the next grant?</td><td>Best average precision <span data-v="apBest"></span>, against <span data-v="apBase"></span> from counting links</td><td>Four yearly backtests, <span data-v="foldPos"></span> new ties</td><td><span class="hv p">A little</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="qs" id="q-graph">
+      <h2>One graph, one measure at a time</h2>
+      <div class="pickrow" id="gNav" role="group" aria-label="Measure"></div>
+      <div class="gwrap">
+        <div class="figbox" id="gBox" role="group" aria-label="The funding graph without its off-map grantees. Bubble size is the measure chosen. Rankings are listed beside it."><svg aria-hidden="true"></svg><div class="up-lbs"></div></div>
+        <div class="card" id="gSide" aria-live="polite"></div>
+      </div>
+      <div class="upKey gkey"><span><i data-k="lab"></i>Lab</span><span><i data-k="giver"></i>Giver or government</span><span><i data-k="funder"></i>Funder</span><span><i data-k="org"></i>Organisation on the map</span><span><i data-k="else"></i>Company, investor or person</span></div>
+      <p class="src">Drawn: <span data-v="drawn"></span> nodes and <span data-v="drawnE"></span> ties, leaving out grantees that are not on the AISafety.com map. Dashed lines are stakes. Click a bubble for its ties.</p>
+    </section>
+
+    <section class="qs" id="q-trace">
+      <h2>How far upstream does the money go?</h2>
+      <p>Four organisations, traced to the money behind their funders. A path is worth the product of the shares along it.</p>
+      <div class="figwrap">
+        <div class="pickrow" id="upNavA" role="group" aria-label="Layer"><button type="button" class="chip" data-v="0" aria-pressed="false">Who gives</button><button type="button" class="chip" data-v="1" aria-pressed="true">Whose money</button><button type="button" class="chip" data-v="2" aria-pressed="false">Stakes in labs</button><button type="button" class="chip" data-v="3" aria-pressed="false">Access</button></div>
+        <p class="src" id="upNote"></p>
+        <div class="plot" id="upA" data-s="1"></div>
+        <div class="upKey"></div>
+      </div>
+      <p>Then every third party with money on record. <span id="uOver"></span> of <span id="uN"></span> trace more than half to a lab or a stakeholder; <span id="uOver2"></span> once Moskovitz and Tuna’s gifts are set aside. They moved their stake to a nonprofit in early 2025, so as not to profit from it.</p>
+      <div class="figwrap">
+        <div class="pickrow" id="upNavB" role="group" aria-label="Reading"><button type="button" class="chip" data-v="0" aria-pressed="true">Every stake counted</button><button type="button" class="chip" data-v="1" aria-pressed="false">Without Moskovitz and Tuna</button></div>
+        <div class="plot" id="upB" data-m="0"></div>
+        <div class="upKey"></div>
+      </div>
+      <div class="figwrap"><div id="upC"></div></div>
+      <h3>The same data, read seven ways</h3>
+      <p class="src">Share of third parties’ recorded money that traces to a giver named as an investor in a lab.</p>
+      <div class="hbars" id="senBars"></div>
+      <div class="layers">
+        <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">The four, and their budget score read two ways</span></span></summary><div class="layer-body"><div class="tw"><table id="upB2"></table></div><p class="src">B is the budget part of the OECD index used in the <a href="reports.html#measures">report</a>. A range covers money that cannot be traced.</p></div></details>
+        <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">Givers, and why each is classed as it is</span></span></summary><div class="layer-body"><div class="tw words"><table id="upSrc"></table></div></div></details>
+        <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">Every third party with money on record</span></span></summary><div class="layer-body"><div class="tw"><table id="upTbl"></table></div></div></details>
+      </div>
+    </section>
+
+    <section class="qs" id="q-cut">
+      <h2>Who are the go-betweens, and what if one left?</h2>
+      <p>Betweenness counts the giver to grantee routes that run through a node. Seven keep a top ten place in every one of 200 resamples.</p>
+      <div class="tw"><table id="btTbl"></table></div>
+      <p>Three funders stand between Moskovitz and Tuna and the field: <span data-v="vcut"></span>. Jaan Tallinn and Vitalik Buterin also give directly, so no set of funders cuts them off.</p>
+      <div class="figwrap">
+        <div class="pickrow" id="koNav" role="group" aria-label="Remove"><button type="button" class="chip" data-f="giver" aria-pressed="true">Remove givers</button><button type="button" class="chip" data-f="funder" aria-pressed="false">Remove funders</button></div>
+        <div class="kohead"><span>Removed, largest first</span><span></span><span>Money left</span><span>Lose over half</span></div>
+        <div class="hbars" id="koBars"></div>
+      </div>
+      <p class="src">Of <span data-v="kn"></span> third parties with money on record. Recorded money only: it does not say whether another giver would step in.</p>
+    </section>
+
+    <section class="qs" id="q-routes">
+      <h2>How many independent routes does each organisation have?</h2>
+      <p>Two routes are independent when they share no giver and no funder. METR has <span data-v="rMetr"></span>, Apollo <span data-v="rApollo"></span>, Redwood <span data-v="rRed"></span>. Goodfire has no grant row.</p>
+      <div class="hbars" id="rtBars"></div>
+      <p class="src"><span data-v="rn"></span> organisations with a grant on record. The <span data-v="r1"></span> with one route hold <span data-v="r1usd"></span>. Unnamed donors count as a route.</p>
+    </section>
+
+    <section class="qs" id="q-reach">
+      <h2>Which organisations do the labs reach, and through what?</h2>
+      <p>A walk starts at OpenAI, Anthropic, Google DeepMind and SpaceXAI and follows payments, access, commissions, stakes and roles. Organisations reached, out of <span data-v="pN"></span>, when one kind of tie is dropped:</p>
+      <div class="hbars" id="reBars"></div>
+      <p>Who is reached is stable. Where each one ranks is not: it moves with how the kinds of tie are weighed against each other, which is a choice.</p>
+      <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">Rank of each organisation under each choice</span></span></summary><div class="layer-body"><div class="tw"><table id="reTbl"></table></div></div></details>
+    </section>
+
+    <section class="qs" id="q-paths">
+      <h2>By what routes is a lab tied to each of the four?</h2>
+      <div class="pickrow" id="pL" role="group" aria-label="From"></div>
+      <div class="pickrow" id="pO" role="group" aria-label="To"></div>
+      <div class="pickrow" id="pM" role="group" aria-label="Ties used"></div>
+      <ol class="card" id="pOut" aria-live="polite"></ol>
+      <p class="src">Up to five shortest paths, five steps at most. Direction is ignored: a step says two nodes are tied, not that money moved along the path.</p>
+    </section>
+
+    <section class="qs" id="q-loops">
+      <h2>Does money come back to where it started?</h2>
+      <p>The counted grants hold no loop. Adding AISafety.fund’s <span data-v="transfers"></span> funder to funder transfers gives <span data-v="cycT"></span>:</p>
+      <ul class="pts" id="cyOut"></ul>
+      <p>FLI’s payment covered recommendations SFF’s own process had made, so the two legs are co-funding, not a round trip. The test is weak: the database counts a dollar once, at the last funder to choose, and that removes most loops by design.</p>
+    </section>
+
+    <section class="qs" id="q-blocs">
+      <h2>Are there funding blocs?</h2>
+      <p>Not beyond what the number of links each node has would give by chance. Two runs of Leiden also agree only in part (median agreement <span data-v="ari"></span>). Groups follow who the lead funder is (<span data-v="nmiL"></span>, chance <span data-v="nmiLn"></span>) more than what the organisation works on (<span data-v="nmiG"></span>, chance <span data-v="nmiGn"></span>).</p>
+      <div class="tw"><table id="nuTbl"></table></div>
+      <p>Of <span data-v="pairs"></span> pairs of funders, <span data-v="bonf"></span> share more or fewer grantees than chance once the number of pairs is allowed for. The widest gaps:</p>
+      <div class="tw"><table id="coTbl"></table></div>
+    </section>
+
+    <section class="qs" id="q-next">
+      <h2>Can shape predict the next grant?</h2>
+      <p>Each method ranks every funder and organisation not yet linked. The score is how well new links of the following year come out on top: <span data-v="foldPos"></span> new ties among <span data-v="foldPairs"></span> candidates, over four years. A random order would score <span data-v="apRand"></span>.</p>
+      <div class="figwrap">
+        <div class="lphead"><span>Method</span><span>Average precision; the bar spans the four years, the thin line is chance</span><span>Mean</span><span>AUC</span></div>
+        <div id="lpPlot"></div>
+      </div>
+      <p>All four graph networks beat counting links on average, and GINE beats it in every year (0.053 to 0.166, against 0.030 to 0.118). It is still weak: about three of its top twenty guesses came true. Common neighbours, Adamic-Adar and the rest of the shared-neighbour family do no better than counting.</p>
+      <h3>Ties published elsewhere, with no grant row</h3>
+      <p>Thirteen ties on the ecosystem map and in METR’s donor list have no row in the database. <span data-v="hN"></span> could be scored, among <span data-v="cand"></span> candidates: <span data-v="hList"></span>. GINE puts them at the 82nd percentile on average, and simply counting an organisation’s funders puts them at the 85th. Missing ties go to organisations that already have many funders; shape adds nothing beyond that.</p>
+      <div class="layers">
+        <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">How each method ranks those ties</span></span></summary><div class="layer-body"><div class="tw"><table id="hiTbl"></table></div></div></details>
+        <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">The four backtests</span></span></summary><div class="layer-body"><div class="tw"><table id="lpFold"></table></div></div></details>
+        <details class="layer"><summary><span class="layer-kind">Forecast</span><span class="layer-what"><span class="layer-title">Ten links the best method expects next</span><span class="layer-inside">To check against 2027 grants. Not claims that a tie exists</span></span></summary><div class="layer-body"><ol class="pts" id="nxOut"></ol></div></details>
+      </div>
+    </section>
+
+    <section class="qs" id="q-years">
+      <h2>How concentrated is the money, year by year?</h2>
+      <p>The effective number of named givers behind third parties’ grants: 1 means a single giver, 2 means two of equal size.</p>
+      <div class="figbox figpad" id="yrBox"><svg aria-hidden="true"></svg><div class="up-lbs"></div></div>
+      <details class="layer"><summary><span class="layer-kind">Table</span><span class="layer-what"><span class="layer-title">Each year, with its largest giver</span></span></summary><div class="layer-body"><div class="tw"><table id="yrTbl"></table></div></div></details>
+      <p class="src">2026 covers January to November. Two government plans for LawZero, Germany’s and Canada’s, announced in September, lift it.</p>
+    </section>
+
+    <section class="qs" id="q-how">
+      <h2>How it was built</h2>
+      <div class="two">
+        <div class="card"><h3>Rules</h3><ul class="pts">
+          <li>An organisation’s share from a source is the sum over its funders of the share they gave times the share of them that traces to the source.</li>
+          <li>A fund is assumed to mix its donors evenly. Survival and Flourishing Fund rows that name a payer keep that payer.</li>
+          <li>Coefficient Giving is credited to Good Ventures in full until 2024, then 90% and 85%: AISafety.fund’s best guesses.</li>
+          <li>A stake counts only for gifts made after the giver is first named as an investor.</li>
+          <li>The Frontier Model Forum’s AI Safety Fund counts as lab money, because the forum decides. Four philanthropies also pay in.</li>
+          <li>Money with no published giver or split goes to “cannot be traced”. It is never filled in.</li>
+          <li>Link prediction uses only ties dated before each cutoff. A first run used undated totals that leaked later activity, and was thrown away.</li>
+        </ul></div>
+        <div class="card"><h3>Not in it</h3><ul class="pts">
+          <li>Fees labs pay for evaluations and benchmarks (Apollo Research, Epoch AI, FAR.AI). They are not published, so lab money is a lower bound.</li>
+          <li>Individuals from Jane Street are named among METR’s donors. The firm bought Anthropic shares in 2024. The two are not linked: METR names people, not the firm.</li>
+          <li>“No lab tie on record” means none in the sources read. Share portfolios of foundations and governments were not examined.</li>
+          <li>Staff ties are thin: 26 roles, from the site’s control evidence.</li>
+          <li>One of Redwood Research’s grant rows ($1.1M, filed as Redwood Research Group Inc.) is not matched to it.</li>
+          <li>Temporal graph networks and subgraph methods (TGN, SEAL) were not run: too few dated events, and one funder’s neighbourhood is most of the graph.</li>
+          <li>Nothing was scored for suspicion. There are no labels to learn from, and none would be fair to make up.</li>
+        </ul></div>
+      </div>
+      <p class="src">Sources: <a href="https://aisafety.fund/">AISafety.fund</a> (CC BY-NC-SA 4.0, data version 19206); <a href="https://aisafety.com/map">AISafety.com’s map</a>; <a href="https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems">Anthropic, Series A</a> and <a href="https://www.anthropic.com/index/anthropic-raises-series-b-to-build-safe-reliable-ai">Series B</a>; <a href="https://lesswrong.com/posts/wzgQ7gopzWMeaEoE9/one-of-anthropic-s-biggest-i-p-o-winners-feels-a-bit-uneasy">New York Times on Moskovitz and Tuna’s stake</a>, as excerpted on LessWrong; <a href="https://metr.org/blog/2026-08-14-funding-update/">METR, funding update</a>; <a href="https://www.goodfire.com/blog/announcing-our-50m-series-a">Goodfire, Series A</a> and <a href="https://www.goodfire.com/blog/our-series-b">Series B</a>; <a href="https://www.apolloresearch.ai/blog/apollo-research-is-becoming-a-pbc">Apollo Research</a>; <a href="https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/">OpenAI with Apollo</a>; <a href="https://www.anthropic.com/research/alignment-faking">Anthropic with Redwood</a>; <a href="https://fortune.com/2026/11/16/sam-bankman-fried-former-employer-jane-street-35-billion-windfall-purchase-anthropic-shares-ftx-bankruptcy/">Fortune on Jane Street</a>; other ties from the <a href="ecosystem.html">ecosystem map</a>, each with its source there. Code: evidence/dependency and evidence/funding_graph.</p>
+    </section>
+  </div>
+</main>
+
+<div id="tip" hidden></div>
+<footer>
+  <div class="wrap">
+    <div class="res">
+      <a href="experiments.html">Experiment 01: who funds AI safety</a>
+      <a href="experiments-boundaries.html">Experiment 04: operational boundaries</a>
+      <a href="reports.html">Report: is third-party AI safety advice independent?</a>
+      <a href="ecosystem.html">The ecosystem map</a>
+      <a href="index.html">All goals of this site</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js?v=4"></script>
+<script src="explore.js?v=6"></script>
+<script src="field-data.js?v=7"></script>
+<script src="reports-data.js?v=8"></script>
+<script src="dependency-data.js?v=1"></script>
+<script src="experiments-graph-data.js?v=1"></script>
+<script src="experiments-graph-upstream.js?v=1"></script>
+<script src="experiments-graph.js?v=1"></script>
+<i id="page-end" hidden></i>
+<script>document.documentElement.classList.remove("pre");</script>
+</body>
+</html>
