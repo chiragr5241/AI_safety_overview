@@ -38,8 +38,9 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
 .goal-main .btn { justify-self: start; align-self: end; margin-top: 6px; }
 
 
-.extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-@media (max-width: 900px) { .extras { grid-template-columns: minmax(0, 1fr); } }
+.extras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+@media (max-width: 1200px) { .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .extras { grid-template-columns: minmax(0, 1fr); } }
 .extra { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; display: grid; gap: 10px; align-content: start; text-decoration: none; color: var(--ink); transition: border-color .15s; }
 .extra:hover { border-color: var(--ink); }
 .extra .asks { font-family: var(--font-display); font-weight: 500; font-size: 1.12rem; line-height: 1.35; }
@@ -66,6 +67,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
         <a href="experiments.html">Experiments</a>
         <a href="reports.html">Reports</a>
         <a href="timelines.html">Timelines</a>
+        <a href="policy-window.html">Policy window</a>
       </nav>
     </div>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></button>
@@ -119,6 +121,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
         <a class="extra" href="experiments.html"><span class="eyebrow">Experiments</span><span class="asks">Who is giving AI safety non-profits their money?</span></a>
         <a class="extra" href="reports.html"><span class="eyebrow">Reports</span><span class="asks">What makes third-party AI safety advice independent and credible?</span></a>
         <a class="extra" href="timelines.html"><span class="eyebrow">Timelines</span><span class="asks">What happened in AI safety, and when?</span></a>
+        <a class="extra" href="policy-window.html"><span class="eyebrow">Policy window</span><span class="asks">Which states are still open to an AI bill?</span></a>
       </div>
     </section>
 
@@ -137,6 +140,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
       <a href="reports.html">Reports: is third-party advice independent?</a>
       <a href="experiments-nvidia.html#five">Experiments: five ways NVIDIA’s next year could go</a>
       <a href="timelines.html">Timelines: the field, governments, agent incidents</a>
+      <a href="policy-window.html">Policy window: 2027 bill dates in all 50 states</a>
     </div>
   </div>
 </footer>

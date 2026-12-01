@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy window · AI Safety Overview</title>
+<meta name="description" content="Dated bill milestones for all 50 state legislatures in 2027, Illinois in most depth, ranked from any date, with the federal lawmakers who could help.">
+<meta name="color-scheme" content="light dark">
+<script>var t = null; try { t = localStorage.getItem("wam-theme"); } catch (e) {} document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+document.documentElement.classList.add("pre"); setTimeout(function () { document.documentElement.classList.remove("pre"); }, 2500);</script>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}</script>
+<link rel="expect" href="#page-end" blocking="render">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="explore.css?v=3">
+<style>
+/* Policy window: the layout of the ChatGPT page it came from, in this site's tokens. */
+:root { --wrap: 1320px; }
+.head { padding: clamp(24px, 5vh, 48px) 0 20px; display: grid; gap: 16px; }
+.head h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); font-weight: 500; line-height: 1.04; }
+.plan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-family: var(--font-label); }
+.plan form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.plan label { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.plan input, .filters input, .filters select { font: inherit; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; min-height: 40px; padding: 0 10px; }
+.layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr); gap: 24px; align-items: start; }
+.box { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
+.box h2 { font-size: 1.7rem; font-weight: 500; }
+.pad { padding: 20px 24px; }
+aside.box { background: var(--surface-2); color: var(--ink); }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+.meta, .top span { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); margin: 0; line-height: 1.5; }
+.filters { display: grid; grid-template-columns: 1.25fr .8fr 1.2fr 1fr; gap: 12px; padding: 20px 24px; background: var(--bg); }
+.filters label { display: grid; gap: 4px; font-family: var(--font-label); font-size: var(--text-label); font-weight: 600; min-width: 0; }
+.filters input, .filters select { width: 100%; min-width: 0; }
+.entry { border-top: 1px solid var(--line); padding: 20px 24px; }
+.line { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.entry h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; line-height: 1.3; }
+.score { font-family: var(--font-mono); font-weight: 500; font-size: 1.06rem; background: var(--accent-soft); color: var(--accent); padding: 4px 8px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.score small { font-size: .76rem; }
+.sc { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.mv { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.event { margin: 8px 0 4px; }
+.when { color: var(--mis-ink); font-weight: 600; white-space: nowrap; }
+.entry summary { cursor: pointer; font-family: var(--font-label); font-size: var(--text-label); color: var(--accent); min-height: 32px; padding-top: 4px; }
+.cert { font-family: var(--font-label); font-size: .78rem; color: var(--muted); background: var(--surface-2); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+aside .cert { background: var(--surface); }
+.cert[title] { cursor: help; text-decoration: underline dotted; text-underline-offset: 2px; }
+.cert.warn { background: var(--mis-soft); color: var(--mis-ink); white-space: normal; }
+.mini { list-style: none; margin: 8px 0 0; padding: 0; }
+.mini li { border-top: 1px solid var(--line); padding: 12px 0; }
+.mini b { display: block; font-family: var(--font-display); font-weight: 600; font-size: .95rem; }
+.mini span { font-size: .92rem; line-height: 1.4; }
+#ideasHead { margin-top: 20px; }
+.ref { margin-top: 24px; scroll-margin-top: 72px; }
+.dates { list-style: none; margin: 12px 0 0; padding: 0; }
+.dates li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.4; }
+#il { columns: 2; column-gap: 32px; }
+#il li, #directory details { break-inside: avoid; }
+#directory { columns: 2; column-gap: 32px; margin-top: 12px; }
+#directory details { border-top: 1px solid var(--line); }
+#directory summary, .how summary { cursor: pointer; display: flex; justify-content: space-between; gap: 12px; min-height: 44px; align-items: center; list-style: none; }
+#directory summary::-webkit-details-marker, .how summary::-webkit-details-marker { display: none; }
+#directory summary b { font-family: var(--font-display); font-weight: 600; }
+#directory summary span { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); }
+#directory .dates { margin: 0 0 12px; }
+.how table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.how th, .how td { text-align: left; padding: 8px 12px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.how th { font-family: var(--font-display); font-weight: 600; white-space: nowrap; }
+.how .meta { padding-top: 8px; }
+#more { margin: 16px 24px; }
+.empty { padding: 20px 24px; margin: 0; }
+@media (max-width: 940px) { .layout { grid-template-columns: minmax(0, 1fr); } .filters { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { #il, #directory { columns: 1; } .entry, .filters, .top, .pad { padding: 16px; } .dates li { grid-template-columns: 7.5rem minmax(0, 1fr); } #more { margin: 16px; } .how th { white-space: normal; } }
+@media (max-width: 420px) { .filters { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="site-name" href="index.html" aria-label="AI Safety Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>AI Safety Overview</span></a>
+    <div class="site-menu">
+      <button class="site-btn" id="siteBtn" type="button" aria-expanded="false" aria-controls="siteLinks" title="Site pages"><span class="site-page" id="sitePage">Policy window</span></button>
+      <nav class="site-links" id="siteLinks" aria-label="Site pages">
+        <a href="index.html">Goals</a>
+        <a href="terms.html"><span class="n">1</span>Terms</a>
+        <a href="multi-agent-risks.html"><span class="n">2</span>Multi-agent risks</a>
+        <span class="site-grp"><span class="n">3</span>Ecosystem</span>
+        <a class="site-sub" href="ecosystem.html">AI safety landscape</a>
+        <a class="site-sub" href="hyperscale.html">Hyperscalers</a>
+        <a href="experiments.html">Experiments</a>
+        <a href="reports.html">Reports</a>
+        <a href="timelines.html">Timelines</a>
+        <a href="policy-window.html" aria-current="page">Policy window</a>
+      </nav>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <div class="head">
+      <h1>Policy window</h1>
+      <div class="plan">
+        <form id="dateForm">
+          <label for="from">Consider from <input type="date" id="from" required></label>
+          <button class="btn sm ghost" id="apply" type="submit">Update</button>
+        </form>
+        <a href="#illinois">Illinois timeline</a>
+        <a href="#states">50-state calendar</a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="box" aria-labelledby="ranked">
+        <div class="top"><h2 id="ranked">Ranked lawmakers</h2><span id="count" aria-live="polite"></span></div>
+        <div class="filters">
+          <label>Name<input id="query" type="search" placeholder="Search"></label>
+          <label>State<select id="state"><option value="">All states</option></select></label>
+          <label>AI x-risk position<select id="stance"><option value="3">Supports action (3+)</option><option value="4">Top priority (4)</option><option value="all">All positions</option><option value="unknown">Unscored</option></select></label>
+          <label>Status<select id="term"><option value="">All</option><option value="continuing">Continuing</option><option value="arriving">Member-elect</option><option value="departing">Departing</option><option value="pending">Pending</option></select></label>
+        </div>
+        <div id="rows"></div>
+        <button class="btn sm ghost" id="more" type="button" hidden>Show more</button>
+      </section>
+      <aside class="box pad">
+        <h2>Next decisions</h2>
+        <ol class="mini" id="next"></ol>
+        <h2 id="ideasHead">Bill ideas</h2>
+        <ul class="mini" id="ideas"></ul>
+      </aside>
+    </div>
+
+    <section class="box pad ref" id="illinois"><h2>Illinois</h2><ol class="dates" id="il"></ol></section>
+    <section class="box pad ref" id="states"><h2>50-state calendar</h2><div id="directory"></div></section>
+
+    <details class="box pad ref how" id="method"><summary><h2>How ranking works</h2></summary>
+      <table>
+        <tr><th scope="row">Position</th><td>DC on AI x-risk score of 3 or more, times 10</td></tr>
+        <tr><th scope="row">Window, days left</th><td>7: 40, 14: 30, 30: 20, 60: 10, 120: 5</td></tr>
+        <tr><th scope="row">Window, step</th><td>request 10, priority 7, filing 5, review 3, committee 3, crossover 2, second chamber 1</td></tr>
+        <tr><th scope="row">Window, certainty</th><td>published or tentative 100%, reported 75%, projected 50%</td></tr>
+        <tr><th scope="row">Bill idea</th><td>10</td></tr>
+      </table>
+      <p class="meta">Best window left in the lawmaker’s state. Read Dec 1, 2026; confirm dates with the clerk. Scores are model-made by <a href="https://www.dconai.org/method.html">DC on AI</a>, review incomplete, and do not imply support for any bill. Projected: from the last comparable calendar.</p>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="res">
+      <a href="experiments-boundaries.html">Experiment 04: the Montana definition</a>
+      <a href="reports.html">Reports: is third-party advice independent?</a>
+      <a href="timelines.html">Timelines</a>
+      <a href="index.html">All goals of this site</a>
+    </div>
+  </div>
+</footer>
+
+<script src="policy-window-data.js?v=2"></script>
+<script src="policy-window.js?v=4"></script>
+<script src="site.js?v=4"></script>
+<i id="page-end" hidden></i>
+<script>document.documentElement.classList.remove("pre");</script>
+</body>
+</html>
