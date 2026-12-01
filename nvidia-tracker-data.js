@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-11-27",
+ "updated": "2026-12-01",
  "prices": [
   [
    "2026-11-20",
@@ -31,6 +31,10 @@ window.NV_TRACK = {
   [
    "2026-11-27",
    150.49
+  ],
+  [
+   "2026-11-30",
+   152.55
   ]
  ],
  "signals": [
@@ -305,17 +309,17 @@ window.NV_TRACK = {
    "id": "fy28eps",
    "metric": "FY28 consensus earnings a share",
    "expected": "$15.64 to $16.61 on 20 Nov",
-   "actual": null,
-   "date": null,
-   "url": null
+   "actual": "$16.61 average of 55 analysts on Yahoo Finance",
+   "date": "2026-11-30",
+   "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
    "id": "fy28rev",
    "metric": "FY28 consensus revenue",
    "expected": "$709B to $726B on 20 Nov; cases range $520B to $780B",
-   "actual": null,
-   "date": null,
-   "url": null
+   "actual": "$725.0B average of 58 analysts on Yahoo Finance",
+   "date": "2026-11-30",
+   "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
    "id": "capex27",
@@ -522,6 +526,46 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "The stock traded lower for most of the morning before a late lift with other chip and memory names; a move this small is noise for the November 2027 cases."
+  },
+  {
+   "date": "2026-11-30",
+   "title": "NVIDIA will make overseas neoclouds use a chip location checking tool",
+   "source": "NVIDIA newsroom",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+   "topic": "export",
+   "step": "s1",
+   "leans": "none",
+   "note": "It also adds a chief compliance officer and a national security vice president, both reporting to the CEO; a step towards a narrower outcome, but no start date is given and the probes stay open."
+  },
+  {
+   "date": "2026-11-30",
+   "title": "House Intelligence Committee drops out of Huang interview; two panels will question Huang",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "none",
+   "note": "The closed interview on 1 December is now with Foreign Affairs and the China committee, with general counsel Tim Teter due on 2 December; a change of format does not move any case."
+  },
+  {
+   "date": "2026-11-30",
+   "title": "CoreWeave markets a $4.3B Meta contract loan at 325 points over SOFR",
+   "source": "Investing.com via Yahoo Finance, citing Bloomberg",
+   "url": "https://sg.finance.yahoo.com/news/coreweave-seeks-4-3-billion-132322211.html",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "none",
+   "note": "Commitments are due on 3 December; this is price talk with no confirmed like-for-like comparison, so it does not yet show steady or wider spreads."
+  },
+  {
+   "date": "2026-11-29",
+   "title": "Amazon reportedly plans to ship Trainium systems to outside data centers from late 2027",
+   "source": "TrendForce, citing Bloomberg",
+   "url": "https://www.trendforce.com/news/2026/11/30/news-amazon-reportedly-pushes-direct-ai-chip-sales-to-rival-nvidia-tsmc-3nm-capacity-could-pose-a-challenge/",
+   "topic": "competition",
+   "step": "s2",
+   "leans": "base",
+   "note": "Custom chips sold outside their owner would widen competition after FY28, though the shipments are a year away and limited by TSMC supply."
   }
  ],
  "lessons": [
@@ -568,6 +612,10 @@ window.NV_TRACK = {
   {
    "date": "2026-11-27",
    "summary": "Close $150.49 on 27 November (half day), matched on Yahoo Finance and stockanalysis.com; up 19.9% since 20 November. 2 news items, 0 signs resolved, 1 lesson (weekly). No 10-Q on EDGAR yet; it is due by 4 December. The Blackwell report was read only through Stock Titan's summary of CNBC and Bloomberg; the Forbes and Seeking Alpha pages could not be read. No analyst estimate changes or hyperscaler 2027 guidance could be confirmed this week."
+  },
+  {
+   "date": "2026-12-01",
+   "summary": "Run begun late on 30 November and finished after midnight Central. Close $152.55 on 30 November, matched on Yahoo Finance and stockanalysis.com; up 21.5% since 20 November. 4 news items, 0 signs resolved, 0 lessons. FY28 consensus filled in from Yahoo: earnings at the top of, and revenue inside, the 20 November ranges, so no revision is shown. No Q3 10-Q on EDGAR when checked. The CoreWeave loan is not priced, and reports of demand above its size could not be confirmed. Oracle has no confirmed results date (one report says 14 December, others differ), so its checkpoint is unchanged. Huang's House interview had not yet happened."
   }
  ]
 };
