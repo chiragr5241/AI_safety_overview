@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "prices": [
   [
    "2026-11-20",
@@ -35,6 +35,10 @@ window.NV_TRACK = {
   [
    "2026-11-30",
    152.55
+  ],
+  [
+   "2026-12-01",
+   156.67
   ]
  ],
  "signals": [
@@ -275,9 +279,9 @@ window.NV_TRACK = {
    "id": "house",
    "due": "2026-12-01",
    "what": "Jensen Huang in a closed, transcribed interview with three House committees on China chip access",
-   "status": "upcoming",
-   "result": null,
-   "url": null
+   "status": "done",
+   "result": "Huang questioned for most of a day by the Foreign Affairs and China committees; says NVIDIA complied with export laws, lawmakers unsatisfied, transcript to follow",
+   "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-closed-door-testimony-house-committees/"
   }
  ],
  "actuals": [
@@ -566,6 +570,56 @@ window.NV_TRACK = {
    "step": "s2",
    "leans": "base",
    "note": "Custom chips sold outside their owner would widen competition after FY28, though the shipments are a year away and limited by TSMC supply."
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Huang tells two House panels NVIDIA obeyed export laws; lawmakers left unsatisfied",
+   "source": "CBS News",
+   "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-closed-door-testimony-house-committees/",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "none",
+   "note": "Keeps the leadership and China questions open without a new legal step, which fits the base case's drawn out scrutiny."
+  },
+  {
+   "date": "2026-12-01",
+   "title": "US authorities send NVIDIA subpoenas in criminal export control probes, a source says",
+   "source": "Reuters via Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/02/nvidia-ceo-faces-us-scrutiny-over-alleged-spy-affair",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "severe-bear",
+   "note": "A subpoena tied to chip smuggling probes, not the SEC accounting inquiry; its role as witness or target is unclear."
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Reuters finds Megaspeed booked $13.3B of controlled NVIDIA hardware, including an Alibaba unit",
+   "source": "Reuters via Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/02/nvidia-ceo-faces-us-scrutiny-over-alleged-spy-affair",
+   "topic": "export",
+   "step": "s1",
+   "leans": "bear",
+   "note": "Raises the stakes of the export inquiries that sit behind the severe bear path."
+  },
+  {
+   "date": "2026-12-01",
+   "title": "CFO Kress says growth plans are intact and demand still beats supply; shares rise",
+   "source": "Reuters via Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/02/nvidia-ceo-faces-us-scrutiny-over-alleged-spy-affair",
+   "topic": "estimates",
+   "step": "s4",
+   "leans": "bull",
+   "note": "Management words at a conference, not a guide change; weak evidence until the Q4 report."
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Alibaba and other Chinese firms shift part of 2027 NVIDIA budgets to local chips",
+   "source": "Reuters via Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/02/nvidia-ceo-faces-us-scrutiny-over-alleged-spy-affair",
+   "topic": "competition",
+   "step": "s2",
+   "leans": "base",
+   "note": "Another buyer group moving to alternatives, though China is already small after export limits."
   }
  ],
  "lessons": [
@@ -582,6 +636,13 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "After one week the close of $150.49 is up 19.9% from $125.53, above all five straight lines for today (strong bull $128.22, bull $126.57, base $125.48, bear $124.73, severe bear $124.00). No early sign resolved this week; the CEO checkpoint closed on 23 November.",
    "why": "Almost all of the gain came on one day from Huang's reinstatement, an event the studies did not model, so it says little about which case is likelier; the price had fallen back from $165.05 by Friday. What the studies got right so far is that the legal and export overhang would persist: the SEC, California and DOJ matters are open, the new license rule has paused shipments to four Southeast Asian countries, and more chip diversion reports keep coming, all of which lean bear. None of the business measures (Q4 revenue, gross margin, days to collect, hyperscaler 2027 budgets) has been reported yet, so the cases are untested."
+  },
+  {
+   "date": "2026-12-02",
+   "about": "house",
+   "verdict": "partly",
+   "text": "The base case expected the inquiries to drag on without escalating. The House interview ended with lawmakers unsatisfied but no new action from the panels, while a source says separate export probes have subpoenaed NVIDIA.",
+   "why": "The studies were right that scrutiny would linger rather than end quickly. The export subpoenas are a new line the report folded into the SEC risk; they do not yet meet the severe bear sign, which is about the accounting inquiry, but they keep that tail open."
   }
  ],
  "runs": [
@@ -616,6 +677,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-01",
    "summary": "Run begun late on 30 November and finished after midnight Central. Close $152.55 on 30 November, matched on Yahoo Finance and stockanalysis.com; up 21.5% since 20 November. 4 news items, 0 signs resolved, 0 lessons. FY28 consensus filled in from Yahoo: earnings at the top of, and revenue inside, the 20 November ranges, so no revision is shown. No Q3 10-Q on EDGAR when checked. The CoreWeave loan is not priced, and reports of demand above its size could not be confirmed. Oracle has no confirmed results date (one report says 14 December, others differ), so its checkpoint is unchanged. Huang's House interview had not yet happened."
+  },
+  {
+   "date": "2026-12-02",
+   "summary": "Close $156.67 on 1 December, matched on Yahoo Finance and stockanalysis.com; up 24.8% since 20 November. 5 news items, 0 signs resolved, House interview checkpoint done, 1 lesson. The export probe subpoenas come from one anonymous Reuters source via Cyprus Mail; whether NVIDIA is a witness or target is unconfirmed, so s1-severe-bear stays open. NPR and Malay Mail pages could not be read. No Q3 10-Q found yet; Oracle results date still unconfirmed (10 December expected by calendars)."
   }
  ]
 };
