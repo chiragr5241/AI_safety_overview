@@ -39,6 +39,10 @@ window.NV_TRACK = {
   [
    "2026-12-01",
    156.67
+  ],
+  [
+   "2026-12-02",
+   151.72
   ]
  ],
  "signals": [
@@ -620,6 +624,36 @@ window.NV_TRACK = {
    "step": "s2",
    "leans": "base",
    "note": "Another buyer group moving to alternatives, though China is already small after export limits."
+  },
+  {
+   "date": "2026-12-02",
+   "title": "DOJ subpoenas NVIDIA as a witness in chip smuggling probes; not a target",
+   "source": "ABC News",
+   "url": "https://abcnews.com/Politics/nvidia-subpoenaed-justice-department-part-investigation-alleged-china/story?id=138602407",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "none",
+   "note": "Confirms the export subpoenas but frames NVIDIA as a witness, so it does not meet the severe bear sign, which is about the accounting inquiry."
+  },
+  {
+   "date": "2026-12-01",
+   "title": "House chairs say Huang showed willful blindness; general counsel questioned next day",
+   "source": "Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/live/nvidia-ceo-jensen-huang-says-he-did-not-give-sensitive-or-confidential-information-to-alleged-chinese-spy-as-he-faces-questions-from-congress--follow-live-updates-143451891.html",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "bear",
+   "note": "Congressional scrutiny is widening to other executives rather than fading, which keeps the overhang the bear case assumed."
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Shares fall 3.2% to $151.72 as subpoena reports weigh on chip stocks",
+   "source": "24/7 Wall St.",
+   "url": "https://247wallst.com/investing/2026/12/02/nvidia-falls-3-as-doj-subpoenas-it-in-china-chip-smuggling-probes-intel-slips-3-despite-topping-a-5b-custom-chip-run-rate-amd-dips/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "A one day move on legal headlines, still well above all five case lines; noise for the cases."
   }
  ],
  "lessons": [
@@ -681,6 +715,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-02",
    "summary": "Close $156.67 on 1 December, matched on Yahoo Finance and stockanalysis.com; up 24.8% since 20 November. 5 news items, 0 signs resolved, House interview checkpoint done, 1 lesson. The export probe subpoenas come from one anonymous Reuters source via Cyprus Mail; whether NVIDIA is a witness or target is unconfirmed, so s1-severe-bear stays open. NPR and Malay Mail pages could not be read. No Q3 10-Q found yet; Oracle results date still unconfirmed (10 December expected by calendars)."
+  },
+  {
+   "date": "2026-12-02",
+   "summary": "Second run today, after the close. Close $151.72 on 2 December, matched on Yahoo Finance and stockanalysis.com; up 20.9% since 20 November. 3 news items, 0 signs resolved, 0 lessons. The DOJ subpoenas are now reported by ABC News with NVIDIA as a witness, not a target (the attorney general's comment seen only in search summaries), so s1-severe-bear stays open. A reported ex-dividend date of 2 December and Representative Khanna's account of a call from the vice president to the board could not be confirmed from a source page and were left out. No Q3 10-Q on EDGAR yet (due 4 December). Senate Banking hearing is still set for 3 December."
   }
  ]
 };
