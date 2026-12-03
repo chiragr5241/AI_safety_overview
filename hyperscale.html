@@ -71,7 +71,7 @@ p { margin: 0; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; background: var(--surface-2); border-radius: 10px; }
 .seg button { font-family: var(--font-label); font-size: .82rem; font-weight: 600; line-height: 1.2; min-height: 38px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; transition: background-color .15s, color .15s; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px var(--shade); }
-.field-in { width: 100%; font: 500 .92rem var(--font-display); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; min-height: 40px; padding: 0 12px; }
+.field-in { width: 100%; font: 500 .92rem var(--font-display); color: var(--ink); background: var(--surface); border: 1px solid var(--line-control); border-radius: 10px; min-height: 40px; padding: 0 12px; }
 .field-in:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .keys { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .key { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 500 .9rem var(--font-display); text-align: left; cursor: pointer; transition: background-color .15s, opacity .15s; }
@@ -99,7 +99,7 @@ p { margin: 0; }
 .detail-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
 .detail-head h2 { font-size: 1.25rem; line-height: 1.2; }
 .detail-head p { font-family: var(--font-label); font-size: .84rem; color: var(--muted); margin-top: 6px; }
-.x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong); background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-control); background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
 .x svg { width: 16px; height: 16px; }
 .detail-body { overflow-y: auto; padding: 4px 16px 16px; display: grid; gap: 4px; align-content: start; font-size: .92rem; overscroll-behavior: contain; }
 .rec { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }

@@ -9,12 +9,12 @@
 /* Shared by the goals page (index.html) and the ecosystem page (ecosystem.html).
    Tokens and base components match the inline styles in multi-agent-risks.html. */
 :root {
-  --bg: #F2F4F1;
+  --bg: #F8F8F8;
   --surface: #FFFFFF;
-  --surface-2: #E8ECE7;
+  --surface-2: #EEEEEE;
   --ink: #16202A;
   --muted: #56626C;
-  --line: #CFD6D0;
+  --line: #E2E2E2;
   --accent: #1D6B67;
   --accent-soft: #D5E7E4;
   --mis: #8F6400;
@@ -24,6 +24,8 @@
   --col: #5846B4;
   --col-soft: #E2DEF6;
   --line-strong: #74828A;
+  /* Buttons, dropdowns and inputs: a thin, light edge (after impeccable.style). */
+  --line-control: rgb(0 0 0 / .14);
   --mis-ink: #7A5200;
   --con-ink: #9C2A3D;
   --on-fill: #FFFFFF;
@@ -57,14 +59,14 @@
     --bg: #0F1519; --surface: #172027; --surface-2: #1E2931; --ink: #E6ECE9; --muted: #9AA7AF; --line: #2C3943;
     --accent: #5BBDB4; --accent-soft: #173A38;
     --mis: #DBA63E; --mis-soft: #3A2E12; --con: #E8667A; --con-soft: #3F1D24; --col: #9486EC; --col-soft: #29244A;
-    --line-strong: #6E7F8A; --mis-ink: #DBA63E; --con-ink: #E8667A; --on-fill: #0F1519; color-scheme: dark;
+    --line-strong: #6E7F8A; --line-control: rgb(255 255 255 / .16); --mis-ink: #DBA63E; --con-ink: #E8667A; --on-fill: #0F1519; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0F1519; --surface: #172027; --surface-2: #1E2931; --ink: #E6ECE9; --muted: #9AA7AF; --line: #2C3943;
   --accent: #5BBDB4; --accent-soft: #173A38;
   --mis: #DBA63E; --mis-soft: #3A2E12; --con: #E8667A; --con-soft: #3F1D24; --col: #9486EC; --col-soft: #29244A;
-  --line-strong: #6E7F8A; --mis-ink: #DBA63E; --con-ink: #E8667A; --on-fill: #0F1519; color-scheme: dark;
+  --line-strong: #6E7F8A; --line-control: rgb(255 255 255 / .16); --mis-ink: #DBA63E; --con-ink: #E8667A; --on-fill: #0F1519; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -116,7 +118,7 @@ strong { font-weight: 600; }
 /* Page menu: the links between the pages of the site, behind one button at the right of the bar. The button names the page it is on.
    It is one width and sits just before the theme switch on every page, so it does not move from page to page. */
 .site-menu { position: relative; flex: none; }
-.site-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; width: 12.25rem; min-height: 40px; white-space: nowrap; padding: 0 14px; background: none; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.site-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; width: 12.25rem; min-height: 40px; white-space: nowrap; padding: 0 14px; background: none; border: 1px solid var(--line-control); border-radius: 999px; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
 .site-btn:hover, .site-btn[aria-expanded="true"] { background: var(--surface-2); }
 .site-btn::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -3px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .16s; }
 .site-btn[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 3px; }
@@ -130,14 +132,14 @@ strong { font-weight: 600; }
 .site-links a[aria-current] { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 .site-links .n { font-family: var(--font-mono); font-size: .72rem; font-weight: 400; line-height: 1; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; flex: none; }
 @media (max-width: 1439px) {
-  .bar:has(.chapters) .site-name { width: 40px; justify-content: center; border: 1px solid var(--line-strong); border-radius: 50%; }
+  .bar:has(.chapters) .site-name { width: 40px; justify-content: center; border: 1px solid var(--line-control); border-radius: 50%; }
   .bar:has(.chapters) .site-name span { display: none; }
   .bar:has(.chapters) .site-name svg { display: block; }
 }
 /* on a phone there is no room for the home button beside a Contents menu; Goals is the first entry of the page menu */
 @media (max-width: 480px) { .bar:has(.toc-btn) .site-name { display: none; } .site-btn { width: auto; min-width: 9.5rem; padding: 0 12px; gap: 8px; font-size: .92rem; } }
 @media (max-width: 700px) {
-  .site-name { width: 40px; justify-content: center; border: 1px solid var(--line-strong); border-radius: 50%; }
+  .site-name { width: 40px; justify-content: center; border: 1px solid var(--line-control); border-radius: 50%; }
   .site-name span { display: none; }
   .site-name svg { display: block; }
 }
@@ -157,10 +159,10 @@ strong { font-weight: 600; }
 .chapters .n { font-family: var(--font-mono); font-size: .72rem; line-height: 1; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; flex: none; }
 .chapters a.active .n { border-color: currentColor; }
 .progress { position: absolute; left: 0; bottom: -1px; height: 3px; background: var(--accent); width: 100%; transform: scaleX(0); transform-origin: 0 50%; }
-.icon-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 1px solid var(--line-strong); color: var(--ink); border-radius: 50%; cursor: pointer; transition: background-color .15s; }
+.icon-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 1px solid var(--line-control); color: var(--ink); border-radius: 50%; cursor: pointer; transition: background-color .15s; }
 .icon-btn:hover { background: var(--surface-2); }
 .icon-btn svg { width: 18px; height: 18px; }
-.toc-btn { display: none; margin-left: auto; min-width: 0; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: .9rem; color: var(--ink); background: none; border: 1px solid var(--line-strong); border-radius: 999px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+.toc-btn { display: none; margin-left: auto; min-width: 0; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: .9rem; color: var(--ink); background: none; border: 1px solid var(--line-control); border-radius: 999px; min-height: 40px; padding: 0 14px; cursor: pointer; }
 .toc-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .toc-btn::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -3px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .16s; }
 .toc-btn[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 3px; }
@@ -175,16 +177,16 @@ strong { font-weight: 600; }
   .toc-btn { padding: 0 12px; }
 }
 
-.btn { font-family: var(--font-display); font-weight: 700; font-size: .98rem; border-radius: 10px; padding: 10px 16px; min-height: 44px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background-color .15s, border-color .15s, color .15s, transform .12s; }
+.btn { font-family: var(--font-display); font-weight: 700; font-size: .98rem; border-radius: 10px; padding: 10px 16px; min-height: 44px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background-color .15s, border-color .15s, color .15s, transform .12s; }
 .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled, .btn[aria-disabled="true"] { background: var(--surface-2); color: var(--muted); border-color: var(--line); cursor: not-allowed; pointer-events: none; }
-.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-control); }
 .btn.ghost:hover { background: var(--surface-2); border-color: var(--ink); color: var(--ink); }
 .btn.sm { font-size: .88rem; padding: 7px 14px; border-radius: 8px; min-height: 40px; }
 
 /* Chips are always jump links. */
-.chip { font-family: var(--font-display); font-weight: 500; font-size: .88rem; padding: 0 12px; min-height: 36px; display: inline-flex; align-items: center; border-radius: 8px; background: var(--surface-2); color: var(--ink); text-decoration: none; border: 1px solid var(--line-strong); transition: color .15s, border-color .15s; }
+.chip { font-family: var(--font-display); font-weight: 500; font-size: .88rem; padding: 0 12px; min-height: 36px; display: inline-flex; align-items: center; border-radius: 8px; background: var(--surface-2); color: var(--ink); text-decoration: none; border: 1px solid var(--line-control); transition: color .15s, border-color .15s; }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 
 section.chapter { padding: 56px 0 24px; border-top: 1px solid var(--line); }
