@@ -9,12 +9,12 @@
 /* Shared by the goals page (index.html) and the ecosystem page (ecosystem.html).
    Tokens and base components match the inline styles in multi-agent-risks.html. */
 :root {
-  --bg: #F8F8F8;
+  --bg: #F6F8F5;
   --surface: #FFFFFF;
-  --surface-2: #EEEEEE;
+  --surface-2: #E8ECE7;
   --ink: #16202A;
   --muted: #56626C;
-  --line: #E2E2E2;
+  --line: #CFD6D0;
   --accent: #1D6B67;
   --accent-soft: #D5E7E4;
   --mis: #8F6400;
