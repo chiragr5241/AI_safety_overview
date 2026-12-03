@@ -126,7 +126,7 @@ strong { font-weight: 600; }
 /* Page menu: the links between the pages of the site, behind one button at the right of the bar. The button names the page it is on.
    It is one width and sits just before the theme switch on every page, so it does not move from page to page. */
 .site-menu { position: relative; flex: none; }
-.site-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; width: 12.25rem; min-height: 40px; white-space: nowrap; padding: 0 14px; background: none; border: 1px solid var(--line-control); border-radius: 999px; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.site-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; width: 13.5rem; min-height: 40px; white-space: nowrap; padding: 0 14px; background: none; border: 1px solid var(--line-control); border-radius: 999px; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
 .site-btn:hover, .site-btn[aria-expanded="true"] { background: var(--surface-2); }
 .site-btn::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -3px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .16s; }
 .site-btn[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 3px; }
