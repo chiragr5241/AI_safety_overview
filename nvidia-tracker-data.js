@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "prices": [
   [
    "2026-11-20",
@@ -43,6 +43,10 @@ window.NV_TRACK = {
   [
    "2026-12-02",
    151.72
+  ],
+  [
+   "2026-12-03",
+   150.57
   ]
  ],
  "signals": [
@@ -275,9 +279,9 @@ window.NV_TRACK = {
    "id": "senate",
    "due": "2026-12-03",
    "what": "Jensen Huang at a public Senate Banking Committee hearing, as stated by Senator Cramer",
-   "status": "upcoming",
-   "result": null,
-   "url": null
+   "status": "done",
+   "result": "Huang testified for about three and a half hours to sharp bipartisan questions; no new legal action, and the committee authorized a subpoena for Lutnick if he skips a 17 December hearing",
+   "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html"
   },
   {
    "id": "house",
@@ -286,6 +290,22 @@ window.NV_TRACK = {
    "status": "done",
    "result": "Huang questioned for most of a day by the Foreign Affairs and China committees; says NVIDIA complied with export laws, lawmakers unsatisfied, transcript to follow",
    "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-closed-door-testimony-house-committees/"
+  },
+  {
+   "id": "broadcom",
+   "due": "2026-12-09",
+   "what": "Broadcom Q4 FY26 results and AI chip outlook for FY27, a read on custom chips",
+   "status": "upcoming",
+   "result": null,
+   "url": null
+  },
+  {
+   "id": "lutnick",
+   "due": "2026-12-17",
+   "what": "Commerce Secretary Lutnick at a public Senate Banking hearing on export controls",
+   "status": "upcoming",
+   "result": null,
+   "url": null
   }
  ],
  "actuals": [
@@ -654,6 +674,56 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "A one day move on legal headlines, still well above all five case lines; noise for the cases."
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Wyden and Warren ask why NVIDIA stopped reporting Singapore billed revenue",
+   "source": "Senate Finance Committee",
+   "url": "https://www.finance.senate.gov/wp-content/uploads/2026/12/12.02.2026-Wyden-and-Warren-Letter-to-Nvidia-on-Accounting-Tax-Reporting-Practices.pdf",
+   "topic": "sec",
+   "step": "s1",
+   "leans": "bear",
+   "note": "Adds congressional pressure on the same reporting change the SEC is said to be examining, which keeps the severe bear accounting tail open."
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Kress repeats that NVIDIA will be selective with neoclouds; CoreWeave and Nebius fall",
+   "source": "TipRanks",
+   "url": "https://www.tipranks.com/news/why-coreweave-nebius-and-iren-stocks-are-falling-in-pre-market-today-december-2",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "bear",
+   "note": "A tighter stance on the $32B of neocloud backing lowers loss risk but signals weaker financing for NVIDIA buyers."
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Huang testifies to Senate Banking, says NVIDIA cannot track where installed chips end up",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+   "topic": "export",
+   "step": "s1",
+   "leans": "bear",
+   "note": "Bipartisan criticism with no new legal action at the hearing; scrutiny continues rather than clears."
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Banking chair demands record preservation; senators float subpoenas for NVIDIA board",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "bear",
+   "note": "Widens the inquiry to the board, delaying the clean quarter the bull cases need in step s1."
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Shares close down 0.8% at $150.57 after the Senate testimony",
+   "source": "The Hill",
+   "url": "https://thehill.com/newsletters/business-economy/6258279-nvidia-stock-holds-steady-as-huang-speaks-on-capitol-hill/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "A small move; the market treated the hearing as largely priced in."
   }
  ],
  "lessons": [
@@ -677,6 +747,13 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "The base case expected the inquiries to drag on without escalating. The House interview ended with lawmakers unsatisfied but no new action from the panels, while a source says separate export probes have subpoenaed NVIDIA.",
    "why": "The studies were right that scrutiny would linger rather than end quickly. The export subpoenas are a new line the report folded into the SEC risk; they do not yet meet the severe bear sign, which is about the accounting inquiry, but they keep that tail open."
+  },
+  {
+   "date": "2026-12-03",
+   "about": "senate",
+   "verdict": "right",
+   "text": "The base case expected the inquiries to linger without a decisive turn. Huang's public hearing drew criticism from both parties but produced no new action against NVIDIA, and the price barely moved.",
+   "why": "The studies were right that political scrutiny would be a slow drag rather than a single shock. Talk of subpoenas for the board and the Wyden and Warren letter on Singapore reporting keep the bear and severe bear paths in step s1 alive, but nothing yet meets the severe bear sign, so the cases stand as they were."
   }
  ],
  "runs": [
@@ -719,6 +796,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-02",
    "summary": "Second run today, after the close. Close $151.72 on 2 December, matched on Yahoo Finance and stockanalysis.com; up 20.9% since 20 November. 3 news items, 0 signs resolved, 0 lessons. The DOJ subpoenas are now reported by ABC News with NVIDIA as a witness, not a target (the attorney general's comment seen only in search summaries), so s1-severe-bear stays open. A reported ex-dividend date of 2 December and Representative Khanna's account of a call from the vice president to the board could not be confirmed from a source page and were left out. No Q3 10-Q on EDGAR yet (due 4 December). Senate Banking hearing is still set for 3 December."
+  },
+  {
+   "date": "2026-12-03",
+   "summary": "Close $150.57 on 3 December, matched on Yahoo Finance and stockanalysis.com; up 19.9% since 20 November. 5 news items, 0 signs resolved, Senate hearing checkpoint done, Broadcom and Lutnick checkpoints added, 1 lesson. No Q3 10-Q on EDGAR as of the evening (due 4 December). Oracle results date still unconfirmed. The Washington Post and Invezz pages could not be read; the OpenAI round difficulty is reported only secondhand from the FT and was left out. Accounts differ on whether the Lutnick subpoena was voted; CNBC page text says it was authorized by voice vote."
   }
  ]
 };
