@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "prices": [
   [
    "2026-11-20",
@@ -47,6 +47,10 @@ window.NV_TRACK = {
   [
    "2026-12-03",
    150.57
+  ],
+  [
+   "2026-12-04",
+   138.81
   ]
  ],
  "signals": [
@@ -80,10 +84,10 @@ window.NV_TRACK = {
   },
   {
    "id": "s1-severe-bear",
-   "status": "open",
-   "date": null,
-   "evidence": null,
-   "url": null
+   "status": "partial",
+   "date": "2026-12-04",
+   "evidence": "NT 10-Q: material weaknesses found and reliance on the FY26 internal control conclusion and PwC opinion withdrawn; no restatement, Wells notice or SEC subpoena disclosed",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
   },
   {
    "id": "s2-strong-bull",
@@ -229,11 +233,11 @@ window.NV_TRACK = {
  "checkpoints": [
   {
    "id": "10q",
-   "due": "2026-12-04",
+   "due": "2026-12-09 (extension)",
    "what": "Q3 FY27 10-Q: notes on guarantees, customers, receivables and the commitments schedule",
    "status": "upcoming",
-   "result": null,
-   "url": null
+   "result": "Not filed on 4 December; NT 10-Q filed citing the board probe and material weaknesses, with the 10-Q promised within the five day extension",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
   },
   {
    "id": "oracle",
@@ -724,6 +728,66 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "A small move; the market treated the hearing as largely priced in."
+  },
+  {
+   "date": "2026-12-04",
+   "title": "NVIDIA files a late notice for its Q3 10-Q and reports material weaknesses in controls",
+   "source": "SEC EDGAR",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+   "topic": "filings",
+   "step": "s1",
+   "leans": "severe-bear",
+   "note": "The board probe into Huang found weak tone at the top and hotline escalation failures; NVIDIA says past financial statements are not misstated, so no restatement yet."
+  },
+  {
+   "date": "2026-12-03",
+   "title": "NVIDIA withdraws reliance on its FY26 internal control conclusion and PwC's control opinion",
+   "source": "SEC EDGAR",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+   "topic": "sec",
+   "step": "s1",
+   "leans": "severe-bear",
+   "note": "A formal step toward the accounting tail the severe bear case describes, though it covers controls, not the reported numbers."
+  },
+  {
+   "date": "2026-12-04",
+   "title": "NVIDIA says it is re-evaluating some controlled product shipments in Taiwan",
+   "source": "SEC EDGAR",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+   "topic": "export",
+   "step": "s1",
+   "leans": "bear",
+   "note": "Widens the export compliance review beyond Southeast Asia and may add to the delayed 10-Q's disclosures."
+  },
+  {
+   "date": "2026-12-03",
+   "title": "WSJ reports OpenAI's annualized revenue stalled near $50B, about 20% below its internal outlook",
+   "source": "24/7 Wall St. citing The Wall Street Journal",
+   "url": "https://247wallst.com/investing/2026/12/04/why-nvidia-stock-is-down-today-and-broadcom-oracle-and-amd-are-falling-with-it-after-a-report-that-openais-revenue-stalled-at-50-billion/",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "bear",
+   "note": "The largest lab running behind plan against about $750B of compute commitments points away from the strong bull s3 sign and toward financing strain."
+  },
+  {
+   "date": "2026-12-04",
+   "title": "Evercore lowers NVIDIA to positive from outperform with a $186 target",
+   "source": "Investing.com",
+   "url": "https://www.investing.com/news/stock-market-news/why-is-nvidia-stock-sliding-today-93CH-5066810",
+   "topic": "estimates",
+   "step": null,
+   "leans": "none",
+   "note": "A rating cut on governance and legal risk rather than on earnings; the target still sits near the bull case's November 2027 value."
+  },
+  {
+   "date": "2026-12-04",
+   "title": "Shares fall 7.8% to $138.81 on the late filing, OpenAI report and Senate fallout",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/history/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "The largest one-day fall since the baseline, giving back over half the gain since 20 November."
   }
  ],
  "lessons": [
@@ -754,6 +818,27 @@ window.NV_TRACK = {
    "verdict": "right",
    "text": "The base case expected the inquiries to linger without a decisive turn. Huang's public hearing drew criticism from both parties but produced no new action against NVIDIA, and the price barely moved.",
    "why": "The studies were right that political scrutiny would be a slow drag rather than a single shock. Talk of subpoenas for the board and the Wyden and Warren letter on Singapore reporting keep the bear and severe bear paths in step s1 alive, but nothing yet meets the severe bear sign, so the cases stand as they were."
+  },
+  {
+   "date": "2026-12-04",
+   "about": "s1-severe-bear",
+   "verdict": "partly",
+   "text": "The severe bear case expected the accounting inquiry to escalate to a Wells notice, subpoena or restatement. NVIDIA missed its 10-Q deadline, disclosed material weaknesses and withdrew reliance on its FY26 control conclusion and PwC's opinion, but says no past numbers are misstated.",
+   "why": "The studies were right that the governance probe could reach the filings; they framed it through the SEC, while the trigger came from the board's own investigation into Huang. This raises the odds of the severe bear path in s1 somewhat, but the bar the case sets, a restatement of results, has not been met."
+  },
+  {
+   "date": "2026-12-04",
+   "about": "10q",
+   "verdict": "partly",
+   "text": "The report treated the 4 December 10-Q as the next test and the base case expected it to pass without escalation. It was not filed on time; the late notice blames the Huang probe and control failures and promises the filing within the extension.",
+   "why": "The studies flagged the delay as a warning but expected the content to be the risk, not the timing. A late filing with control weaknesses favours the bear and severe bear readings of step s1 over the base case, though the real test is what the 10-Q itself says about guarantees, customers and receivables."
+  },
+  {
+   "date": "2026-12-04",
+   "about": "week",
+   "verdict": "partly",
+   "text": "After two weeks the close of $138.81 is up 10.6% from $125.53 but down 7.8% on the day. It now sits between the strong bull ($130.92) and bull ($127.62) lines and above base ($125.43), bear ($123.94) and severe bear ($122.48). One sign moved this week: s1-severe-bear is partial after the late 10-Q.",
+   "why": "The price is still mostly the Huang reinstatement jump, which the studies did not model, so its place above the lines is noise more than support for the bull cases. What the studies got right is that governance and legal risk would linger and could reach the filings, and that lab financing is the soft spot: OpenAI reportedly running 20% behind plan fits the bear reading of s3. What they missed is the political route of the CEO reversal and how export probes, not only the SEC, would drive the news. The business measures (Q4 revenue, margin, days to collect, 2027 budgets) are still untested."
   }
  ],
  "runs": [
@@ -800,6 +885,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-03",
    "summary": "Close $150.57 on 3 December, matched on Yahoo Finance and stockanalysis.com; up 19.9% since 20 November. 5 news items, 0 signs resolved, Senate hearing checkpoint done, Broadcom and Lutnick checkpoints added, 1 lesson. No Q3 10-Q on EDGAR as of the evening (due 4 December). Oracle results date still unconfirmed. The Washington Post and Invezz pages could not be read; the OpenAI round difficulty is reported only secondhand from the FT and was left out. Accounts differ on whether the Lutnick subpoena was voted; CNBC page text says it was authorized by voice vote."
+  },
+  {
+   "date": "2026-12-04",
+   "summary": "Close $138.81 on 4 December, matched on Yahoo Finance and stockanalysis.com; down 7.8% on the day and up 10.6% since 20 November. 6 news items, 1 sign resolved (s1-severe-bear partial), 10-Q checkpoint moved to the 9 December extension, 3 lessons including the weekly one. The WSJ OpenAI revenue report was read only through 24/7 Wall St. A CBS report that Commerce officials impeded smuggling probes and reports that NVIDIA's legal chief contradicted Huang were seen only in a summary and left out. Oracle results date still unconfirmed (14 December cited, not announced)."
   }
  ]
 };
