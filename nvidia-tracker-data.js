@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-04",
+ "updated": "2026-12-09",
  "prices": [
   [
    "2026-11-20",
@@ -51,6 +51,14 @@ window.NV_TRACK = {
   [
    "2026-12-04",
    138.81
+  ],
+  [
+   "2026-12-07",
+   130.87
+  ],
+  [
+   "2026-12-08",
+   129.86
   ]
  ],
  "signals": [
@@ -133,10 +141,10 @@ window.NV_TRACK = {
   },
   {
    "id": "s3-bull",
-   "status": "open",
-   "date": null,
-   "evidence": null,
-   "url": null
+   "status": "partial",
+   "date": "2026-12-07",
+   "evidence": "CoreWeave priced a $4.3B delayed draw term loan at SOFR plus 300, tighter than the 325 marketed on 30 November, citing strong demand",
+   "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/default.aspx"
   },
   {
    "id": "s3-base",
@@ -241,11 +249,11 @@ window.NV_TRACK = {
   },
   {
    "id": "oracle",
-   "due": "2026-12 (mid)",
+   "due": "2026-12-14",
    "what": "Oracle fiscal Q2 results and capital spending outlook",
    "status": "upcoming",
    "result": null,
-   "url": null
+   "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx"
   },
   {
    "id": "hyperscalers",
@@ -310,6 +318,14 @@ window.NV_TRACK = {
    "status": "upcoming",
    "result": null,
    "url": null
+  },
+  {
+   "id": "house-intel",
+   "due": "2026-12-10",
+   "what": "Jensen Huang at a classified House Intelligence Committee hearing on foreign threats to US technology",
+   "status": "upcoming",
+   "result": null,
+   "url": "https://theaiinsider.tech/2026/12/05/nvidia-ceo-jensen-huang-to-testify-at-classified-house-intelligence-hearing/"
   }
  ],
  "actuals": [
@@ -341,16 +357,16 @@ window.NV_TRACK = {
    "id": "fy28eps",
    "metric": "FY28 consensus earnings a share",
    "expected": "$15.64 to $16.61 on 20 Nov",
-   "actual": "$16.61 average of 55 analysts on Yahoo Finance",
-   "date": "2026-11-30",
+   "actual": "$16.61 average of 55 analysts on Yahoo Finance, unchanged despite target cuts",
+   "date": "2026-12-09",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
    "id": "fy28rev",
    "metric": "FY28 consensus revenue",
    "expected": "$709B to $726B on 20 Nov; cases range $520B to $780B",
-   "actual": "$725.0B average of 58 analysts on Yahoo Finance",
-   "date": "2026-11-30",
+   "actual": "$725.6B average of 57 analysts on Yahoo Finance",
+   "date": "2026-12-09",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
@@ -788,6 +804,46 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "The largest one-day fall since the baseline, giving back over half the gain since 20 November."
+  },
+  {
+   "date": "2026-12-05",
+   "title": "House Intelligence chair sets a classified Huang hearing for 10 December",
+   "source": "The AI Insider",
+   "url": "https://theaiinsider.tech/2026/12/05/nvidia-ceo-jensen-huang-to-testify-at-classified-house-intelligence-hearing/",
+   "topic": "export",
+   "step": "s1",
+   "leans": "base",
+   "note": "A third appearance in two weeks keeps the chip diversion scrutiny going without yet adding legal action."
+  },
+  {
+   "date": "2026-12-07",
+   "title": "UBS, Citi and Baird cut targets to $170, $190 and $154",
+   "source": "The Motley Fool",
+   "url": "https://www.fool.com/investing/2026/12/07/why-nvidia-stock-dropped-on-monday/",
+   "topic": "estimates",
+   "step": "s4",
+   "leans": "bear",
+   "note": "Citi says tighter export controls could leave 2028 sales 6 to 7% and earnings about 10% below its prior estimates, which points toward the bear figures."
+  },
+  {
+   "date": "2026-12-07",
+   "title": "CoreWeave prices a $4.3B loan at SOFR plus 300 and sells $3B of stock",
+   "source": "CoreWeave",
+   "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/default.aspx",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "bull",
+   "note": "The loan priced 25 points tighter than the 325 marketed on 30 November, and CoreWeave says its backlog is now funded through 2027."
+  },
+  {
+   "date": "2026-12-07",
+   "title": "Shares fall 5.7% to $130.87 on the late filing, target cuts and export worries",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/history/",
+   "topic": "other",
+   "step": "s1",
+   "leans": "none",
+   "note": "The price has now given back most of the Huang reinstatement jump and sits near the bull line."
   }
  ],
  "lessons": [
@@ -839,6 +895,13 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "After two weeks the close of $138.81 is up 10.6% from $125.53 but down 7.8% on the day. It now sits between the strong bull ($130.92) and bull ($127.62) lines and above base ($125.43), bear ($123.94) and severe bear ($122.48). One sign moved this week: s1-severe-bear is partial after the late 10-Q.",
    "why": "The price is still mostly the Huang reinstatement jump, which the studies did not model, so its place above the lines is noise more than support for the bull cases. What the studies got right is that governance and legal risk would linger and could reach the filings, and that lab financing is the soft spot: OpenAI reportedly running 20% behind plan fits the bear reading of s3. What they missed is the political route of the CEO reversal and how export probes, not only the SEC, would drive the news. The business measures (Q4 revenue, margin, days to collect, 2027 budgets) are still untested."
+  },
+  {
+   "date": "2026-12-07",
+   "about": "s3-bull",
+   "verdict": "partly",
+   "text": "The bull case expected neocloud debt to keep raising money at steady spreads. CoreWeave priced a $4.3B loan at SOFR plus 300, tighter than the 325 it marketed a week earlier, and says its backlog is funded through 2027.",
+   "why": "The studies treated neocloud funding as the weak link, and this deal shows lenders still willing in the middle of NVIDIA's troubles, which counts for the bull reading of s3 and against the bear one. It is one borrower and one deal, and the stock was sold to a single buyer with warrants attached, so it says little about the rest of the sector; s3 runs through 2027."
   }
  ],
  "runs": [
@@ -889,6 +952,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-04",
    "summary": "Close $138.81 on 4 December, matched on Yahoo Finance and stockanalysis.com; down 7.8% on the day and up 10.6% since 20 November. 6 news items, 1 sign resolved (s1-severe-bear partial), 10-Q checkpoint moved to the 9 December extension, 3 lessons including the weekly one. The WSJ OpenAI revenue report was read only through 24/7 Wall St. A CBS report that Commerce officials impeded smuggling probes and reports that NVIDIA's legal chief contradicted Huang were seen only in a summary and left out. Oracle results date still unconfirmed (14 December cited, not announced)."
+  },
+  {
+   "date": "2026-12-09",
+   "summary": "Run before the open on 9 December. Closes $130.87 on 7 December and $129.86 on 8 December, matched on Yahoo Finance and stockanalysis.com; up 3.4% since 20 November, between the strong bull ($132.46) and bull ($128.22) lines. 4 news items, 1 sign resolved (s3-bull partial), Oracle checkpoint dated 14 December, House Intelligence checkpoint added, 1 lesson. FY28 consensus barely moved. No Q3 10-Q on EDGAR yet (extension ends today) and Broadcom reports after today's close, so both are left for the next run. The Commerce tightening on Southeast Asia that the Motley Fool cites could not be tied to a new December rule beyond the 17 November one and was not logged separately."
   }
  ]
 };
