@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "prices": [
   [
    "2026-11-20",
@@ -63,6 +63,10 @@ window.NV_TRACK = {
   [
    "2026-12-09",
    132.82
+  ],
+  [
+   "2026-12-10",
+   125.57
   ]
  ],
  "signals": [
@@ -327,9 +331,9 @@ window.NV_TRACK = {
    "id": "house-intel",
    "due": "2026-12-10",
    "what": "Jensen Huang at a classified House Intelligence Committee hearing on foreign threats to US technology",
-   "status": "upcoming",
-   "result": null,
-   "url": "https://theaiinsider.tech/2026/12/05/nvidia-ceo-jensen-huang-to-testify-at-classified-house-intelligence-hearing/"
+   "status": "done",
+   "result": "Huang questioned behind closed doors in a classified session; no public account of what was said, and shares fell about 5% during it",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-cpi-report-weighs-on-dow-nasdaq-sinks-with-jensen-huangs-congressional-hearing-in-focus-161819073.html"
   }
  ],
  "actuals": [
@@ -908,6 +912,46 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "A one day bounce after a week of falls; it puts the price on the strong bull line, which is noise this early."
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Fed raises rates by a quarter point and signals at least two more hikes in 2027",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-cpi-report-weighs-on-dow-nasdaq-sinks-with-jensen-huangs-congressional-hearing-in-focus-161819073.html",
+   "topic": "other",
+   "step": "s3",
+   "leans": "bear",
+   "note": "Higher borrowing costs bear directly on the debt-funded labs and neoclouds that the s3 cases depend on, and on what investors will pay in s6."
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Nscale pauses work at its West Virginia Monarch campus, citing financing costs",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-cpi-report-weighs-on-dow-nasdaq-sinks-with-jensen-huangs-congressional-hearing-in-focus-161819073.html",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "bear",
+   "note": "An NVIDIA-backed neocloud halting a site tied to a $45B Anthropic contract over funding is the stress the bear s3 path describes, though it is not a distressed raise or covenant breach."
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Huang questioned in a classified House Intelligence Committee session",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-cpi-report-weighs-on-dow-nasdaq-sinks-with-jensen-huangs-congressional-hearing-in-focus-161819073.html",
+   "topic": "export",
+   "step": "s1",
+   "leans": "none",
+   "note": "A third congressional appearance in ten days, held in secret, so it adds no public facts; scrutiny continues rather than clears."
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Shares fall 5.5% to $125.57 as stocks drop about 3% after the Fed hike",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/history/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "The close is back at the $125.53 baseline; a broad selloff explains much of the move, so it is weak evidence for any case."
   }
  ],
  "lessons": [
@@ -980,6 +1024,13 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "The base case expected Google TPUs, Amazon Trainium and Broadcom-built chips to keep taking share. Broadcom's AI chip revenue rose 245% to $22.3B, beat its own guide, and it guided $26.0B for the next quarter.",
    "why": "This supports the base reading of s2 on custom chips, though it cannot yet show whether they pass about 28% of AI servers, so s2-base stays open. The same numbers show hyperscaler spending still climbing, which is good for the bull readings of overall demand; the two pull in opposite directions for NVIDIA's share."
+  },
+  {
+   "date": "2026-12-10",
+   "about": "house-intel",
+   "verdict": "right",
+   "text": "The base case expected the inquiries to drag on without a decisive turn. Huang's classified House Intelligence session ended with no public outcome and no new action against NVIDIA.",
+   "why": "The studies were right that political scrutiny would be a long drag rather than a single shock. The day's bigger news sat outside the hearing: a Fed hike and Nscale pausing a site over financing costs lean toward the bear reading of s3, which the studies flagged as the weak link, but no s3 sign is met yet, so the cases stand."
   }
  ],
  "runs": [
@@ -1038,6 +1089,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-09",
    "summary": "Evening run. Close $132.82 on 9 December, matched on Yahoo Finance and stockanalysis.com; up 2.3% on the day and 5.8% since 20 November, on the strong bull line ($132.84) and above bull ($128.37). 6 news items, 0 signs resolved (s1-severe-bear stays partial: no restatement, subpoena or Wells notice reported), 10-Q and Broadcom checkpoints done, backstop and guarantee actuals confirmed at 25 October, 2 lessons. The 10-Q text could only be read through Note 10; legal and controls details come from CNBC and Bloomberg. Broadcom figures come from a secondary report because its release page refused the fetch. A reported 8 December indictment over diverted NVIDIA servers was seen only in a roundup and left out."
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Close $125.57 on 10 December, matched on Yahoo Finance and stockanalysis.com; down 5.5% on the day and up 0.03% since 20 November, between the bull ($128.51) and base ($125.39) lines. 4 news items, 0 signs resolved, House Intelligence checkpoint done, 1 lesson. Market, Fed and Nscale details come from one Yahoo Finance live blog, partly read through a summary. An NPR report that NVIDIA will keep ownership of systems sold overseas could not be read (timeout) and was left out, as was the 8 December Megaspeed indictment, still seen only in summaries. Forbes refused the fetch. No FY28 estimate changes confirmed."
   }
  ]
 };
