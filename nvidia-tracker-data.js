@@ -59,6 +59,10 @@ window.NV_TRACK = {
   [
    "2026-12-08",
    129.86
+  ],
+  [
+   "2026-12-09",
+   132.82
   ]
  ],
  "signals": [
@@ -241,11 +245,11 @@ window.NV_TRACK = {
  "checkpoints": [
   {
    "id": "10q",
-   "due": "2026-12-09 (extension)",
+   "due": "2026-12-09",
    "what": "Q3 FY27 10-Q: notes on guarantees, customers, receivables and the commitments schedule",
-   "status": "upcoming",
-   "result": "Not filed on 4 December; NT 10-Q filed citing the board probe and material weaknesses, with the 10-Q promised within the five day extension",
-   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+   "status": "done",
+   "result": "Filed 9 December on the last day of the extension; no misstatement of past results, SEC, DOJ, Commerce and state probes disclosed, export fines possibly material",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
   },
   {
    "id": "oracle",
@@ -307,9 +311,9 @@ window.NV_TRACK = {
    "id": "broadcom",
    "due": "2026-12-09",
    "what": "Broadcom Q4 FY26 results and AI chip outlook for FY27, a read on custom chips",
-   "status": "upcoming",
-   "result": null,
-   "url": null
+   "status": "done",
+   "result": "AI chip revenue $22.3B, up 245% and above its $21.7B guide; Q1 FY27 AI revenue guided to $26.0B (secondary report)",
+   "url": "https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/"
   },
   {
    "id": "lutnick",
@@ -381,17 +385,17 @@ window.NV_TRACK = {
    "id": "backstops",
    "metric": "Neocloud backstops",
    "expected": "$32B on 25 Oct, down from $36B",
-   "actual": null,
-   "date": null,
-   "url": null
+   "actual": "$32B at 25 Oct per the 10-Q; most not yet in effect",
+   "date": "2026-12-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
   },
   {
    "id": "guarantees",
    "metric": "Maximum guarantee exposure",
    "expected": "$118B on 25 Oct",
-   "actual": null,
-   "date": null,
-   "url": null
+   "actual": "$118B at 25 Oct per the 10-Q, $105B of it for the OpenAI Ohio site; none paid",
+   "date": "2026-12-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
   }
  ],
  "news": [
@@ -844,6 +848,66 @@ window.NV_TRACK = {
    "step": "s1",
    "leans": "none",
    "note": "The price has now given back most of the Huang reinstatement jump and sits near the bull line."
+  },
+  {
+   "date": "2026-12-09",
+   "title": "NVIDIA files its delayed Q3 10-Q; control weaknesses did not misstate past results",
+   "source": "SEC EDGAR",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+   "topic": "filings",
+   "step": "s1",
+   "leans": "base",
+   "note": "The filing landed on the last day of the extension with no restatement, which keeps the severe bear accounting path closed for now."
+  },
+  {
+   "date": "2026-12-09",
+   "title": "10-Q says SEC, DOJ, Commerce and states are probing Megaspeed and other matters",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
+   "topic": "sec",
+   "step": "s1",
+   "leans": "bear",
+   "note": "The inquiry has widened beyond the SEC, though no subpoena or Wells notice is reported, so it escalates without meeting the severe bear sign."
+  },
+  {
+   "date": "2026-12-09",
+   "title": "NVIDIA warns export fines over Taiwan deliveries to one customer could be material",
+   "source": "Bloomberg",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
+   "topic": "export",
+   "step": "s1",
+   "leans": "bear",
+   "note": "A possible material fine with no estimate adds legal cost risk the cases did not price, and suspended sales could touch Q4."
+  },
+  {
+   "date": "2026-12-09",
+   "title": "10-Q shows $390B of supply commitments and $118B of maximum guarantees",
+   "source": "SEC EDGAR",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+   "topic": "supply",
+   "step": "s4",
+   "leans": "bear",
+   "note": "Guarantees and the $32B neocloud backstop are unchanged, but supply commitments keep rising, which raises the stakes if FY28 demand falls short."
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Broadcom AI chip revenue rises 245% to $22.3B and it guides $26B next quarter",
+   "source": "StockAnalysis",
+   "url": "https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/",
+   "topic": "competition",
+   "step": "s2",
+   "leans": "base",
+   "note": "Custom chips are growing faster than expected, which fits the base reading of s2, while also showing hyperscaler budgets still rising."
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Shares rise 2.3% to $132.82 before the 10-Q lands",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/history/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "A one day bounce after a week of falls; it puts the price on the strong bull line, which is noise this early."
   }
  ],
  "lessons": [
@@ -902,6 +966,20 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "The bull case expected neocloud debt to keep raising money at steady spreads. CoreWeave priced a $4.3B loan at SOFR plus 300, tighter than the 325 it marketed a week earlier, and says its backlog is funded through 2027.",
    "why": "The studies treated neocloud funding as the weak link, and this deal shows lenders still willing in the middle of NVIDIA's troubles, which counts for the bull reading of s3 and against the bear one. It is one borrower and one deal, and the stock was sold to a single buyer with warrants attached, so it says little about the rest of the sector; s3 runs through 2027."
+  },
+  {
+   "date": "2026-12-09",
+   "about": "10q",
+   "verdict": "partly",
+   "text": "The base case expected the 10-Q to pass with the SEC matter dragging on unescalated; the severe bear case needed a Wells notice, subpoena or restatement. The filing came within the extension with no misstatement, but it disclosed DOJ, Commerce and state probes and possibly material export fines.",
+   "why": "The studies were right that legal risk would reach the filings, but they framed it as an accounting threat, and the escalation came through export control instead, which no s1 sign measures directly. The result sits between base and severe bear, nearer the bear reading on legal risk; the unchanged $118B of guarantees and $32B of backstops mean financing exposure did not grow."
+  },
+  {
+   "date": "2026-12-09",
+   "about": "broadcom",
+   "verdict": "partly",
+   "text": "The base case expected Google TPUs, Amazon Trainium and Broadcom-built chips to keep taking share. Broadcom's AI chip revenue rose 245% to $22.3B, beat its own guide, and it guided $26.0B for the next quarter.",
+   "why": "This supports the base reading of s2 on custom chips, though it cannot yet show whether they pass about 28% of AI servers, so s2-base stays open. The same numbers show hyperscaler spending still climbing, which is good for the bull readings of overall demand; the two pull in opposite directions for NVIDIA's share."
   }
  ],
  "runs": [
@@ -956,6 +1034,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-09",
    "summary": "Run before the open on 9 December. Closes $130.87 on 7 December and $129.86 on 8 December, matched on Yahoo Finance and stockanalysis.com; up 3.4% since 20 November, between the strong bull ($132.46) and bull ($128.22) lines. 4 news items, 1 sign resolved (s3-bull partial), Oracle checkpoint dated 14 December, House Intelligence checkpoint added, 1 lesson. FY28 consensus barely moved. No Q3 10-Q on EDGAR yet (extension ends today) and Broadcom reports after today's close, so both are left for the next run. The Commerce tightening on Southeast Asia that the Motley Fool cites could not be tied to a new December rule beyond the 17 November one and was not logged separately."
+  },
+  {
+   "date": "2026-12-09",
+   "summary": "Evening run. Close $132.82 on 9 December, matched on Yahoo Finance and stockanalysis.com; up 2.3% on the day and 5.8% since 20 November, on the strong bull line ($132.84) and above bull ($128.37). 6 news items, 0 signs resolved (s1-severe-bear stays partial: no restatement, subpoena or Wells notice reported), 10-Q and Broadcom checkpoints done, backstop and guarantee actuals confirmed at 25 October, 2 lessons. The 10-Q text could only be read through Note 10; legal and controls details come from CNBC and Bloomberg. Broadcom figures come from a secondary report because its release page refused the fetch. A reported 8 December indictment over diverted NVIDIA servers was seen only in a roundup and left out."
   }
  ]
 };
