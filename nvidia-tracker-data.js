@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "prices": [
   [
    "2026-11-20",
@@ -67,6 +67,10 @@ window.NV_TRACK = {
   [
    "2026-12-10",
    125.57
+  ],
+  [
+   "2026-12-11",
+   127.53
   ]
  ],
  "signals": [
@@ -952,6 +956,16 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "The close is back at the $125.53 baseline; a broad selloff explains much of the move, so it is weak evidence for any case."
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Shares touch a 2026 low of $123.88, then close up 1.6% at $127.53",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-hits-2026-low-190000488.html",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "An intraday low and rebound with no new company news; it shows the price hugging the base line, not a turn in any case."
   }
  ],
  "lessons": [
@@ -1031,6 +1045,13 @@ window.NV_TRACK = {
    "verdict": "right",
    "text": "The base case expected the inquiries to drag on without a decisive turn. Huang's classified House Intelligence session ended with no public outcome and no new action against NVIDIA.",
    "why": "The studies were right that political scrutiny would be a long drag rather than a single shock. The day's bigger news sat outside the hearing: a Fed hike and Nscale pausing a site over financing costs lean toward the bear reading of s3, which the studies flagged as the weak link, but no s3 sign is met yet, so the cases stand."
+  },
+  {
+   "date": "2026-12-11",
+   "about": "week",
+   "verdict": "partly",
+   "text": "At $127.53 the stock sits between the bull ($128.66) and base ($125.38) lines three weeks in, after swinging from $165 on the Huang reinstatement to $125.57. No sign resolved this week beyond s3-bull partial; the 10-Q, Broadcom and the House Intelligence checkpoints are done.",
+   "why": "The cases were right that the first months would be about legal and governance risk rather than demand: export probes, control weaknesses and target cuts drove the moves, while Broadcom and the CoreWeave loan showed spending and lending still going. They were wrong to expect the risk mainly through accounting; it came through export control. The price path is noise against year-long lines, and with Q4 results and 2027 budgets still ahead, no case is yet favoured; the bear reading of s3 is the one to watch after the Fed hike and the Nscale pause."
   }
  ],
  "runs": [
@@ -1093,6 +1114,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-10",
    "summary": "Close $125.57 on 10 December, matched on Yahoo Finance and stockanalysis.com; down 5.5% on the day and up 0.03% since 20 November, between the bull ($128.51) and base ($125.39) lines. 4 news items, 0 signs resolved, House Intelligence checkpoint done, 1 lesson. Market, Fed and Nscale details come from one Yahoo Finance live blog, partly read through a summary. An NPR report that NVIDIA will keep ownership of systems sold overseas could not be read (timeout) and was left out, as was the 8 December Megaspeed indictment, still seen only in summaries. Forbes refused the fetch. No FY28 estimate changes confirmed."
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "Close $127.53 on 11 December, matched on Yahoo Finance and stockanalysis.com; up 1.6% on the day and 1.6% since 20 November, between the bull ($128.66) and base ($125.38) lines. 1 news item, 0 signs resolved, no checkpoints or actuals changed, 1 lesson (weekly). A quiet news day: no new filings, target cuts or export actions found for 10 to 11 December. A Musk warning on data center financing could not be dated to this week and was left out, as was a law firm notice of a class action lead plaintiff deadline of 8 January 2027."
   }
  ]
 };
