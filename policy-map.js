@@ -44,11 +44,15 @@
   const SLD = {};     // state legislative districts and members, loaded per state
   const NAT = {};     // every state's districts for one chamber, for the zoomed-out map
 
+  /* The date to count deadlines from: ?from= or the reader's day, kept between Nov 2026 and the end of 2027. */
   function dateBox() {
+    const ok = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "") && !isNaN(Date.parse(d));
+    const clamp = d => d < "2026-11-01" ? "2026-11-01" : d > "2027-12-31" ? "2027-12-31" : d;
     const box = $("#from");
-    if (box && /^\d{4}-\d{2}-\d{2}$/.test(box.value)) return box.value;
+    if (box && ok(box.value)) return clamp(box.value);
+    if (ok(params.get("from"))) return clamp(params.get("from"));
     const n = new Date();
-    return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())).toISOString().slice(0, 10);
+    return clamp(new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())).toISOString().slice(0, 10));
   }
 
   /* ---------- data ---------- */
@@ -336,6 +340,8 @@
     if (era === "pre") u.set("era", "pre"); else u.delete("era");
     if (view === "senate") u.delete("view");
     if (modes.join() === "ai") u.delete("by");
+    const n = new Date(), today = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())).toISOString().slice(0, 10);
+    if (from === today) u.delete("from"); else u.set("from", from);
     try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u.toString() : "") + location.hash); } catch (e) {}
   }
 
@@ -769,8 +775,15 @@
       const m = ev.target.closest(".tl-m");
       if (m) setModes("s" + m.dataset.steps.split(",")[0], ev.shiftKey);
     });
-    const form = $("#dateForm");
-    if (form) form.addEventListener("submit", () => { setTimeout(() => { from = dateBox(); paint(); }, 0); });
+    /* A date box fires a change on every digit typed (year 0002 on the way to 2027), so the date applies only when the form is sent. */
+    const form = $("#dateForm"), box = $("#from"), apply = $("#apply");
+    if (form && box) {
+      box.min = "2026-11-01"; box.max = "2027-12-31"; box.value = from;
+      const pending = () => apply && apply.classList.toggle("ghost", box.value === from);
+      box.addEventListener("input", pending);
+      form.addEventListener("submit", ev => { ev.preventDefault(); from = dateBox(); box.value = from; pending(); paint(); });
+      pending();
+    }
     window.addEventListener("keydown", e => { if (e.key === "Escape" && focus && !e.target.closest("input, select, textarea")) choose(""); });
     if (window.ResizeObserver) new ResizeObserver(() => timeline()).observe(tl);
   }
