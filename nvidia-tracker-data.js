@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "prices": [
   [
    "2026-11-20",
@@ -71,6 +71,10 @@ window.NV_TRACK = {
   [
    "2026-12-11",
    127.53
+  ],
+  [
+   "2026-12-14",
+   123.62
   ]
  ],
  "signals": [
@@ -263,9 +267,9 @@ window.NV_TRACK = {
    "id": "oracle",
    "due": "2026-12-14",
    "what": "Oracle fiscal Q2 results and capital spending outlook",
-   "status": "upcoming",
-   "result": null,
-   "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx"
+   "status": "done",
+   "result": "Cloud infrastructure revenue up 146% to $10.0B, RPO $638B, FY27 capex guide of $90 to $95B reaffirmed, quarterly free cash flow negative $24.4B",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526495937/orcl-ex99_1.htm"
   },
   {
    "id": "hyperscalers",
@@ -966,6 +970,26 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "An intraday low and rebound with no new company news; it shows the price hugging the base line, not a turn in any case."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Oracle cloud infrastructure revenue up 146% to $10.0B; capex guide held at $90 to $95B",
+   "source": "Oracle (SEC 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526495937/orcl-ex99_1.htm",
+   "topic": "capex",
+   "step": "s2",
+   "leans": "bull",
+   "note": "A large buyer kept its full-year spending plan and its backlog rose to $638B, but free cash flow of negative $24.4B shows how stretched the funding is."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Shares fall 3.1% to $123.62, the lowest close since 20 November",
+   "source": "Reuters via Virginia Business",
+   "url": "https://virginiabusiness.com/wall-street-falls-nvidia-export-concerns-chip-stocks/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "Export doubts and AI financing worries kept pressure on the stock ahead of the Lutnick hearing; a one day move that says little about the cases."
   }
  ],
  "lessons": [
@@ -1052,6 +1076,13 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "At $127.53 the stock sits between the bull ($128.66) and base ($125.38) lines three weeks in, after swinging from $165 on the Huang reinstatement to $125.57. No sign resolved this week beyond s3-bull partial; the 10-Q, Broadcom and the House Intelligence checkpoints are done.",
    "why": "The cases were right that the first months would be about legal and governance risk rather than demand: export probes, control weaknesses and target cuts drove the moves, while Broadcom and the CoreWeave loan showed spending and lending still going. They were wrong to expect the risk mainly through accounting; it came through export control. The price path is noise against year-long lines, and with Q4 results and 2027 budgets still ahead, no case is yet favoured; the bear reading of s3 is the one to watch after the Fed hike and the Nscale pause."
+  },
+  {
+   "date": "2026-12-14",
+   "about": "oracle",
+   "verdict": "partly",
+   "text": "The bull and base cases expected big buyers to keep spending through 2027 while funding got harder. Oracle held its $90 to $95B capex plan and grew cloud infrastructure revenue 146%, but burned $24.4B of free cash in the quarter after raising $20B of stock and debt.",
+   "why": "Demand looks intact, which fits the bull reading of s2, but the spending now leans on outside capital, which is the s3 weak link the studies flagged. Oracle is not one of the top-five buyers in s2 and its plan was held, not raised, so no sign resolves and no case moves."
   }
  ],
  "runs": [
@@ -1118,6 +1149,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-11",
    "summary": "Close $127.53 on 11 December, matched on Yahoo Finance and stockanalysis.com; up 1.6% on the day and 1.6% since 20 November, between the bull ($128.66) and base ($125.38) lines. 1 news item, 0 signs resolved, no checkpoints or actuals changed, 1 lesson (weekly). A quiet news day: no new filings, target cuts or export actions found for 10 to 11 December. A Musk warning on data center financing could not be dated to this week and was left out, as was a law firm notice of a class action lead plaintiff deadline of 8 January 2027."
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "Close $123.62 on 14 December, matched on Yahoo Finance and stockanalysis.com; down 3.1% on the day and 1.5% since 20 November, between the base ($125.36) and bear ($122.80) lines. 2 news items, 0 signs resolved, Oracle checkpoint done, 1 lesson. Oracle quarterly capex could not be read from the release (cash flow table cut off) and a $30.8B figure seen only in a secondary report was left out. Comments by Senator Hassan on more Nvidia oversight were seen only in a search summary and left out. No NVIDIA target or estimate changes confirmed."
   }
  ]
 };
