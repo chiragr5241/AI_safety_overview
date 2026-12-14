@@ -69,6 +69,7 @@
   const cal = {};
   Object.entries(D.cal).forEach(([st, rows]) => { cal[st] = {}; rows.forEach(r => { cal[st][r[0]] = { n: r[0], kind: r[1], cert: r[2], dates: r[3], start: r[4], end: r[5], text: r[6], src: r[7].map(i => D.srcs[i]) }; }); });
   const chamberOf = v => v === "ssen" ? "u" : v === "shouse" ? "l" : "";
+  const chFor = st => { const c = chamberOf(view); return c && st === "NE" ? "u" : c; };   // Nebraska has one chamber
 
   /* A person's AI safety score: DC on AI's x-risk score, or 3 when they are on an AI safety bill and have no score. */
   const onSafety = p => (p.fb || []).some(([i]) => fbills[i].level >= 2) || (p.sb || []).some(([i]) => bills[i].level >= 2);
@@ -279,14 +280,14 @@
       S.lab.style.display = show ? "" : "none";
       if (!show) return;
       S.g.querySelectorAll("path").forEach(p => {
-        const on = p.dataset.ch === ch;
+        const on = p.dataset.ch === chFor(st);
         p.style.display = on ? "" : "none";
         if (!on) return;
         const unit = S.byDid[p.dataset.sd] || [];
         const cls = paintShape(p, "sd" + st + p.dataset.sd, modes.map(m => (m === "party" || m === "ai") ? fill(m, st, unit) : fill(m, st)));
         p.setAttribute("class", "sd " + cls + (unit.some(m => m.id === pick) ? " on" : ""));
       });
-      S.lab.querySelectorAll("text").forEach(t => { t.style.display = t.dataset.ch === ch ? "" : "none"; });
+      S.lab.querySelectorAll("text").forEach(t => { t.style.display = t.dataset.ch === chFor(st) ? "" : "none"; });
     });
     llayer.querySelectorAll(".dl:not(.sdl)").forEach(t => { t.style.display = focus && view === "house" && t.dataset.st === focus ? "" : "none"; });
     llayer.querySelectorAll(".lb").forEach(t => { t.style.display = focus ? "none" : ""; });
@@ -314,7 +315,7 @@
     const c = { D: 0, R: 0, I: 0 }, ch = chamberOf(view);
     if (view === "governor") Object.values(D.gov).forEach(g => c[g[1]]++);
     else if (view === "house") house.forEach(h => c[h.party]++);
-    else if (ch) Object.values(D.sl).forEach(s => { if (s[ch]) { c.D += s[ch][0]; c.R += s[ch][1]; c.I += s[ch][2]; } });
+    else if (ch) Object.entries(D.sl).forEach(([st, s]) => { if (s[ch] && !(st === "NE" && ch === "l")) { c.D += s[ch][0]; c.R += s[ch][1]; c.I += s[ch][2]; } });
     else Object.keys(D.sen).forEach(st => sen(st).forEach(s => c[s.party]++));
     return c;
   }
@@ -443,7 +444,7 @@
       <section><h3>Governor</h3><ul class="ppl">${person({ name: g[0], party: g[1], kind: "gov", st, id: "gov" }, { extra: g[3] ? g[2] + "%" : "no 2026 race", noScore: true })}</ul></section>
       <section><h3>US Senate</h3><ul class="ppl">${ss.map(s => person(s, {})).join("")}</ul></section>
       <details class="hs" ${view === "house" ? "open" : ""}><summary><h3>US House</h3><span>${hh.length} seats, ${dc} D, ${hh.length - dc} R</span></summary><ul class="ppl">${hh.map(h => person(h, { d: h.d || "AL", extra: h.pvi })).join("")}</ul></details>
-      ${ch === "l" ? slSection("l") + slSection("u") : slSection("u") + slSection("l")}
+      ${st === "NE" ? slSection("u").replace("State senate", "Legislature (one chamber)") : ch === "l" ? slSection("l") + slSection("u") : slSection("u") + slSection("l")}
       <section><h3>Key deadlines</h3><ol class="dls">${KEYS.concat(extraSteps).map(n => dlRow(st, n, true)).join("")}</ol>
         <details class="all"><summary>All 33 steps</summary><ol class="dls">${PHASES.map(([name, s]) => `<li class="ph-h">${esc(name)}</li>` + s.map(n => dlRow(st, n, false)).join("")).join("")}</ol></details></section>
       <section><h3>State AI bills</h3>${sb.length ? `<ul class="bl">${sb.map(b => billRow(b, false)).join("")}</ul>` : `<p class="meta">${D.checked[st] ? "None filed yet." : "Not read yet."}</p>`}
@@ -757,7 +758,7 @@
       const h = houseById[id];
       if (h) { const e = eff(h); lines.push(`<b>${esc(st)} ${h.d || "at large"}</b> ${esc(h.name)} ${chip(h.party)}${onAny(h) ? ` <span class="nb${onSafety(h) ? " g" : ""}">${h.fb.length} AI bill${h.fb.length > 1 ? "s" : ""}</span>` : ""}`, `${h.pvi ? "PVI " + esc(h.pvi) + ", " : ""}AI safety score ${e.v == null ? "none" : e.v + (e.src === "bill" ? ", from a bill" : "")}`); }
     } else if (sd && SLD[st]) {
-      const f = (SLD[st].raw[chamberOf(view)] || {})[sd], u = SLD[st].byDid[sd] || [];
+      const f = (SLD[st].raw[chFor(st)] || {})[sd], u = SLD[st].byDid[sd] || [];
       lines.push(`<b>${esc(f ? f.n : sd)}</b>`);
       u.forEach(m => lines.push(`${esc(m.name)} ${chip(m.party)}${onAny(m) ? ` <span class="nb${onSafety(m) ? " g" : ""}">${m.sb.length} AI bill${m.sb.length > 1 ? "s" : ""}</span>` : ""}`));
       if (!u.length) lines.push("No member matched to this district");
@@ -789,7 +790,7 @@
   /* ---------- start ---------- */
   document.querySelectorAll("#atlasTabs button").forEach(b => {
     const ch = chamberOf(b.dataset.view);
-    if (ch) { const n = Object.values(D.sl).reduce((t, s) => t + (s[ch] ? s[ch][0] + s[ch][1] + s[ch][2] : 0), 0); b.querySelector("small").textContent = n.toLocaleString(); }
+    if (ch) { const n = Object.entries(D.sl).reduce((t, [st, s]) => t + (s[ch] && !(st === "NE" && ch === "l") ? s[ch][0] + s[ch][1] + s[ch][2] : 0), 0); b.querySelector("small").textContent = n.toLocaleString(); }
   });
   fetch("policy-map-geo.json").then(r => r.json()).then(raw => {
     G = raw; G.pts = decode(raw);
