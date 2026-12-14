@@ -62,9 +62,31 @@
   bills.forEach(b => { (billsBy[b.st] = billsBy[b.st] || []).push(b); });
   /* Before or after the 2026 midterms: who holds federal seats and governorships. */
   let era = params.get("era") === "pre" ? "pre" : "post";
-  let GOV, house, houseById, houseBy, senBy;
+  let GOV, house, houseById, houseBy, senBy, SL = D.sl;
+  const slAI = {};
+  /* State legislators: 2026 members before, November 2026 winners after (D.sl2, raw.m2), with a flag:
+     n newly elected, k kept because the district's 2026 result was not read. */
+  const slRow = (m, st) => ({ id: m[0], st, name: m[1], party: m[2], ch: m[3], did: m[4], district: m[5], sb: m[6], flag: m[7] || "", kind: "sl" });
+  function slMem(S) {
+    const st = S.st, rows = era === "post" && S.raw.m2 ? S.raw.m2 : S.raw.m || [];
+    S.mem = rows.map(m => slRow(m, st));
+    S.byDid = {};
+    S.mem.forEach(m => { if (m.did) (S.byDid[m.did] = S.byDid[m.did] || []).push(m); });
+  }
+  function natMem(N) {
+    const src = era === "post" && N.raw.m2 ? N.raw.m2 : N.raw.m;
+    Object.keys(N.units).forEach(id => {
+      N.units[id].mem = (src[id] || []).map(m => ({ id: m[0], st: id.split(":")[0], name: m[1], party: m[2], nb: m[3], x: m[4] ? 3 : null, safe: m[4], flag: m[5] || "", kind: "sl" }));
+    });
+  }
   function setEra(e) {
     era = e;
+    SL = e === "post" && D.sl2 ? D.sl2 : D.sl;
+    const ai = e === "post" && D.slai2 ? D.slai2 : D.slai;
+    Object.keys(slAI).forEach(k => delete slAI[k]);
+    Object.entries(ai).forEach(([st, v]) => { slAI[st] = v.map(m => ({ id: m[0], st, name: m[1], party: m[2], ch: m[3], district: m[4], sb: m[5], kind: "sl" })); });
+    if (typeof SLD !== "undefined") Object.keys(SLD).forEach(k => { if (k[0] !== "_" && SLD[k].raw) slMem(SLD[k]); });
+    if (typeof NAT !== "undefined") Object.values(NAT).forEach(N => { if (N.raw) natMem(N); });
     const src = e === "pre" ? D.pre : { gov: D.gov, sen: D.sen, house: D.house };
     GOV = src.gov;
     house = Object.entries(src.house).map(([id, h]) => ({ id, st: id.split("-")[0], d: +id.split("-")[1], name: h[0], party: h[1], x: h[2], dc: h[5], pvi: h[6], pct: h[7], fb: h[8] || [], kind: "us" }));
@@ -77,8 +99,6 @@
   }
   setEra(era);
   const sen = st => senBy[st] || [];
-  const slAI = {};
-  Object.entries(D.slai).forEach(([st, v]) => { slAI[st] = v.map(m => ({ id: m[0], st, name: m[1], party: m[2], ch: m[3], district: m[4], sb: m[5], kind: "sl" })); });
   const cal = {};
   Object.entries(D.cal).forEach(([st, rows]) => { cal[st] = {}; rows.forEach(r => { cal[st][r[0]] = { n: r[0], kind: r[1], cert: r[2], dates: r[3], start: r[4], end: r[5], text: r[6], src: r[7].map(i => D.srcs[i]) }; }); });
   const chamberOf = v => v === "ssen" ? "u" : v === "shouse" ? "l" : "";
@@ -112,7 +132,7 @@
     if (mode === "party") {
       if (unit) { const d = unit.filter(m => m.party === "D").length, r = unit.filter(m => m.party === "R").length; return d > r ? "p-D" : r > d ? "p-R" : unit.length ? "p-S" : "nodata"; }
       if (view === "governor") return "p-" + (GOV[st] || [])[1];
-      if (ch) { const c = (D.sl[st] || {})[ch]; if (!c) return "nodata"; return c[0] > c[1] ? "p-D" : c[1] > c[0] ? "p-R" : "p-S"; }
+      if (ch) { const c = (SL[st] || {})[ch]; if (!c) return "nodata"; return c[0] > c[1] ? "p-D" : c[1] > c[0] ? "p-R" : "p-S"; }
       if (view === "house") { const a = houseBy[st] || []; const d = a.filter(x => x.party === "D").length; return d * 2 > a.length ? "p-D" : d * 2 < a.length ? "p-R" : "p-S"; }
       const p = sen(st).map(s => s.party === "I" ? "D" : s.party);
       return p.length && p.every(x => x === p[0]) ? "p-" + p[0] : "p-S";
@@ -121,7 +141,7 @@
       if (unit) { const v = bestOf(unit); return v != null ? "g" + Math.round(v) : ch ? (D.checked[st] ? "none" : "nodata") : "nodata"; }
       if (view === "governor") { if (!D.checked[st]) return "nodata"; const t = topLevel(st); return t < 1 ? "none" : "g" + (t + 1); }
       if (ch) {
-        const c = (D.sl[st] || {})[ch];
+        const c = (SL[st] || {})[ch];
         if (!D.checked[st] || !c) return "nodata";
         return c[4] >= 10 ? "g4" : c[4] >= 3 ? "g3" : c[4] >= 1 ? "g2" : "none";
       }
@@ -237,15 +257,14 @@
     if (SLD[st]) return Promise.resolve(SLD[st]);
     if (SLD["_" + st]) return SLD["_" + st];
     SLD["_" + st] = fetch("policy-map-sld/" + st + ".json").then(r => r.json()).then(raw => {
-      const pts = decode(raw), mem = (raw.m || []).map(m => ({ id: m[0], st, name: m[1], party: m[2], ch: m[3], did: m[4], district: m[5], sb: m[6], kind: "sl" }));
-      const byDid = {};
-      mem.forEach(m => { if (m.did) (byDid[m.did] = byDid[m.did] || []).push(m); });
+      const pts = decode(raw);
       const g = el("g", { "data-sld": st }, slayer2), lab = el("g", { "data-sldl": st }, llayer);
       ["u", "l"].forEach(c => Object.entries(raw[c] || {}).forEach(([id, f]) => {
         el("path", { d: arcsToPath(f.a, pts), "data-sd": id, "data-st": st, "data-ch": c, class: "sd" }, g);
         el("text", { x: f.c[0], y: f.c[1], class: "dl sdl", "data-ch": c }, lab).textContent = shortDistrict(f.n);
       }));
-      SLD[st] = { raw, mem, byDid, g, lab };
+      SLD[st] = { st, raw, g, lab };
+      slMem(SLD[st]);
       return SLD[st];
     });
     return SLD["_" + st];
@@ -259,8 +278,10 @@
       Object.entries(raw.d).forEach(([id, f]) => {
         const st = id.split(":")[0];
         S.paths.push(el("path", { d: arcsToPath(f.a, pts), "data-st": st, "data-nd": id, class: "sd" }, g));
-        S.units[id] = { name: f.n, mem: (raw.m[id] || []).map(m => ({ id: m[0], st, name: m[1], party: m[2], nb: m[3], x: m[4] ? 3 : null, safe: m[4], kind: "sl" })) };
+        S.units[id] = { name: f.n, mem: [] };
       });
+      S.raw = { m: raw.m || {}, m2: raw.m2 };
+      natMem(S);
       S.g = g;
       return S;
     });
@@ -349,7 +370,7 @@
     const c = { D: 0, R: 0, I: 0 }, ch = chamberOf(view);
     if (view === "governor") Object.values(GOV).forEach(g => c[g[1]]++);
     else if (view === "house") house.forEach(h => c[h.party]++);
-    else if (ch) Object.entries(D.sl).forEach(([st, s]) => { if (s[ch] && !(st === "NE" && ch === "l")) { c.D += s[ch][0]; c.R += s[ch][1]; c.I += s[ch][2]; } });
+    else if (ch) Object.entries(SL).forEach(([st, s]) => { if (s[ch] && !(st === "NE" && ch === "l")) { c.D += s[ch][0]; c.R += s[ch][1]; c.I += s[ch][2]; } });
     else Object.keys(D.sen).forEach(st => sen(st).forEach(s => c[s.party]++));
     return c;
   }
@@ -418,7 +439,8 @@
     const n = (p.fb || []).length + (p.sb || []).length, safe = onSafety(p);
     const name = n ? `<mark class="hl${safe ? " g" : ""}">${esc(p.name)}</mark>` : esc(p.name);
     const badge = n ? `<span class="nb${safe ? " g" : ""}" title="On ${n} AI bill${n > 1 ? "s" : ""}">${n} bill${n > 1 ? "s" : ""}</span>` : "";
-    const row = `${opts.d != null ? `<span class="dn">${esc(opts.d)}</span>` : ""}<span class="nm">${name}</span>${badge}${chip(p.party)}<span class="pvi">${esc(opts.extra || "")}</span>${opts.noScore ? "" : xs(p)}`;
+    const fresh = p.flag === "n" ? `<span class="tag new" title="Elected in November 2026, takes office in January">new</span>` : p.flag === "k" ? `<span class="tag" title="The 2026 result for this district was not read, so this is the member serving in 2026">2026</span>` : "";
+    const row = `${opts.d != null ? `<span class="dn">${esc(opts.d)}</span>` : ""}<span class="nm">${name}${fresh}</span>${badge}${chip(p.party)}<span class="pvi">${esc(opts.extra || "")}</span>${opts.noScore ? "" : xs(p)}`;
     const cls = "pr" + (opts.d != null ? " hasd" : "");
     if (!p.dc && !n) return `<li class="${open ? "on" : ""}"><div class="${cls}">${row}</div></li>`;
     return `<li class="${open ? "on" : ""}"><details class="why" data-k="${esc(p.kind + "|" + p.st + "|" + p.id)}"${open ? " open" : ""}><summary class="${cls}" title="Why this score">${row}</summary><div class="whyb">${whyBody(p)}</div></details></li>`;
@@ -467,11 +489,11 @@
     const picked = pick && findPerson(st, pick);
     const extraSteps = steps.filter(n => !KEYS.includes(n));
     const slSection = c => {
-      const s = (D.sl[st] || {})[c];
+      const s = (SL[st] || {})[c];
       if (!s) return "";
       const list = slMembers(st, c);
       return `<details class="hs" ${ch === c ? "open" : ""}><summary><h3>State ${c === "u" ? "senate" : "house"}</h3><span>${s[0] + s[1] + s[2]} seats, ${s[0]} D, ${s[1]} R${s[3] ? `, <b class="g">${s[3]} on AI bills</b>` : ""}</span></summary>
-        <ul class="ppl">${list.map(m => person(m, { d: shortDistrict(m.district) })).join("")}</ul>${SLD[st] ? "" : `<p class="meta">Showing members on AI bills. Choose this chamber under Office to list everyone.</p>`}<p class="meta">Members serving in 2026. Those elected in November take office in January.</p></details>`;
+        <ul class="ppl">${list.map(m => person(m, { d: shortDistrict(m.district) })).join("")}</ul>${SLD[st] ? "" : `<p class="meta">Showing members on AI bills. Choose this chamber under Office to list everyone.</p>`}<p class="meta">${era === "pre" ? "Members serving in 2026, as listed by Open States on Dec 14. Where a new term has begun (Pennsylvania, California and others), this already shows the new members." : `Winners of the November 2026 elections, from Wikipedia and the Illinois and South Dakota election boards; members not up in 2026 carry on.${s[5] ? ` ${s[5]} new.` : ""}${(D.slnote[st] || []).includes(c) ? " Some 2026 results here were not available, so those seats show the 2026 member, marked 2026." : ""}`}</p></details>`;
     };
     P.innerHTML = `<div class="ph"><h2>${esc(D.names[st])}</h2><button type="button" class="ctl-btn" id="atlasBack">All states</button></div>
       ${picked ? `<section class="picked"><h3>${picked.kind === "sl" ? "State " + (picked.ch === "u" ? "senator" : "representative") : picked.d != null ? "US House, district " + (picked.d || "at large") : "US senator"}</h3><ul class="ppl">${person(picked, { d: picked.kind === "sl" ? shortDistrict(picked.district) : picked.d != null ? picked.d || "AL" : null, extra: picked.pvi || "" })}</ul></section>` : ""}
@@ -792,7 +814,7 @@
     if (nd && NAT[chamberOf(view)]) {
       const u = NAT[chamberOf(view)].units[nd];
       lines.push(`<b>${esc(D.names[st])}, ${esc(u.name)}</b>`);
-      u.mem.forEach(m => lines.push(`${esc(m.name)} ${chip(m.party)}${m.nb ? ` <span class="nb${m.safe ? " g" : ""}">${m.nb} AI bill${m.nb > 1 ? "s" : ""}</span>` : ""}`));
+      u.mem.forEach(m => lines.push(`${esc(m.name)}${m.flag === "n" ? " (new)" : ""} ${chip(m.party)}${m.nb ? ` <span class="nb${m.safe ? " g" : ""}">${m.nb} AI bill${m.nb > 1 ? "s" : ""}</span>` : ""}`));
       if (!u.mem.length) lines.push("No member matched to this district");
       return lines.join("<br>");
     }
@@ -802,7 +824,7 @@
     } else if (sd && SLD[st]) {
       const f = (SLD[st].raw[chFor(st)] || {})[sd], u = SLD[st].byDid[sd] || [];
       lines.push(`<b>${esc(f ? f.n : sd)}</b>`);
-      u.forEach(m => lines.push(`${esc(m.name)} ${chip(m.party)}${onAny(m) ? ` <span class="nb${onSafety(m) ? " g" : ""}">${m.sb.length} AI bill${m.sb.length > 1 ? "s" : ""}</span>` : ""}`));
+      u.forEach(m => lines.push(`${esc(m.name)}${m.flag === "n" ? " (new)" : ""} ${chip(m.party)}${onAny(m) ? ` <span class="nb${onSafety(m) ? " g" : ""}">${m.sb.length} AI bill${m.sb.length > 1 ? "s" : ""}</span>` : ""}`));
       if (!u.length) lines.push("No member matched to this district");
     } else {
       lines.push(`<b>${esc(D.names[st])}</b>`);
@@ -815,13 +837,13 @@
     if (mode === "party") {
       if (view === "governor") { const g = GOV[st]; return `${esc(g[0])} ${chip(g[1])}`; }
       if (view === "senate") return sen(st).map(s => esc(s.name) + " " + chip(s.party)).join(", ");
-      if (ch) { const c = (D.sl[st] || {})[ch] || [0, 0, 0]; return `${c[0]} D, ${c[1]} R${c[2] ? ", " + c[2] + " other" : ""}`; }
+      if (ch) { const c = (SL[st] || {})[ch] || [0, 0, 0]; return `${c[0]} D, ${c[1]} R${c[2] ? ", " + c[2] + " other" : ""}`; }
       const a = houseBy[st] || [], d = a.filter(x => x.party === "D").length;
       return `${d} D, ${a.length - d} R`;
     }
     if (mode === "ai") {
       if (view === "governor") { const sb = billsBy[st] || []; return !D.checked[st] ? "State bills not read yet" : sb.length + " state AI bills"; }
-      if (ch) { const c = (D.sl[st] || {})[ch]; return !D.checked[st] ? "State bills not read yet" : `${c ? c[4] : 0} on AI safety bills, ${c ? c[3] : 0} on any AI bill`; }
+      if (ch) { const c = (SL[st] || {})[ch]; return !D.checked[st] ? "State bills not read yet" : `${c ? c[4] : 0} on AI safety bills, ${c ? c[3] : 0} on any AI bill`; }
       const v = bestOf(view === "senate" ? sen(st) : houseBy[st] || []);
       return `Highest AI safety score ${v == null ? "none" : v}`;
     }
@@ -832,7 +854,7 @@
   /* ---------- start ---------- */
   document.querySelectorAll("#atlasTabs button").forEach(b => {
     const ch = chamberOf(b.dataset.view);
-    if (ch) { const n = Object.entries(D.sl).reduce((t, [st, s]) => t + (s[ch] && !(st === "NE" && ch === "l") ? s[ch][0] + s[ch][1] + s[ch][2] : 0), 0); b.querySelector("small").textContent = n.toLocaleString(); }
+    if (ch) { const n = Object.entries(SL).reduce((t, [st, s]) => t + (s[ch] && !(st === "NE" && ch === "l") ? s[ch][0] + s[ch][1] + s[ch][2] : 0), 0); b.querySelector("small").textContent = n.toLocaleString(); }
   });
   fetch("policy-map-geo.json").then(r => r.json()).then(raw => {
     G = raw; G.pts = decode(raw);

@@ -241,6 +241,8 @@ details.why[open] > summary .nm { text-decoration: none; }
 .tag { font: 500 .74rem var(--font-label); background: var(--surface); color: var(--ink); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
 .tag.p, .tag.d { background: var(--mis-soft); color: var(--mis-ink); }
 .tag.n { background: var(--accent-soft); color: var(--accent); }
+.nm .tag { margin-left: 6px; vertical-align: 1px; background: var(--surface-2); color: var(--muted); }
+.nm .tag.new { background: var(--accent-soft); color: var(--accent); }
 .atlas-side details.all { margin-top: 6px; }
 .atlas-side details.all > summary { font: 600 var(--text-label) var(--font-label); color: var(--accent); min-height: 30px; display: flex; align-items: center; }
 .bl li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .9rem; line-height: 1.4; }
@@ -291,8 +293,8 @@ details.why[open] > summary .nm { text-decoration: none; }
       <div class="head-row">
         <h1>Policy window</h1>
         <div class="era" id="eraSwitch" role="group" aria-label="Which term the map shows">
-          <button type="button" data-era="pre" title="119th Congress, governors serving in 2026, current House lines">Before the 2026 midterms</button>
-          <button type="button" data-era="post" title="Winners of the November 2026 elections, who take office in January 2027">After</button>
+          <button type="button" data-era="pre" title="119th Congress, governors and state legislators serving in 2026, current House lines">Before the 2026 midterms</button>
+          <button type="button" data-era="post" title="Winners of the November 2026 elections for Congress, governor and state legislature, who take office in January 2027">After</button>
         </div>
       </div>
     </div>
@@ -369,8 +371,8 @@ details.why[open] > summary .nm { text-decoration: none; }
   </div>
 </footer>
 
-<script src="policy-map-data.js?v=10"></script>
-<script src="policy-map.js?v=16"></script>
+<script src="policy-map-data.js?v=11"></script>
+<script src="policy-map.js?v=17"></script>
 <script src="site.js?v=4"></script>
 <i id="page-end" hidden></i>
 <script>document.documentElement.classList.remove("pre");</script>
