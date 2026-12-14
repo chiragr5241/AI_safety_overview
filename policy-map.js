@@ -56,13 +56,22 @@
   const fbills = D.fbills.map((b, i) => ({ i, id: b[0], title: b[1], level: b[2], status: b[3], url: b[4], lead: b[5], n: b[6] }));
   const billsBy = {};
   bills.forEach(b => { (billsBy[b.st] = billsBy[b.st] || []).push(b); });
-  const house = Object.entries(D.house).map(([id, h]) => ({ id, st: id.split("-")[0], d: +id.split("-")[1], name: h[0], party: h[1], x: h[2], dc: h[5], pvi: h[6], pct: h[7], fb: h[8] || [], kind: "us" }));
-  const houseById = Object.fromEntries(house.map(h => [h.id, h]));
-  const houseBy = {};
-  house.forEach(h => { (houseBy[h.st] = houseBy[h.st] || []).push(h); });
-  Object.values(houseBy).forEach(a => a.sort((p, q) => p.d - q.d));
-  const senBy = {};
-  Object.entries(D.sen).forEach(([st, v]) => { senBy[st] = v.map((s, k) => ({ id: "s-" + st + k, st, name: s[0], party: s[1], x: s[2], dc: s[5], pct: s[6], fb: s[7] || [], kind: "us" })); });
+  /* Before or after the 2026 midterms: who holds federal seats and governorships. */
+  let era = params.get("era") === "pre" ? "pre" : "post";
+  let GOV, house, houseById, houseBy, senBy;
+  function setEra(e) {
+    era = e;
+    const src = e === "pre" ? D.pre : { gov: D.gov, sen: D.sen, house: D.house };
+    GOV = src.gov;
+    house = Object.entries(src.house).map(([id, h]) => ({ id, st: id.split("-")[0], d: +id.split("-")[1], name: h[0], party: h[1], x: h[2], dc: h[5], pvi: h[6], pct: h[7], fb: h[8] || [], kind: "us" }));
+    houseById = Object.fromEntries(house.map(h => [h.id, h]));
+    houseBy = {};
+    house.forEach(h => { (houseBy[h.st] = houseBy[h.st] || []).push(h); });
+    Object.values(houseBy).forEach(a => a.sort((p, q) => p.d - q.d));
+    senBy = {};
+    Object.entries(src.sen).forEach(([st, v]) => { senBy[st] = v.map((x, k) => ({ id: "s-" + st + k, st, name: x[0], party: x[1], x: x[2], dc: x[5], pct: x[6], fb: x[7] || [], kind: "us" })); });
+  }
+  setEra(era);
   const sen = st => senBy[st] || [];
   const slAI = {};
   Object.entries(D.slai).forEach(([st, v]) => { slAI[st] = v.map(m => ({ id: m[0], st, name: m[1], party: m[2], ch: m[3], district: m[4], sb: m[5], kind: "sl" })); });
@@ -98,7 +107,7 @@
     const ch = chamberOf(view);
     if (mode === "party") {
       if (unit) { const d = unit.filter(m => m.party === "D").length, r = unit.filter(m => m.party === "R").length; return d > r ? "p-D" : r > d ? "p-R" : unit.length ? "p-S" : "nodata"; }
-      if (view === "governor") return "p-" + (D.gov[st] || [])[1];
+      if (view === "governor") return "p-" + (GOV[st] || [])[1];
       if (ch) { const c = (D.sl[st] || {})[ch]; if (!c) return "nodata"; return c[0] > c[1] ? "p-D" : c[1] > c[0] ? "p-R" : "p-S"; }
       if (view === "house") { const a = houseBy[st] || []; const d = a.filter(x => x.party === "D").length; return d * 2 > a.length ? "p-D" : d * 2 < a.length ? "p-R" : "p-S"; }
       const p = sen(st).map(s => s.party === "I" ? "D" : s.party);
@@ -123,7 +132,21 @@
 
   /* ---------- geometry ---------- */
   let G = null, svg, world, defs, dlayer, natLayer, slayer2, llayer, callouts;
-  const paths = {}, dpaths = {};
+  const paths = {}, dpaths = {}, dpaths119 = {};
+  let dlayer119 = null, geo119 = null;
+  function load119() {
+    if (geo119) return geo119;
+    geo119 = fetch("policy-map-geo-119.json").then(r => r.json()).then(raw => {
+      const pts = decode(raw);
+      dlayer119 = el("g", { class: "districts", "clip-path": "url(#land)" });
+      dlayer.after(dlayer119);
+      for (const [id, g] of Object.entries(raw.districts)) {
+        dpaths119[id] = el("path", { d: arcsToPath(g.a, pts), "data-d": id, "data-st": id.split("-")[0], class: "di" }, dlayer119);
+        el("text", { x: g.c[0], y: g.c[1], class: "dl", "data-st": id.split("-")[0], "data-era": "pre" }, llayer).textContent = id.endsWith("-0") ? "AL" : id.split("-")[1];
+      }
+    });
+    return geo119;
+  }
   function arcsToPath(polys, pts) {
     let s = "";
     for (const poly of polys) for (const ring of poly) {
@@ -177,7 +200,7 @@
     }
     for (const [id, g] of Object.entries(G.districts)) {
       dpaths[id] = el("path", { d: arcsToPath(g.a, G.pts), "data-d": id, "data-st": id.split("-")[0], class: "di" }, dlayer);
-      el("text", { x: g.c[0], y: g.c[1], class: "dl", "data-st": id.split("-")[0] }, llayer).textContent = id.endsWith("-0") ? "AL" : id.split("-")[1];
+      el("text", { x: g.c[0], y: g.c[1], class: "dl", "data-st": id.split("-")[0], "data-era": "post" }, llayer).textContent = id.endsWith("-0") ? "AL" : id.split("-")[1];
     }
     SMALL.forEach((st, i) => {
       const y = 150 + i * 26, c = G.states[st].c;
@@ -245,17 +268,20 @@
     root.classList.toggle("zoomed", !!focus);
     const ch = chamberOf(view);
     const showUS = view === "house" && modes.some(m => m === "party" || m === "ai");
-    dlayer.style.display = view === "house" ? "" : "none";
-    dlayer.classList.toggle("lines", !showUS);
+    if (era === "pre" && view === "house" && !dlayer119) { load119().then(paint); }
+    const dl = era === "pre" ? dlayer119 : dlayer, dmap = era === "pre" ? dpaths119 : dpaths;
+    dlayer.style.display = view === "house" && era === "post" ? "" : "none";
+    if (dlayer119) dlayer119.style.display = view === "house" && era === "pre" ? "" : "none";
+    if (dl) dl.classList.toggle("lines", !showUS);
     for (const st in paths) {
       const cls = modes.map(m => fill(m, st));
       paths[st].setAttribute("class", "st " + paintShape(paths[st], st, cls) + (focus && focus !== st ? " dim" : "") + (focus === st ? " on" : ""));
       callouts.querySelectorAll(`[data-st="${st}"] rect`).forEach(r => { r.setAttribute("class", "st " + paintShape(r, "co" + st, cls)); });
     }
-    if (view === "house") for (const id in dpaths) {
+    if (view === "house") for (const id in dmap) {
       const st = id.split("-")[0], h = houseById[id];
-      const cls = showUS ? paintShape(dpaths[id], id, modes.map(m => (m === "party" || m === "ai") && h ? fill(m, st, [h]) : fill(m, st))) : "clear";
-      dpaths[id].setAttribute("class", "di " + cls + (focus && focus !== st ? " dim" : "") + (pick === id ? " on" : ""));
+      const cls = showUS ? paintShape(dmap[id], era + id, modes.map(m => (m === "party" || m === "ai") && h ? fill(m, st, [h]) : fill(m, st))) : "clear";
+      dmap[id].setAttribute("class", "di " + cls + (focus && focus !== st ? " dim" : "") + (pick === id ? " on" : ""));
     }
     Object.entries(NAT).forEach(([c, N]) => {
       if (!N.g) return;
@@ -289,7 +315,8 @@
       });
       S.lab.querySelectorAll("text").forEach(t => { t.style.display = t.dataset.ch === chFor(st) ? "" : "none"; });
     });
-    llayer.querySelectorAll(".dl:not(.sdl)").forEach(t => { t.style.display = focus && view === "house" && t.dataset.st === focus ? "" : "none"; });
+    llayer.querySelectorAll(".dl:not(.sdl)").forEach(t => { t.style.display = focus && view === "house" && t.dataset.st === focus && t.dataset.era === era ? "" : "none"; });
+    document.querySelectorAll("#eraSwitch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.era === era));
     llayer.querySelectorAll(".lb").forEach(t => { t.style.display = focus ? "none" : ""; });
     document.querySelectorAll("#atlasTabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === view));
     document.querySelectorAll("#atlasModes button[data-mode], #atlasKeys button").forEach(b => b.setAttribute("aria-pressed", modes.includes(b.dataset.mode)));
@@ -306,6 +333,7 @@
     const u = new URLSearchParams(location.search);
     u.set("view", view); u.set("by", modes.join(","));
     if (focus) u.set("st", focus); else u.delete("st");
+    if (era === "pre") u.set("era", "pre"); else u.delete("era");
     if (view === "senate") u.delete("view");
     if (modes.join() === "ai") u.delete("by");
     try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u.toString() : "") + location.hash); } catch (e) {}
@@ -313,7 +341,7 @@
 
   function counts() {
     const c = { D: 0, R: 0, I: 0 }, ch = chamberOf(view);
-    if (view === "governor") Object.values(D.gov).forEach(g => c[g[1]]++);
+    if (view === "governor") Object.values(GOV).forEach(g => c[g[1]]++);
     else if (view === "house") house.forEach(h => c[h.party]++);
     else if (ch) Object.entries(D.sl).forEach(([st, s]) => { if (s[ch] && !(st === "NE" && ch === "l")) { c.D += s[ch][0]; c.R += s[ch][1]; c.I += s[ch][2]; } });
     else Object.keys(D.sen).forEach(st => sen(st).forEach(s => c[s.party]++));
@@ -428,7 +456,7 @@
         <h3 class="sub">In Congress</h3><ul class="bl">${ffront.map(b => `<li>${lvl(b.level)}<div><a href="${esc(b.url)}">${esc(b.id)}</a> ${esc(b.title)}<span class="who">${esc(b.lead)}${b.n > 1 ? `, ${b.n - 1} cosponsor${b.n > 2 ? "s" : ""}` : ""}</span></div></li>`).join("")}</ul>`;
       return;
     }
-    const st = focus, g = D.gov[st] || [], ss = sen(st), hh = houseBy[st] || [], dc = hh.filter(h => h.party === "D").length;
+    const st = focus, g = GOV[st] || [], ss = sen(st), hh = houseBy[st] || [], dc = hh.filter(h => h.party === "D").length;
     const ch = chamberOf(view), sb = billsBy[st] || [];
     const picked = pick && findPerson(st, pick);
     const extraSteps = steps.filter(n => !KEYS.includes(n));
@@ -437,11 +465,11 @@
       if (!s) return "";
       const list = slMembers(st, c);
       return `<details class="hs" ${ch === c ? "open" : ""}><summary><h3>State ${c === "u" ? "senate" : "house"}</h3><span>${s[0] + s[1] + s[2]} seats, ${s[0]} D, ${s[1]} R${s[3] ? `, <b class="g">${s[3]} on AI bills</b>` : ""}</span></summary>
-        <ul class="ppl">${list.map(m => person(m, { d: shortDistrict(m.district) })).join("")}</ul>${SLD[st] ? "" : `<p class="meta">Showing members on AI bills. Choose this chamber under Office to list everyone.</p>`}</details>`;
+        <ul class="ppl">${list.map(m => person(m, { d: shortDistrict(m.district) })).join("")}</ul>${SLD[st] ? "" : `<p class="meta">Showing members on AI bills. Choose this chamber under Office to list everyone.</p>`}<p class="meta">Members serving in 2026. Those elected in November take office in January.</p></details>`;
     };
     P.innerHTML = `<div class="ph"><h2>${esc(D.names[st])}</h2><button type="button" class="ctl-btn" id="atlasBack">All states</button></div>
       ${picked ? `<section class="picked"><h3>${picked.kind === "sl" ? "State " + (picked.ch === "u" ? "senator" : "representative") : picked.d != null ? "US House, district " + (picked.d || "at large") : "US senator"}</h3><ul class="ppl">${person(picked, { d: picked.kind === "sl" ? shortDistrict(picked.district) : picked.d != null ? picked.d || "AL" : null, extra: picked.pvi || "" })}</ul></section>` : ""}
-      <section><h3>Governor</h3><ul class="ppl">${person({ name: g[0], party: g[1], kind: "gov", st, id: "gov" }, { extra: g[3] ? g[2] + "%" : "no 2026 race", noScore: true })}</ul></section>
+      <section><h3>Governor</h3><ul class="ppl">${person({ name: g[0], party: g[1], kind: "gov", st, id: "gov" }, { extra: era === "pre" ? "serving now" : g[3] ? g[2] + "%" : "no 2026 race", noScore: true })}</ul></section>
       <section><h3>US Senate</h3><ul class="ppl">${ss.map(s => person(s, {})).join("")}</ul></section>
       <details class="hs" ${view === "house" ? "open" : ""}><summary><h3>US House</h3><span>${hh.length} seats, ${dc} D, ${hh.length - dc} R</span></summary><ul class="ppl">${hh.map(h => person(h, { d: h.d || "AL", extra: h.pvi })).join("")}</ul></details>
       ${st === "NE" ? slSection("u").replace("State senate", "Legislature (one chamber)") : ch === "l" ? slSection("l") + slSection("u") : slSection("u") + slSection("l")}
@@ -628,7 +656,7 @@
   function findItems() {
     const out = Object.keys(D.names).map(st => ({ label: D.names[st], hint: "State", st }));
     const mk = p => onAny(p) ? (onSafety(p) ? "g" : "a") : "";
-    Object.entries(D.gov).forEach(([st, g]) => out.push({ label: g[0], hint: `Governor, ${st}`, st }));
+    Object.entries(GOV).forEach(([st, g]) => out.push({ label: g[0], hint: `Governor, ${st}`, st }));
     Object.keys(D.sen).forEach(st => sen(st).forEach(s => out.push({ label: s.name, hint: `US senator, ${st}`, st, who: s.id, view: "senate", mark: mk(s) })));
     house.forEach(h => out.push({ label: h.name, hint: `US House, ${h.st} ${h.d || "at large"}`, st: h.st, who: h.id, view: "house", mark: mk(h) }));
     Object.values(slAI).flat().forEach(m => out.push({ label: m.name, hint: `State ${m.ch === "u" ? "senate" : "house"}, ${m.st} ${m.district}`, st: m.st, who: m.id, view: m.ch === "u" ? "ssen" : "shouse", mark: mk(m) }));
@@ -700,6 +728,7 @@
     $("#atlasAll").addEventListener("click", () => choose(""));
     document.querySelectorAll("#atlasTabs button").forEach(b => b.addEventListener("click", () => { view = b.dataset.view; pick = ""; if (chamberOf(view)) { loadNat(chamberOf(view)).then(paint); if (focus) loadSLD(focus).then(paint); } paint(); }));
     document.querySelectorAll("#atlasModes button[data-mode], #atlasKeys button").forEach(b => b.addEventListener("click", e => setModes(b.dataset.mode, e.shiftKey)));
+    document.querySelectorAll("#eraSwitch button").forEach(b => b.addEventListener("click", () => { setEra(b.dataset.era); pick = ""; paint(); }));
     $("#atlasMulti").addEventListener("click", () => { multi = !multi; if (!multi) modes = modes.slice(0, 1); paint(); });
     combo($("#atlasFind"), $("#atlasFindList"), findItems, o => { $("#atlasFind").value = ""; if (o.view) view = o.view; choose(o.st, o.who || ""); });
     combo($("#atlasStep"), $("#atlasStepList"), () => D.ms.map((m, i) => ({ label: `${i + 1}. ${m}`, n: i + 1, hint: KEYS.includes(i + 1) ? "on a button" : "" })), o => setModes("s" + o.n, false));
@@ -771,7 +800,7 @@
   function tipLine(mode, st) {
     const ch = chamberOf(view);
     if (mode === "party") {
-      if (view === "governor") { const g = D.gov[st]; return `${esc(g[0])} ${chip(g[1])}`; }
+      if (view === "governor") { const g = GOV[st]; return `${esc(g[0])} ${chip(g[1])}`; }
       if (view === "senate") return sen(st).map(s => esc(s.name) + " " + chip(s.party)).join(", ");
       if (ch) { const c = (D.sl[st] || {})[ch] || [0, 0, 0]; return `${c[0]} D, ${c[1]} R${c[2] ? ", " + c[2] + " other" : ""}`; }
       const a = houseBy[st] || [], d = a.filter(x => x.party === "D").length;
