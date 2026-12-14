@@ -204,7 +204,7 @@
   }
 
   /* ---------- state legislature districts ---------- */
-  const shortDistrict = n => String(n).replace(/^(State )?(Senate|House|Assembly|Legislative|Representative|General Assembly|Delegate)( District)?\s*/i, "").replace(/ (State )?(Senate|House|Senatorial|Representative|Legislative)?\s*District$/i, "").replace(/^0+(?=\d)/, "");
+  const shortDistrict = n => String(n).replace(/^(State )?(Senate|House|Assembly|Legislative|Representative|General Assembly|Delegate)( District)?\s*/i, "").replace(/^(Sub)?district\s*/i, "").replace(/ (State )?(Senate|House|Senatorial|Representative|Legislative)?\s*District$/i, "").replace(/^0+(?=\d)/, "");
   function loadSLD(st) {
     if (SLD[st]) return Promise.resolve(SLD[st]);
     if (SLD["_" + st]) return SLD["_" + st];
