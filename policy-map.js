@@ -256,7 +256,7 @@
   function loadSLD(st) {
     if (SLD[st]) return Promise.resolve(SLD[st]);
     if (SLD["_" + st]) return SLD["_" + st];
-    SLD["_" + st] = fetch("policy-map-sld/" + st + ".json").then(r => r.json()).then(raw => {
+    SLD["_" + st] = fetch("policy-map-sld/" + st + ".json?v=1216").then(r => r.json()).then(raw => {
       const pts = decode(raw);
       const g = el("g", { "data-sld": st }, slayer2), lab = el("g", { "data-sldl": st }, llayer);
       ["u", "l"].forEach(c => Object.entries(raw[c] || {}).forEach(([id, f]) => {
@@ -273,7 +273,7 @@
   function loadNat(ch) {
     if (NAT[ch]) return NAT[ch].ready;
     const S = NAT[ch] = { units: {}, paths: [] };
-    S.ready = fetch("policy-map-sld-" + ch + ".json").then(r => r.json()).then(raw => {
+    S.ready = fetch("policy-map-sld-" + ch + ".json?v=1216").then(r => r.json()).then(raw => {
       const pts = decode(raw), g = el("g", { "data-nat": ch }, natLayer);
       Object.entries(raw.d).forEach(([id, f]) => {
         const st = id.split(":")[0];
@@ -493,7 +493,7 @@
       if (!s) return "";
       const list = slMembers(st, c);
       return `<details class="hs" ${ch === c ? "open" : ""}><summary><h3>State ${c === "u" ? "senate" : "house"}</h3><span>${s[0] + s[1] + s[2]} seats, ${s[0]} D, ${s[1]} R${s[3] ? `, <b class="g">${s[3]} on AI bills</b>` : ""}</span></summary>
-        <ul class="ppl">${list.map(m => person(m, { d: shortDistrict(m.district) })).join("")}</ul>${SLD[st] ? "" : `<p class="meta">Showing members on AI bills. Choose this chamber under Office to list everyone.</p>`}<p class="meta">${era === "pre" ? "Members serving in 2026, as listed by Open States on Dec 14. Where a new term has begun (Pennsylvania, California and others), this already shows the new members." : `Winners of the November 2026 elections, from Wikipedia and the Illinois and South Dakota election boards; members not up in 2026 carry on.${s[5] ? ` ${s[5]} new.` : ""}${(D.slnote[st] || []).includes(c) ? " Some 2026 results here were not available, so those seats show the 2026 member, marked 2026." : ""}`}</p></details>`;
+        <ul class="ppl">${list.map(m => person(m, { d: shortDistrict(m.district) })).join("")}</ul>${SLD[st] ? "" : `<p class="meta">Showing members on AI bills. Choose this chamber under Office to list everyone.</p>`}<p class="meta">${era === "pre" ? "Members serving in 2026, as listed by Open States on Dec 14. Where a new term has begun (Pennsylvania, California and others), this already shows the new members." : `Winners of the November 2026 elections: official results for Illinois, Indiana, Rhode Island, South Dakota and Vermont, Wikipedia (Dec 16) elsewhere. Members not up in 2026 carry on.${s[5] ? ` ${s[5]} new.` : ""}${(D.slnote[st] || []).includes(c) ? " Some 2026 results here were not available, so those seats show the 2026 member, marked 2026." : ""}`}</p></details>`;
     };
     P.innerHTML = `<div class="ph"><h2>${esc(D.names[st])}</h2><button type="button" class="ctl-btn" id="atlasBack">All states</button></div>
       ${picked ? `<section class="picked"><h3>${picked.kind === "sl" ? "State " + (picked.ch === "u" ? "senator" : "representative") : picked.d != null ? "US House, district " + (picked.d || "at large") : "US senator"}</h3><ul class="ppl">${person(picked, { d: picked.kind === "sl" ? shortDistrict(picked.district) : picked.d != null ? picked.d || "AL" : null, extra: picked.pvi || "" })}</ul></section>` : ""}
