@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "prices": [
   [
    "2026-11-20",
@@ -75,6 +75,10 @@ window.NV_TRACK = {
   [
    "2026-12-14",
    123.62
+  ],
+  [
+   "2026-12-15",
+   119.22
   ]
  ],
  "signals": [
@@ -373,16 +377,16 @@ window.NV_TRACK = {
    "id": "fy28eps",
    "metric": "FY28 consensus earnings a share",
    "expected": "$15.64 to $16.61 on 20 Nov",
-   "actual": "$16.61 average of 55 analysts on Yahoo Finance, unchanged despite target cuts",
-   "date": "2026-12-09",
+   "actual": "$16.62 average of 56 analysts on Yahoo Finance, up from $15.86 30 days ago",
+   "date": "2026-12-15",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
    "id": "fy28rev",
    "metric": "FY28 consensus revenue",
    "expected": "$709B to $726B on 20 Nov; cases range $520B to $780B",
-   "actual": "$725.6B average of 57 analysts on Yahoo Finance",
-   "date": "2026-12-09",
+   "actual": "$725.8B average of 58 analysts on Yahoo Finance",
+   "date": "2026-12-15",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
@@ -990,6 +994,46 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "Export doubts and AI financing worries kept pressure on the stock ahead of the Lutnick hearing; a one day move that says little about the cases."
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Rep. Waters asks the SEC to probe Huang's reinstatement and the White House role",
+   "source": "Unite.AI",
+   "url": "https://www.unite.ai/waters-seeks-sec-probe-of-nvidias-reinstatement-of-jensen-huang/",
+   "topic": "sec",
+   "step": "s1",
+   "leans": "none",
+   "note": "A request with a 23 December reply date, not a subpoena or Wells notice, so it keeps the s1 severe bear sign open without meeting it."
+  },
+  {
+   "date": "2026-12-11",
+   "title": "StoneX cuts its target to $200 from $270; LSEG median target is $230",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/nvidia-stock-jensen-huang-return.html",
+   "topic": "estimates",
+   "step": "s4",
+   "leans": "none",
+   "note": "Targets keep falling while FY28 earnings estimates hold, so the cuts are about the multiple and trust, not the demand the cases turn on."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Report says the intelligence chief and a Vance aide helped reassure the board on Huang",
+   "source": "CNBC, citing The New York Times",
+   "url": "https://www.cnbc.com/2026/12/15/nvidia-stock-jensen-huang-return.html",
+   "topic": "leadership",
+   "step": "s1",
+   "leans": "none",
+   "note": "Adds to the political questions behind the Waters request; no new legal action against NVIDIA."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Shares fall 3.6% to $119.22, the lowest close since May 2025",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/nvidia-stock-jensen-huang-return.html",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "The price now sits below the severe bear line, driven by scrutiny and market fears rather than any new data on the steps."
   }
  ],
  "lessons": [
@@ -1153,6 +1197,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-14",
    "summary": "Close $123.62 on 14 December, matched on Yahoo Finance and stockanalysis.com; down 3.1% on the day and 1.5% since 20 November, between the base ($125.36) and bear ($122.80) lines. 2 news items, 0 signs resolved, Oracle checkpoint done, 1 lesson. Oracle quarterly capex could not be read from the release (cash flow table cut off) and a $30.8B figure seen only in a secondary report was left out. Comments by Senator Hassan on more Nvidia oversight were seen only in a search summary and left out. No NVIDIA target or estimate changes confirmed."
+  },
+  {
+   "date": "2026-12-16",
+   "summary": "Close $119.22 on 15 December, from stockanalysis.com history and the Yahoo Finance at close quote (the Yahoo history table had no 15 December row yet; CNBC printed $119.18); down 3.6% on the day and 5.0% since 20 November, below the severe bear line ($120.08). 4 news items, 0 signs resolved, FY28 consensus actuals refreshed, no lessons added (nothing resolved, not a Friday). Left out: a reported halt of four chip types to China (could not confirm beyond an aggregator; the Hopper halt dates from 17 November) and a BofA target cut to $180 from $280 seen only on one crypto news site."
   }
  ]
 };
