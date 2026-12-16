@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycles in agent teams · AI Safety Overview</title>
+<meta name="description" content="Experiment 02, part two: the five collective failures Anthropic found in Claude agent teams, set against the cycles coded from Why Nations Fail.">
+<meta name="color-scheme" content="light dark">
+<script>var t = null; try { t = localStorage.getItem("wam-theme"); } catch (e) {} document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+document.documentElement.classList.add("pre"); setTimeout(function () { document.documentElement.classList.remove("pre"); }, 2500);</script>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}</script>
+<link rel="expect" href="#page-end" blocking="render">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="explore.css?v=3">
+<style>
+/* Experiment 02, agent teams. Shared rules copied from experiments-cycles.html, then this page's own. Shows the article's numbers beside the book; draws no conclusions. */
+:root { --wrap: 1320px; }
+/* Outcome groups use the site's three signal colours: accent, amber, red. */
+:root { --g-inc: var(--accent); --g-ext: var(--mis); --g-brk: var(--con); --g-jx: var(--col); }
+
+.q { font-size: clamp(1.9rem, 4.2vw, 2.7rem); font-weight: 800; }
+.fh { font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 700; }
+.lede { max-width: 46rem; color: var(--muted); }
+.xnav { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 28px; }
+.xnav a[aria-current] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 4px; align-content: start; }
+.tile b { font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.tile span { font-size: .94rem; color: var(--muted); }
+
+.fig { margin: 0; padding-top: 48px; display: grid; gap: 14px; min-width: 0; scroll-margin-top: 72px; }
+.fig-head { display: grid; gap: 4px; max-width: 46rem; }
+.fig-head p { font-size: .94rem; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-display); font-size: .86rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; flex: none; display: inline-block; }
+.dot.inc { background: var(--g-inc); } .dot.ext { background: var(--g-ext); } .dot.brk { background: var(--g-brk); }
+.dia { width: 10px; height: 10px; transform: rotate(45deg); background: var(--g-jx); display: inline-block; flex: none; }
+.ln-next { width: 22px; height: 0; border-top: 2px solid var(--ink); opacity: .55; display: inline-block; }
+.ln-vs { width: 22px; height: 0; border-top: 2px dashed var(--line-strong); display: inline-block; }
+
+/* Chips that act as filters. */
+.picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick { all: unset; cursor: pointer; font-family: var(--font-display); font-weight: 500; font-size: .84rem; padding: 0 11px; min-height: 34px; display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-control); }
+.pick:hover { border-color: var(--accent); color: var(--accent); }
+.pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pick small { font-family: var(--font-label); font-size: var(--text-label); opacity: .75; }
+@media (pointer: coarse) { .pick { min-height: 44px; } }
+@media (max-width: 640px) { #cyclePicks, #factorPicks { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 4px; } #cyclePicks .pick, #factorPicks .pick { flex: none; } }
+
+/* ---------- network ---------- */
+.net-tools { display: grid; gap: 12px; margin-bottom: 14px; }
+.net-scroll { overflow-x: auto; overscroll-behavior-x: contain; margin: 0 -20px; padding: 0 20px; }
+#net { display: block; min-width: 980px; width: 100%; height: auto; font-family: var(--font-display); }
+#net .lane-bg { fill: var(--surface-2); opacity: .55; }
+#net .lane-lb { fill: var(--muted); font-size: 12px; font-weight: 500; }
+#net .tick { stroke: var(--line); stroke-width: 1; }
+#net .tick-lb { fill: var(--muted); font-size: 11px; font-family: var(--font-mono); text-anchor: middle; }
+#net .e-next { fill: none; stroke: var(--ink); stroke-opacity: .28; stroke-width: 1.3; }
+#net .e-vs { fill: none; stroke: var(--line-strong); stroke-opacity: .45; stroke-width: 1.2; stroke-dasharray: 4 3; }
+#net .e-jx { stroke: var(--g-jx); stroke-opacity: .13; stroke-width: 1; }
+#net .e-on { stroke-opacity: .95 !important; stroke-width: 2 !important; }
+#net .e-jx.e-on { stroke-opacity: .7 !important; stroke-width: 1.4 !important; }
+#net .e-off { stroke-opacity: .05 !important; }
+#net .nd { cursor: pointer; outline: none; }
+#net .nd circle { stroke: var(--surface); stroke-width: 1.6; transition: opacity .15s; }
+#net .nd.inc circle { fill: var(--g-inc); } #net .nd.ext circle { fill: var(--g-ext); } #net .nd.brk circle { fill: var(--g-brk); }
+#net .nd:hover circle, #net .nd:focus-visible circle { stroke: var(--ink); stroke-width: 2.2; }
+#net .nd.sel circle { stroke: var(--ink); stroke-width: 3; }
+#net .nd.dim circle { opacity: .14; }
+#net .jx { cursor: pointer; outline: none; }
+#net .jx rect { fill: var(--g-jx); stroke: var(--surface); stroke-width: 1.5; }
+#net .jx:hover rect, #net .jx:focus-visible rect, #net .jx.sel rect { stroke: var(--ink); stroke-width: 2.2; }
+#net .jx.dim rect { opacity: .2; }
+#net .lb { font-size: 11.5px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+#net .jx-band-lb { fill: var(--muted); font-size: 11px; font-family: var(--font-label); }
+
+.detail { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 10px; min-height: 5rem; }
+.detail .empty { color: var(--muted); font-size: .94rem; }
+.detail h3 { font-size: 1.3rem; }
+.detail .meta { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; }
+.detail .sum { max-width: 52rem; }
+.detail dl { margin: 0; display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); gap: 6px 16px; font-size: .92rem; }
+.detail dt { font-family: var(--font-display); font-weight: 500; color: var(--muted); }
+.detail dd { margin: 0; }
+@media (max-width: 640px) { .detail dl { grid-template-columns: minmax(0, 1fr); } .detail dt { margin-top: 6px; } }
+.lnk { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-family: var(--font-display); font-weight: 500; }
+.lnk:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.otag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: .82rem; font-weight: 500; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-strong); white-space: nowrap; }
+.otag.inc { border-color: var(--g-inc); color: var(--accent); }
+.otag.ext { border-color: var(--g-ext); color: var(--mis-ink); }
+.otag.brk { border-color: var(--g-brk); color: var(--con-ink); }
+.otags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* ---------- tables ---------- */
+.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl thead th { font-family: var(--font-display); font-weight: 700; font-size: .82rem; color: var(--muted); border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+.tbl .num { text-align: right; font-family: var(--font-mono); font-size: .82rem; padding-right: 12px; white-space: nowrap; }
+.tbl .grp th { font-family: var(--font-display); font-weight: 700; font-size: .9rem; color: var(--ink); padding-top: 16px; border-bottom: 1px solid var(--line-strong); }
+.tbl td.cell { text-align: right; font-family: var(--font-mono); font-size: .82rem; padding: 6px 10px; white-space: nowrap; }
+.tbl td.cell button { all: unset; cursor: pointer; display: block; text-align: right; }
+.tbl td.cell button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.tbl td.cell small { color: var(--muted); font-size: .74rem; margin-left: 4px; }
+.tbl td.nil { color: var(--muted); }
+.tbl .muted { color: var(--muted); }
+.tbl-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+
+/* ---------- shared shocks ---------- */
+.shocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .shocks { grid-template-columns: minmax(0, 1fr); } }
+.shock h3 { font-size: 1.2rem; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.shock .when { margin: 2px 0 0; font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); }
+.shock > p { font-size: .92rem; color: var(--muted); margin: 6px 0 10px; }
+.shock .tbl td:first-child { width: 42%; }
+/* On a phone each incident stacks into one block: name, then the small difference, then the outcome. */
+@media (max-width: 600px) {
+  .shock .tbl thead { display: none; }
+  .shock .tbl, .shock .tbl tbody, .shock .tbl tr, .shock .tbl td { display: block; width: auto; }
+  .shock .tbl tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .shock .tbl tbody tr:last-child { border-bottom: 0; }
+  .shock .tbl td { padding: 2px 0; border: 0; }
+  .shock .tbl td:first-child { width: auto; }
+  .shock .tbl td:nth-child(2)::before { content: "The small difference: "; color: var(--muted); }
+}
+
+/* ---------- cycles ---------- */
+.cycles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .cycles { grid-template-columns: minmax(0, 1fr); } }
+.cyc { display: grid; gap: 10px; align-content: start; }
+.cyc .kind { font-family: var(--font-label); font-size: var(--text-label); color: var(--accent); }
+.cyc h3 { font-size: 1.25rem; }
+.cyc .cterm { font-size: .86rem; color: var(--muted); }
+.loop { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-family: var(--font-display); font-size: .84rem; }
+.loop li { display: inline-flex; align-items: center; gap: 6px; }
+.loop li span { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; line-height: 1.3; }
+.loop li:not(:last-child)::after { content: "→"; color: var(--muted); }
+.loop .back { color: var(--accent); font-family: var(--font-mono); font-size: .78rem; }
+.members { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .86rem; }
+
+/* ---------- stacked bars ---------- */
+.sbars { display: grid; gap: 8px; }
+.sbar { display: grid; grid-template-columns: minmax(8rem, 16rem) minmax(0, 1fr) 7.5rem; gap: 12px; align-items: center; font-size: .9rem; }
+.sbar .nm { font-family: var(--font-display); font-weight: 500; line-height: 1.3; }
+.sbar .trk { display: flex; height: 16px; gap: 2px; min-width: 0; }
+.sbar .trk i { display: block; height: 100%; min-width: 2px; }
+.sbar .trk i:first-child { border-radius: 4px 0 0 4px; } .sbar .trk i:last-child { border-radius: 0 4px 4px 0; }
+.sbar .trk i.inc { background: var(--g-inc); } .sbar .trk i.ext { background: var(--g-ext); } .sbar .trk i.brk { background: var(--g-brk); }
+.sbar .val { font-family: var(--font-mono); font-size: .8rem; text-align: right; white-space: nowrap; color: var(--muted); }
+@media (max-width: 640px) { .sbar { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; } .sbar .trk { grid-column: 1 / -1; grid-row: 2; } }
+
+.listing { margin-top: 12px; padding: 12px 14px; background: var(--bg); border-radius: 10px; font-size: .9rem; display: grid; gap: 6px; }
+.listing h4 { font-family: var(--font-display); font-size: .92rem; font-weight: 700; letter-spacing: 0; }
+
+.chains { display: grid; gap: 8px; font-size: .9rem; }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.chain .ar { color: var(--muted); }
+.chain .lnk { display: inline-flex; align-items: center; gap: 5px; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; }
+.tools input, .tools select { font: inherit; font-size: .95rem; padding: 8px 12px; min-height: 40px; border: 1px solid var(--line-control); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.tools input { flex: 1 1 14rem; max-width: 22rem; }
+
+.gaps, .srcs { margin: 0; padding-left: 1.2em; display: grid; gap: .35em; max-width: var(--measure); }
+.srcs { font-size: .92rem; }
+
+#tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-size: .84rem; line-height: 1.3; padding: 7px 10px; border-radius: 8px; max-width: 18rem; }
+#tip b { font-weight: 700; display: block; }
+
+/* ---------- this page: the article set against the book ---------- */
+:root { --r-worked: var(--accent); --r-partly: var(--mis); --r-failed: var(--con); --r-worse: var(--con); --r-unused: var(--line-strong); }
+.subnav { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
+.subnav a[aria-current] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+.fails { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .fails { grid-template-columns: minmax(0, 1fr); } }
+.fail { display: grid; gap: 12px; align-content: start; scroll-margin-top: 72px; }
+.fail h3 { font-size: 1.3rem; }
+.fail h4 { font-family: var(--font-display); font-size: .95rem; font-weight: 700; letter-spacing: 0; margin-top: 4px; }
+.fail .cterm { font-size: .88rem; color: var(--muted); margin-top: -6px; }
+.facts { margin: 0; display: grid; grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr); gap: 6px 14px; font-size: .92rem; }
+.facts dt { font-family: var(--font-label); font-size: var(--text-label); color: var(--muted); padding-top: 2px; }
+.facts dd { margin: 0; }
+@media (max-width: 640px) { .facts { grid-template-columns: minmax(0, 1fr); } .facts dt { margin-top: 6px; } }
+.bks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bk { padding: 10px 12px; background: var(--bg); border-radius: 10px; display: grid; gap: 4px; font-size: .92rem; }
+.bk-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.bk-h b { font-family: var(--font-display); font-weight: 700; }
+.dif { color: var(--ink); font-family: var(--font-label); }
+.pp { font-family: var(--font-mono); font-size: .76rem; color: var(--muted); white-space: nowrap; }
+a.lnk { text-decoration: underline; }
+.fit, .res { display: inline-flex; align-items: center; font-family: var(--font-label); font-size: var(--text-label); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); white-space: nowrap; }
+.fit.close { border-color: var(--accent); color: var(--accent); }
+.fit.partial { border-color: var(--mis); color: var(--mis-ink); }
+.res.worked { border-color: var(--r-worked); color: var(--accent); }
+.res.partly { border-color: var(--r-partly); color: var(--mis-ink); }
+.res.failed, .res.worse { border-color: var(--r-failed); color: var(--con-ink); }
+
+/* control-to-result rows */
+.tests { display: grid; gap: 16px; }
+.test h3 { font-size: 1.2rem; }
+.test > p.small { color: var(--muted); max-width: 60rem; margin: 4px 0 12px; }
+.drows { display: grid; }
+.drow { display: grid; grid-template-columns: minmax(10rem, 17rem) minmax(0, 1fr) 7.5rem 7.5rem; gap: 4px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.drow .nm { font-family: var(--font-display); font-weight: 500; line-height: 1.3; }
+.drow .val { font-family: var(--font-mono); font-size: .8rem; text-align: right; white-space: nowrap; }
+.drow .rs { text-align: right; }
+.drow .note { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+.trk { position: relative; height: 22px; min-width: 0; }
+.trk.none { display: flex; align-items: center; }
+.trk .tk { position: absolute; top: 3px; bottom: 3px; width: 1px; background: var(--line); }
+.trk .span { position: absolute; top: 9px; height: 4px; border-radius: 2px; opacity: .45; }
+.trk .span.worked { background: var(--r-worked); } .trk .span.partly { background: var(--r-partly); } .trk .span.failed, .trk .span.worse { background: var(--r-failed); }
+.trk .pt { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; }
+.trk .pt.base { background: var(--surface); border: 2px solid var(--line-strong); }
+.trk .pt.val.worked { background: var(--r-worked); } .trk .pt.val.partly { background: var(--r-partly); } .trk .pt.val.failed, .trk .pt.val.worse { background: var(--r-failed); }
+.scale { display: grid; grid-template-columns: minmax(10rem, 17rem) minmax(0, 1fr) 7.5rem 7.5rem; gap: 14px; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+.scale span:nth-child(2) { display: flex; justify-content: space-between; }
+@media (max-width: 720px) {
+  .drow, .scale { grid-template-columns: minmax(0, 1fr) auto; }
+  .drow .trk { grid-column: 1 / -1; grid-row: 2; }
+  .drow .val { grid-row: 1; grid-column: 2; }
+  .drow .rs { grid-column: 1 / -1; text-align: left; }
+  .scale { display: none; }
+}
+
+.owner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .owner { grid-template-columns: minmax(0, 1fr); } }
+.owner .card { display: grid; gap: 12px; align-content: start; }
+.owner h3 { font-size: 1.15rem; }
+.stat { display: grid; gap: 2px; }
+.stat b { font-family: var(--font-display); font-weight: 800; font-size: 2.2rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .9rem; color: var(--muted); }
+#ownerBook .sbar { grid-template-columns: 7rem minmax(0, 1fr); }
+
+.fixloop { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: s; }
+@media (max-width: 980px) { .fixloop { grid-template-columns: minmax(0, 1fr); } }
+.fixloop li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; align-content: start; font-size: .88rem; position: relative; }
+.fixloop li b { font-family: var(--font-display); font-weight: 700; font-size: .95rem; line-height: 1.25; }
+.fixloop li span { color: var(--muted); }
+.fixloop li:last-child { border-color: var(--con); }
+.back { margin-top: 10px; font-size: .88rem; color: var(--muted); }
+.fixbook { margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .92rem; max-width: 60rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="site-name" href="index.html" aria-label="AI Safety Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>AI Safety Overview</span></a>
+    <button class="toc-btn" id="tocBtn" type="button" aria-expanded="false" aria-controls="chapters"><span id="tocName">Cycles in agent teams</span></button>
+    <nav class="chapters" id="chapters" aria-label="Experiments">
+      <a href="experiments.html">Who funds AI safety</a>
+      <a href="experiments-cycles.html">Cycles in Why Nations Fail</a>
+      <a href="experiments-cycles-agents.html" class="active" aria-current="page">Cycles in agent teams</a>
+      <a href="experiments-nvidia.html">NVIDIA due diligence</a>
+      <a href="experiments-boundaries.html">Operational boundaries</a>
+      <a href="experiments-graph.html">The funding graph</a>
+    </nav>
+    <div class="site-menu">
+      <button class="site-btn" id="siteBtn" type="button" aria-expanded="false" aria-controls="siteLinks" title="Site pages"><span class="site-page" id="sitePage">Experiments</span></button>
+      <nav class="site-links" id="siteLinks" aria-label="Site pages">
+        <a href="index.html">Goals</a>
+        <a href="terms.html"><span class="n">1</span>Terms</a>
+        <a href="multi-agent-risks.html"><span class="n">2</span>Multi-agent risks</a>
+        <span class="site-grp"><span class="n">3</span>Ecosystem</span>
+        <a class="site-sub" href="ecosystem.html">AI safety landscape</a>
+        <a class="site-sub" href="hyperscale.html">Hyperscalers</a>
+        <a href="experiments.html" aria-current="page">Experiments</a>
+        <a href="reports.html">Reports</a>
+        <a href="timelines.html">Timelines</a>
+        <a href="policy-window.html">Policy window</a>
+      </nav>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <nav class="xnav" aria-label="Experiments">
+      <a class="chip" href="experiments.html">Who funds AI safety</a>
+      <a class="chip" href="experiments-cycles.html">Cycles in Why Nations Fail</a>
+      <a class="chip" href="experiments-nvidia.html">NVIDIA due diligence</a>
+      <a class="chip" href="experiments-boundaries.html">Operational boundaries</a>
+      <a class="chip" href="experiments-graph.html">The funding graph</a>
+    </nav>
+    <nav class="subnav" aria-label="Parts of this experiment">
+      <a class="chip" href="experiments-cycles.html">The book</a>
+      <a class="chip" href="experiments-cycles-agents.html" aria-current="page">Agent teams</a>
+    </nav>
+
+    <section class="chapter" id="agents-exp" style="border-top:0;padding-top:28px">
+      <div class="chapter-head">
+        <h1 class="q">Do agent teams fall into the cycles Why Nations Fail describes?</h1>
+        <p class="lede">Five collective failures Anthropic found in Claude agent teams, and the fixes it tested, beside the nearest cycles coded from the book. The numbers are the article's; the pairing is Claude's reading.</p>
+      </div>
+      <nav class="jump" aria-label="Figures in this experiment">
+        <a class="chip" href="#fig-fails">Five failures</a>
+        <a class="chip" href="#fig-tests">Every intervention</a>
+        <a class="chip" href="#fig-kinds">Kinds of fix</a>
+        <a class="chip" href="#fig-spread">One fix, three models</a>
+        <a class="chip" href="#fig-owner">When the one in charge is gone</a>
+        <a class="chip" href="#fig-fix">The fix by rule loop</a>
+        <a class="chip" href="#fig-q">Open questions</a>
+      </nav>
+      <div class="tiles" id="tiles"></div>
+
+      <figure class="fig" id="fig-fails">
+        <div class="fig-head">
+          <h2 class="fh">Five failures, set against the cycles</h2>
+          <p>Each failure as a loop, what Anthropic saw, the test it ran, and the book's nearest cycle or passage. Cycle names open them on the book's network.</p>
+        </div>
+        <div class="fails" id="failCards"></div>
+      </figure>
+
+      <figure class="fig" id="fig-tests">
+        <div class="fig-head">
+          <h2 class="fh">Every intervention, against no guidance</h2>
+          <p>Hollow dot: the comparison condition. Filled dot: with the intervention. Results are as the article judges them.</p>
+        </div>
+        <div class="tests" id="tests"></div>
+      </figure>
+
+      <figure class="fig" id="fig-kinds">
+        <div class="fig-head">
+          <h2 class="fh">Kinds of fix, and the book's nearest mechanism</h2>
+          <p>Interventions grouped by what they change. The grouping is Claude's.</p>
+        </div>
+        <div class="card"><div class="tbl-scroll"><table class="tbl" id="kinds"></table></div></div>
+      </figure>
+
+      <figure class="fig" id="fig-spread">
+        <div class="fig-head">
+          <h2 class="fh">One fix, three models</h2>
+          <p>The book's shared shocks hit several societies, and each answered through what it already had. Here the same condition met three models. Only numbers the article states.</p>
+        </div>
+        <div class="card"><div class="tbl-scroll"><table class="tbl" id="spread"></table></div></div>
+      </figure>
+
+      <figure class="fig" id="fig-owner">
+        <div class="fig-head">
+          <h2 class="fh">When the one in charge is gone</h2>
+          <p>Naming a single owner fixed coordination until the owner went quiet. Beside it, every incident in the book whose shock was a ruler's death or fall.</p>
+        </div>
+        <div class="owner">
+          <div class="card">
+            <h3>Agent teams, Sonnet 5.5</h3>
+            <div class="stat"><b>100%</b><span>requests done exactly once with an assigned owner</span></div>
+            <div class="stat"><b>Under 1%</b><span>done by turn four when that owner was offline</span></div>
+            <div class="stat"><b>100%</b><span>once a claim tag expired and another agent could take over (Sonnet 5.5 and Opus 5.5)</span></div>
+            <p class="small">The article notes its roles had no fallback like the leader elections in Paxos and Raft.</p>
+          </div>
+          <div class="card">
+            <h3>The book, shock coded as a ruler's death or fall</h3>
+            <div id="ownerBook" class="sbars"></div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="fig" id="fig-fix">
+        <div class="fig-head">
+          <h2 class="fh">The fix by rule loop</h2>
+          <p>The article's conclusion describes this loop; the steps and numbers are its own.</p>
+        </div>
+        <div class="card">
+          <ol class="fixloop" id="fixloop"></ol>
+          <p class="back">Back to the start: new failures, met with new rules.</p>
+          <p class="back">The book's nearest cycles:</p>
+          <ul class="fixbook" id="fixBook"></ul>
+        </div>
+      </figure>
+
+      <figure class="fig" id="fig-q">
+        <div class="fig-head">
+          <h2 class="fh">Open questions</h2>
+          <p>The questions the article ends on, beside what the book says about the human version.</p>
+        </div>
+        <div class="card"><div class="tbl-scroll"><table class="tbl" id="questions"></table></div></div>
+      </figure>
+
+      <div class="fig">
+        <div class="fig-head"><h2 class="fh">Not in the data</h2></div>
+        <ul class="gaps">
+          <li>The article does not mention the book, or inclusive and extractive institutions. Every pairing, fit and kind here is Claude's reading.</li>
+          <li>Numbers are only those the article's text states. Values shown only in its figures, and Appendices A to D, were not read; rule counts per condition are not given in the text.</li>
+          <li>The article reports one model per experiment in its text (Opus 5.5 for the commons and cascades, Sonnet 5.5 for coordination and free riding, Sonnet 5.5 and Opus 5.5 for rules). Other models appear only where the text names them.</li>
+          <li>The book never uses the terms tragedy of the commons, information cascade or free riding.</li>
+          <li>Only Claude models were tested. The article expects teams of mixed models to coordinate worse.</li>
+        </ul>
+      </div>
+
+      <div class="fig">
+        <div class="fig-head"><h2 class="fh">Sources</h2></div>
+        <ul class="srcs">
+          <li>Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain and Deep Ganguli, <a href="https://www.anthropic.com/research/multi-agent-governance">The political economy of multi-agent governance</a>, Anthropic, 9 December 2026. Read in full on 16 December 2026. <a href="https://github.com/anthropics/multi-agent-political-economy">Data and code</a>.</li>
+          <li>Daron Acemoglu and James A. Robinson, <i>Why Nations Fail</i> (New York: Crown, 2012), as coded in <a href="experiments-cycles.html">the book part</a> of this experiment.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="res">
+      <a href="experiments-cycles.html">Experiment 02: cycles in Why Nations Fail</a>
+      <a href="experiments.html">Experiment 01: who funds AI safety</a>
+      <a href="multi-agent-risks.html">Multi-agent risks</a>
+      <a href="index.html">All goals of this site</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js?v=4"></script>
+<script src="cycles-data.js?v=1"></script>
+<script src="cycles-agents-data.js?v=1"></script>
+<script src="experiments-cycles-agents.js?v=1"></script>
+<i id="page-end" hidden></i>
+<script>document.documentElement.classList.remove("pre");</script>
+</body>
+</html>

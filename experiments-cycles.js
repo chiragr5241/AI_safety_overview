@@ -432,4 +432,16 @@
     rt = setTimeout(() => { const w = svg.parentNode.clientWidth; if (Math.abs(w - lastW) > 30) { lastW = w; drawNet(); } }, 150);
   });
   addEventListener("keydown", e => { if (e.key === "Escape" && (state.sel || state.cycle || state.jx)) { state.sel = state.cycle = state.jx = null; syncPicks(); paint(); renderDetail(); } });
+
+  /* ---------- links from other pages: #cycle=<id> or #inc=<id> ---------- */
+  function fromHash() {
+    const m = location.hash.slice(1).match(/^(cycle|inc)=([\w-]+)$/);
+    if (!m) return;
+    if (m[1] === "cycle" && CYC[m[2]]) chooseCycle(m[2]);
+    else if (m[1] === "inc" && byId[m[2]]) { state.cycle = null; state.jx = null; syncPicks(); select(m[2]); }
+    else return;
+    $("#fig-net").scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  if (document.readyState === "complete") fromHash(); else addEventListener("load", () => setTimeout(fromHash, 0));
+  addEventListener("hashchange", fromHash);
 })();

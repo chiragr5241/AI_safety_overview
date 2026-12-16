@@ -27,6 +27,8 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
 .xnav { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 28px; }
 .xnav a[aria-current] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.subnav { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
+.subnav a[aria-current] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
 @media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -187,6 +189,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
     <nav class="chapters" id="chapters" aria-label="Experiments">
       <a href="experiments.html">Who funds AI safety</a>
       <a href="experiments-cycles.html" class="active" aria-current="page">Cycles in Why Nations Fail</a>
+      <a href="experiments-cycles-agents.html">Cycles in agent teams</a>
       <a href="experiments-nvidia.html">NVIDIA due diligence</a>
       <a href="experiments-boundaries.html">Operational boundaries</a>
       <a href="experiments-graph.html">The funding graph</a>
@@ -218,6 +221,10 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
       <a class="chip" href="experiments-nvidia.html">NVIDIA due diligence</a>
       <a class="chip" href="experiments-boundaries.html">Operational boundaries</a>
       <a class="chip" href="experiments-graph.html">The funding graph</a>
+    </nav>
+    <nav class="subnav" aria-label="Parts of this experiment">
+      <a class="chip" href="experiments-cycles.html" aria-current="page">The book</a>
+      <a class="chip" href="experiments-cycles-agents.html">Agent teams</a>
     </nav>
 
     <section class="chapter" id="cycles-exp" style="border-top:0;padding-top:28px">
@@ -373,7 +380,7 @@ document.documentElement.classList.add("pre"); setTimeout(function () { document
 
 <script src="site.js?v=4"></script>
 <script src="cycles-data.js?v=1"></script>
-<script src="experiments-cycles.js?v=2"></script>
+<script src="experiments-cycles.js?v=4"></script>
 <i id="page-end" hidden></i>
 <script>document.documentElement.classList.remove("pre");</script>
 </body>
