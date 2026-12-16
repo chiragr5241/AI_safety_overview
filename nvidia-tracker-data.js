@@ -79,6 +79,10 @@ window.NV_TRACK = {
   [
    "2026-12-15",
    119.22
+  ],
+  [
+   "2026-12-16",
+   123.28
   ]
  ],
  "signals": [
@@ -1034,6 +1038,56 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "The price now sits below the severe bear line, driven by scrutiny and market fears rather than any new data on the steps."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Evercore cuts its target to $151 from $184 and BofA to $180 from $280",
+   "source": "Stocktwits",
+   "url": "https://stocktwits.com/news-articles/markets/equity/nvda-stock-price-targets-cut-by-evercore-bof-a-amid-neocloud-funding-concerns-rising-scrutiny/cN5vv6nR96I",
+   "topic": "estimates",
+   "step": "s3",
+   "leans": "none",
+   "note": "Both cite neocloud funding risk, the s3 link, but no estimate of demand or earnings changed with them."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Reuters says NVIDIA halted China shipments of four chips that export rules allow",
+   "source": "CNBC, citing Reuters",
+   "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html",
+   "topic": "export",
+   "step": "s4",
+   "leans": "bear",
+   "note": "China and Hong Kong customers brought $11.05B last quarter, so a long halt would cut into FY28 revenue; no reason or length was given."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "New York attorney general probes what the board knew about Huang and Megaspeed",
+   "source": "Reuters via Yahoo News",
+   "url": "https://www.yahoo.com/news/articles/york-ag-probes-nvidia-boards-041031559.html",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "severe-bear",
+   "note": "A second state probe with a subpoena, first reported by the WSJ; it widens the scrutiny but is not an SEC escalation."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Reports say Trump may work with Beijing on wider AI chip access after meeting Xi",
+   "source": "The Motley Fool",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-on-expanded-chip-exports/",
+   "topic": "export",
+   "step": "s4",
+   "leans": "bull",
+   "note": "Unconfirmed reports only, with no official terms; it moved the price but changes no step yet."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Shares rise 3.4% to $123.28 after a new 52-week low of $118.25",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/history/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "A one-day rebound on China hopes; it puts the price back between the base and bear lines and is noise for the cases."
   }
  ],
  "lessons": [
@@ -1201,6 +1255,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-16",
    "summary": "Close $119.22 on 15 December, from stockanalysis.com history and the Yahoo Finance at close quote (the Yahoo history table had no 15 December row yet; CNBC printed $119.18); down 3.6% on the day and 5.0% since 20 November, below the severe bear line ($120.08). 4 news items, 0 signs resolved, FY28 consensus actuals refreshed, no lessons added (nothing resolved, not a Friday). Left out: a reported halt of four chip types to China (could not confirm beyond an aggregator; the Hopper halt dates from 17 November) and a BofA target cut to $180 from $280 seen only on one crypto news site."
+  },
+  {
+   "date": "2026-12-16",
+   "summary": "Second run on 16 December. Close $123.28 on 16 December, matched on Yahoo Finance and stockanalysis.com; up 3.4% on the day and down 1.8% since 20 November, between the base ($125.35) and bear ($122.57) lines. 5 news items, 0 signs resolved, no checkpoints or actuals changed, no lessons added (nothing resolved, not a Friday). The China shipment halt left out this morning is now logged from the Reuters report on CNBC. The Beijing readout named in a Motley Fool headline was not in its text, so only the reports of possible cooperation are logged. No new estimate figures were checked this run."
   }
  ]
 };
