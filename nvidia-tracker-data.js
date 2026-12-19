@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-16",
+ "updated": "2026-12-18",
  "prices": [
   [
    "2026-11-20",
@@ -83,6 +83,14 @@ window.NV_TRACK = {
   [
    "2026-12-16",
    123.28
+  ],
+  [
+   "2026-12-17",
+   137.77
+  ],
+  [
+   "2026-12-18",
+   141.22
   ]
  ],
  "signals": [
@@ -339,9 +347,9 @@ window.NV_TRACK = {
    "id": "lutnick",
    "due": "2026-12-17",
    "what": "Commerce Secretary Lutnick at a public Senate Banking hearing on export controls",
-   "status": "upcoming",
-   "result": null,
-   "url": null
+   "status": "done",
+   "result": "Lutnick said he did not think Huang should be indicted but called the matter worthy of investigation, and expects Megaspeed executives to be charged soon; senators of both parties were unsatisfied",
+   "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html"
   },
   {
    "id": "house-intel",
@@ -1088,6 +1096,66 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "A one-day rebound on China hopes; it puts the price back between the base and bear lines and is noise for the cases."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Bessent says China sales stay capped at the H200 but the cap should rise later",
+   "source": "Investing.com via Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/bessent-u-won-t-sell-105754002.html",
+   "topic": "export",
+   "step": "s4",
+   "leans": "bull",
+   "note": "A path back to more China sales would lift FY28 revenue, though no rule or date was given and NVIDIA says it is not shipping H200s to China."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Lutnick tells senators Huang should not be indicted; expects Megaspeed charges soon",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "base",
+   "note": "A cabinet view against charging Huang eases the criminal tail behind the severe bear case, but he still called the matter worthy of investigation."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Banking chair plans to call NVIDIA's general counsel and threatens subpoenas",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "none",
+   "note": "Congressional scrutiny continues into 2027, keeping the governance overhang the cases treated as a slow drag."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Micron revenue up 366% to $63.6B; HBM sold out for 2027, supply tight through 2028",
+   "source": "StockAnalysis",
+   "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+   "topic": "supply",
+   "step": "s1",
+   "leans": "bear",
+   "note": "Memory makers hold pricing power at 87% gross margins, which raises NVIDIA's input costs and pressures the 72% margin the bull case needs."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Shares jump 11.8% to $137.77, the best day since 23 November",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/history/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "A relief rally on the Lutnick and Bessent remarks in a broad market rebound; no change to sales, margins or filings."
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Shares rise 2.5% to $141.22, up 18% in three sessions",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/history/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "The rebound takes the stock above the strong bull line for now, which says more about volatility than about the cases."
   }
  ],
  "lessons": [
@@ -1181,6 +1249,20 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "The bull and base cases expected big buyers to keep spending through 2027 while funding got harder. Oracle held its $90 to $95B capex plan and grew cloud infrastructure revenue 146%, but burned $24.4B of free cash in the quarter after raising $20B of stock and debt.",
    "why": "Demand looks intact, which fits the bull reading of s2, but the spending now leans on outside capital, which is the s3 weak link the studies flagged. Oracle is not one of the top-five buyers in s2 and its plan was held, not raised, so no sign resolves and no case moves."
+  },
+  {
+   "date": "2026-12-18",
+   "about": "lutnick",
+   "verdict": "right",
+   "text": "The base case expected the inquiries to drag on without a decisive turn. Lutnick said he did not think Huang should be indicted, expected charges against Megaspeed executives instead, and left senators unsatisfied; no action was taken against NVIDIA.",
+   "why": "The studies were right that the legal risk would arrive as a long political process rather than one shock. Pointing charges at Megaspeed rather than Huang slightly lowers the odds of the severe bear route through s1, but the SEC inquiry and new subpoena threats keep s1-severe-bear at partial, and the market's 12% jump overstates what changed."
+  },
+  {
+   "date": "2026-12-18",
+   "about": "week",
+   "verdict": "partly",
+   "text": "At $141.22 the stock sits above all five lines four weeks in (strong bull $136.31, bull $129.71, base $125.34, bear $122.34, severe bear $119.43), a week after closing below the severe bear line at $119.22. No sign resolved this week; the Oracle and Lutnick checkpoints are done.",
+   "why": "A swing from below the severe bear line to above the strong bull line in three sessions shows the weekly price is noise against year-long lines; it moved on words from Washington, not on sales or margins. The cases were right that politics and export control would drive the first months and that demand data would stay strong (Oracle, Micron). Micron's pricing power is a fresh worry for the bull reading of s1 on margins. With Q4 results and 2027 budgets still ahead, no case is favoured yet."
   }
  ],
  "runs": [
@@ -1259,6 +1341,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-16",
    "summary": "Second run on 16 December. Close $123.28 on 16 December, matched on Yahoo Finance and stockanalysis.com; up 3.4% on the day and down 1.8% since 20 November, between the base ($125.35) and bear ($122.57) lines. 5 news items, 0 signs resolved, no checkpoints or actuals changed, no lessons added (nothing resolved, not a Friday). The China shipment halt left out this morning is now logged from the Reuters report on CNBC. The Beijing readout named in a Motley Fool headline was not in its text, so only the reports of possible cooperation are logged. No new estimate figures were checked this run."
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Close $141.22 on 18 December after $137.77 on 17 December, both matched on Yahoo Finance and stockanalysis.com; up 2.5% on the day and 12.5% since 20 November, above the strong bull line ($136.31). 6 news items, 0 signs resolved, Lutnick checkpoint done, no actuals changed, 2 lessons (Lutnick and weekly). Left out: a Raymond James $350 target seen only on an aggregator, and a 19 month low framing whose figures could not be matched. Micron figures come from a secondary report, not the Micron release. Local main was already current, so no pull was run (an unrelated owner change to reports.html was left untouched)."
   }
  ]
 };
