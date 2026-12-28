@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-18",
+ "updated": "2026-12-28",
  "prices": [
   [
    "2026-11-20",
@@ -91,6 +91,22 @@ window.NV_TRACK = {
   [
    "2026-12-18",
    141.22
+  ],
+  [
+   "2026-12-21",
+   141.44
+  ],
+  [
+   "2026-12-22",
+   134.93
+  ],
+  [
+   "2026-12-23",
+   140.81
+  ],
+  [
+   "2026-12-24",
+   141.83
   ]
  ],
  "signals": [
@@ -358,6 +374,14 @@ window.NV_TRACK = {
    "status": "done",
    "result": "Huang questioned behind closed doors in a classified session; no public account of what was said, and shares fell about 5% during it",
    "url": "https://finance.yahoo.com/markets/live/stock-market-today-cpi-report-weighs-on-dow-nasdaq-sinks-with-jensen-huangs-congressional-hearing-in-focus-161819073.html"
+  },
+  {
+   "id": "export-act",
+   "due": "2027-01-01",
+   "what": "Export Controls Modernization Act becomes law without a signature",
+   "status": "upcoming",
+   "result": null,
+   "url": null
   }
  ],
  "actuals": [
@@ -389,16 +413,16 @@ window.NV_TRACK = {
    "id": "fy28eps",
    "metric": "FY28 consensus earnings a share",
    "expected": "$15.64 to $16.61 on 20 Nov",
-   "actual": "$16.62 average of 56 analysts on Yahoo Finance, up from $15.86 30 days ago",
-   "date": "2026-12-15",
+   "actual": "$16.64 average of 57 analysts on Yahoo Finance, little changed from $16.68 30 days ago",
+   "date": "2026-12-28",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
    "id": "fy28rev",
    "metric": "FY28 consensus revenue",
    "expected": "$709B to $726B on 20 Nov; cases range $520B to $780B",
-   "actual": "$725.8B average of 58 analysts on Yahoo Finance",
-   "date": "2026-12-15",
+   "actual": "$726.9B average of 59 analysts on Yahoo Finance",
+   "date": "2026-12-28",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
@@ -1156,6 +1180,86 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "The rebound takes the stock above the strong bull line for now, which says more about volatility than about the cases."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Anthropic in early talks for a $17B loan to buy NVIDIA chips",
+   "source": "Disruption Banking, citing Bloomberg and Reuters",
+   "url": "https://www.disruptionbanking.com/2026/12/17/anthropic-in-early-talks-for-17-billion-nvidia-chip-financing-under-500-billion-platform/",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "base",
+   "note": "NVIDIA could cover up to 25% of any shortfall on the chips' resale value, which would add to its exposure; nothing is signed."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "TeraWulf unit sells $5.25B of 10.25% notes for an Anthropic data center",
+   "source": "Stock Titan, TeraWulf 8-K",
+   "url": "https://www.stocktitan.net/sec-filings/WULF/8-k-terawulf-inc-reports-material-event-a86127487758.html",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "base",
+   "note": "Money is still available but at a high price, and Anthropic pays part of the interest; the filing gives no earlier spread to compare with."
+  },
+  {
+   "date": "2026-12-21",
+   "title": "House passes the Export Controls Modernization Act 331 to 0 after the Senate",
+   "source": "ABC News",
+   "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252",
+   "topic": "export",
+   "step": "s4",
+   "leans": "bear",
+   "note": "A draft bars licenses for Blackwell sales to companies in China and lets H200 class chips go only with 15 days' notice to Congress."
+  },
+  {
+   "date": "2026-12-22",
+   "title": "S&P cuts NVIDIA's credit rating to AA- from AA with a negative outlook",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html",
+   "topic": "financing",
+   "step": "s1",
+   "leans": "bear",
+   "note": "S&P cites governance, internal controls and possible export violations, while calling the business and finances strong."
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Shares fall 4.6% to $134.93 on the export bill and the rating cut",
+   "source": "The Motley Fool",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-nvidia-slides-after-congress-passes-tighter-chip-export-rules/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "The loss was mostly recovered the next day, so it says little about the cases."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "New York Times says SpaceX may spend about $250B on NVIDIA chips in 2027",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/spacex-reportedly-plans-buy-250-174430370.html",
+   "topic": "capex",
+   "step": "s4",
+   "leans": "strong-bull",
+   "note": "It would be about a third of expected sales, but it rests on unnamed sources, is not an order, and would lean heavily on one buyer."
+  },
+  {
+   "date": "2026-12-27",
+   "title": "Trump will let the chip export bill become law without signing it",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+   "topic": "export",
+   "step": "s4",
+   "leans": "bear",
+   "note": "It bans Blackwell sales to China in law and requires location checks on exported chips, which narrows the route to wider China sales."
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Singapore charges Megaspeed and others over 576 servers with NVIDIA chips",
+   "source": "ABC News Australia, from Reuters",
+   "url": "https://www.abc.net.au/news/2026-12-28/singapore-charges-megaspeed-cloud-firm-nvidia-chip-smuggling/107540558",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "base",
+   "note": "NVIDIA is not charged; the case is adjourned to 22 February, so the export story will run into the Q4 report."
   }
  ],
  "lessons": [
@@ -1263,6 +1367,13 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "At $141.22 the stock sits above all five lines four weeks in (strong bull $136.31, bull $129.71, base $125.34, bear $122.34, severe bear $119.43), a week after closing below the severe bear line at $119.22. No sign resolved this week; the Oracle and Lutnick checkpoints are done.",
    "why": "A swing from below the severe bear line to above the strong bull line in three sessions shows the weekly price is noise against year-long lines; it moved on words from Washington, not on sales or margins. The cases were right that politics and export control would drive the first months and that demand data would stay strong (Oracle, Micron). Micron's pricing power is a fresh worry for the bull reading of s1 on margins. With Q4 results and 2027 budgets still ahead, no case is favoured yet."
+  },
+  {
+   "date": "2026-12-28",
+   "about": "week",
+   "verdict": "partly",
+   "text": "At $141.83 on 24 December the stock sits above all five lines (strong bull $138.61, bull $130.60, base $125.29, bear $121.66, severe bear $118.12), after a 4.6% fall and a full rebound inside the week. No sign or checkpoint resolved in the week to 24 December.",
+   "why": "The cases were right that s1 would be a long drag of probes and governance trouble: the S&P cut to AA- and the Megaspeed charges fit that, and neither is a Wells notice or restatement. They were wrong to leave export law out of the steps, since export news keeps moving the price and no early sign tracks it. Expected FY28 earnings barely moved, so the swings are about confidence, not forecasts. Four sessions around a holiday are noise, and Q4 results and 2027 budgets still decide which case leads."
   }
  ],
  "runs": [
@@ -1345,6 +1456,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-18",
    "summary": "Close $141.22 on 18 December after $137.77 on 17 December, both matched on Yahoo Finance and stockanalysis.com; up 2.5% on the day and 12.5% since 20 November, above the strong bull line ($136.31). 6 news items, 0 signs resolved, Lutnick checkpoint done, no actuals changed, 2 lessons (Lutnick and weekly). Left out: a Raymond James $350 target seen only on an aggregator, and a 19 month low framing whose figures could not be matched. Micron figures come from a secondary report, not the Micron release. Local main was already current, so no pull was run (an unrelated owner change to reports.html was left untouched)."
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "Late run for Friday 25 December, when the market was closed. Close $141.83 on 24 December, with 21 to 24 December all matched on Yahoo Finance and stockanalysis.com; up 0.7% on the day and 13.0% since 20 November, above the strong bull line ($138.61). 28 December had not traded yet. 8 news items (2 from 16 December missed earlier), 0 signs resolved, 1 checkpoint added, FY28 consensus refreshed, 1 weekly lesson. The final text of the export bill was not read; its terms come from a draft seen by ABC. The 1 January date for the bill comes from a FinanceFeeds report citing Reuters, not from the CNBC page. Not confirmed: why shares rose on 23 December, any official Q4 results date, and claims on GPU rental prices, which conflict. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
   }
  ]
 };
