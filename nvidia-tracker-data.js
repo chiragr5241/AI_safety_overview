@@ -107,6 +107,10 @@ window.NV_TRACK = {
   [
    "2026-12-24",
    141.83
+  ],
+  [
+   "2026-12-28",
+   141.85
   ]
  ],
  "signals": [
@@ -203,10 +207,10 @@ window.NV_TRACK = {
   },
   {
    "id": "s3-bear",
-   "status": "open",
-   "date": null,
-   "evidence": null,
-   "url": null
+   "status": "partial",
+   "date": "2026-12-17",
+   "evidence": "Five-year single-A data center bonds averaged 257 basis points over Treasurys in the three months to early December, up from 195 in the first quarter; no like for like neocloud deal confirmed wider",
+   "url": "https://www.tokenpost.com/news/business/77116"
   },
   {
    "id": "s3-severe-bear",
@@ -1260,6 +1264,56 @@ window.NV_TRACK = {
    "step": "s1",
    "leans": "base",
    "note": "NVIDIA is not charged; the case is adjourned to 22 February, so the export story will run into the Q4 report."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Data center bond spreads widen to 257 basis points from 195 early in 2026",
+   "source": "TokenPost",
+   "url": "https://www.tokenpost.com/news/business/77116",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "bear",
+   "note": "Lenders still fund AI sites but charge more, though the averages rest on five recent deals against eight in the first quarter."
+  },
+  {
+   "date": "2026-12-27",
+   "title": "Cost of insuring Oracle and SpaceX debt hit records in December, FT reports",
+   "source": "StockAnalysis, citing the Financial Times",
+   "url": "https://stockanalysis.com/news/ai-default-insurance-records-oracle-softbank/",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "bear",
+   "note": "Oracle passed 4.2% a year before easing and CoreWeave was above 14% in late November, so markets see more risk in big chip buyers."
+  },
+  {
+   "date": "2026-12-27",
+   "title": "White House warns lawmakers on the chip bill; China threatens countermeasures",
+   "source": "StockAnalysis, citing Axios",
+   "url": "https://stockanalysis.com/news/white-house-chip-bill-taiwan-attack-warning/",
+   "topic": "export",
+   "step": "s4",
+   "leans": "bear",
+   "note": "Retaliation could reach supply as well as China sales, but no measure has been announced."
+  },
+  {
+   "date": "2026-12-27",
+   "title": "SK Hynix starts HBM4E production early, with first units for customer testing",
+   "source": "StockAnalysis, citing SK Hynix and Reuters",
+   "url": "https://stockanalysis.com/news/sk-hynix-hbm4e-mass-production/",
+   "topic": "supply",
+   "step": "s4",
+   "leans": "none",
+   "note": "It lowers one supply risk for Rubin Ultra, but no volume date or price was given, so it says little yet on margins."
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Shares end flat at $141.85 after falling to $137.71 on the export bill news",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "The early loss was fully recovered by the close, so one session gives no read on the cases."
   }
  ],
  "lessons": [
@@ -1374,6 +1428,13 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "At $141.83 on 24 December the stock sits above all five lines (strong bull $138.61, bull $130.60, base $125.29, bear $121.66, severe bear $118.12), after a 4.6% fall and a full rebound inside the week. No sign or checkpoint resolved in the week to 24 December.",
    "why": "The cases were right that s1 would be a long drag of probes and governance trouble: the S&P cut to AA- and the Megaspeed charges fit that, and neither is a Wells notice or restatement. They were wrong to leave export law out of the steps, since export news keeps moving the price and no early sign tracks it. Expected FY28 earnings barely moved, so the swings are about confidence, not forecasts. Four sessions around a holiday are noise, and Q4 results and 2027 budgets still decide which case leads."
+  },
+  {
+   "date": "2026-12-28",
+   "about": "s3-bear",
+   "verdict": "partly",
+   "text": "The bear case expected AI builders to raise debt at wider spreads. Data center bonds now average 257 basis points over Treasurys against 195 in the first quarter, while CoreWeave priced its December loan tighter than it was marketed.",
+   "why": "The studies were right that financing was a weak link, but the strain shows up as a higher price for money, not a closed market, and it varies by borrower. That makes the base and bear readings of s3 somewhat more likely than the bull one. The averages cover few deals and data centers in general, so the sign is partial, and s3-bull stays partial beside it."
   }
  ],
  "runs": [
@@ -1460,6 +1521,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-28",
    "summary": "Late run for Friday 25 December, when the market was closed. Close $141.83 on 24 December, with 21 to 24 December all matched on Yahoo Finance and stockanalysis.com; up 0.7% on the day and 13.0% since 20 November, above the strong bull line ($138.61). 28 December had not traded yet. 8 news items (2 from 16 December missed earlier), 0 signs resolved, 1 checkpoint added, FY28 consensus refreshed, 1 weekly lesson. The final text of the export bill was not read; its terms come from a draft seen by ABC. The 1 January date for the bill comes from a FinanceFeeds report citing Reuters, not from the CNBC page. Not confirmed: why shares rose on 23 December, any official Q4 results date, and claims on GPU rental prices, which conflict. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "Second run on 28 December, after the close. Close $141.85 on 28 December, matched on the Yahoo Finance quote page and stockanalysis.com history; flat on the day (up $0.02) and 13.0% above 20 November, above the strong bull line ($140.15). 5 news items (1 from 17 December missed earlier), 0 signs fully resolved, s3-bear moved to partial, 1 lesson. FY28 consensus checked and unchanged. Bond spreads and debt insurance costs come from secondary reports; the originals were not read. Not confirmed: any official Q4 results date, and a Business Insider report on a chip testing reshuffle that could not be opened. The claim that SpaceX gets larger rebates than other customers was left out because it belongs to the New York Times report already logged. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
   }
  ]
 };
