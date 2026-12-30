@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "prices": [
   [
    "2026-11-20",
@@ -111,6 +111,10 @@ window.NV_TRACK = {
   [
    "2026-12-28",
    141.85
+  ],
+  [
+   "2026-12-29",
+   140.11
   ]
  ],
  "signals": [
@@ -1314,6 +1318,76 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "The early loss was fully recovered by the close, so one session gives no read on the cases."
+  },
+  {
+   "date": "2026-12-08",
+   "title": "US indictment adds a third suspect and ties Megaspeed to a $2.5B server case",
+   "source": "KTVU / Fox, citing the Justice Department",
+   "url": "https://www.ktvu.com/news/chinese-missile-supplier-megaspeed-linked-2-5b-nvidia-server-smuggling-case",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "base",
+   "note": "NVIDIA is not among the defendants, but US prosecutors now directly link a former NVIDIA customer to chips reaching China."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "OpenAI has closed about $11B of a round of up to $20B",
+   "source": "Fortune",
+   "url": "https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "bear",
+   "note": "Investors are hesitating over the lab whose Ohio leases NVIDIA guarantees, though an unfilled round is not a distressed raise."
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Lenders ask OpenAI for shorter chip loans and full repayment at the end",
+   "source": "Fortune, citing the Financial Times",
+   "url": "https://fortune.com/2026/12/20/openai-lending-fundraising-private-capital-equity-issuance-anthropic-ipo/",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "bear",
+   "note": "Tighter terms fit the bear reading of s3, but no rate or spread was reported, so it does not settle the sign on wider spreads."
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Four Democratic senators urge the Justice Department to scrutinize the Hugging Face deal",
+   "source": "US Senate letter",
+   "url": "https://www.warren.senate.gov/wp-content/uploads/2026/12/2026.12.20-Letter-to-DOJ-re-NVIDIAs-Acquisition-of-Hugging-Face.pdf",
+   "topic": "legal",
+   "step": null,
+   "leans": "none",
+   "note": "It adds pressure on a deal of almost $13B, but the deal is small beside NVIDIA revenue and no case depends on it."
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Google expects its chip output to roughly match that of NVIDIA in 2027",
+   "source": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidias-grip-ai-market-loosens-170325560.html",
+   "topic": "competition",
+   "step": "s2",
+   "leans": "base",
+   "note": "It supports custom chips taking share, but it is a plan from two unnamed sources, not a measured share of AI servers."
+  },
+  {
+   "date": "2026-12-29",
+   "title": "TrendForce sees standard DRAM contract prices rising 3 to 8% next quarter",
+   "source": "TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
+   "topic": "supply",
+   "step": "s4",
+   "leans": "none",
+   "note": "Slower memory price rises would ease cost pressure on margins, but the release gives no price forecast for the HBM used in AI chips."
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Shares slip 1.2% to $140.11 as Micron leads chip stocks lower",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "The fall was shared across chip stocks and tied to no new company event, so it is noise for the cases."
   }
  ],
  "lessons": [
@@ -1525,6 +1599,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-28",
    "summary": "Second run on 28 December, after the close. Close $141.85 on 28 December, matched on the Yahoo Finance quote page and stockanalysis.com history; flat on the day (up $0.02) and 13.0% above 20 November, above the strong bull line ($140.15). 5 news items (1 from 17 December missed earlier), 0 signs fully resolved, s3-bear moved to partial, 1 lesson. FY28 consensus checked and unchanged. Bond spreads and debt insurance costs come from secondary reports; the originals were not read. Not confirmed: any official Q4 results date, and a Business Insider report on a chip testing reshuffle that could not be opened. The claim that SpaceX gets larger rebates than other customers was left out because it belongs to the New York Times report already logged. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
+  },
+  {
+   "date": "2026-12-29",
+   "summary": "Close $140.11 on 29 December, matched on the Yahoo Finance quote page and stockanalysis.com history; down 1.2% on the day and up 11.6% since 20 November, just below the strong bull line ($140.54). 7 news items (4 from 8 to 20 December missed earlier), 0 signs resolved, no checkpoints or actuals changed, no lessons added (nothing resolved, not a Friday). FY28 consensus checked and unchanged. The Google output plan does not resolve s2-base, because it is not a measured share of AI servers. The Financial Times report on OpenAI loan terms was read only through Fortune. Not confirmed: any official Q4 results date (Yahoo Finance shows 24 February 2027 as an estimate), and the direction of GPU rental prices, where two indexes disagree. Left out: a New York Times report of 29 December on Megaspeed and a report of an EU review of the Hugging Face deal, because the originals were not read. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
   }
  ]
 };
