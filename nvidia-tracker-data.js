@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "prices": [
   [
    "2026-11-20",
@@ -115,6 +115,10 @@ window.NV_TRACK = {
   [
    "2026-12-29",
    140.11
+  ],
+  [
+   "2026-12-30",
+   136.67
   ]
  ],
  "signals": [
@@ -422,15 +426,15 @@ window.NV_TRACK = {
    "metric": "FY28 consensus earnings a share",
    "expected": "$15.64 to $16.61 on 20 Nov",
    "actual": "$16.64 average of 57 analysts on Yahoo Finance, little changed from $16.68 30 days ago",
-   "date": "2026-12-28",
+   "date": "2026-12-30",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
    "id": "fy28rev",
    "metric": "FY28 consensus revenue",
    "expected": "$709B to $726B on 20 Nov; cases range $520B to $780B",
-   "actual": "$726.9B average of 59 analysts on Yahoo Finance",
-   "date": "2026-12-28",
+   "actual": "$727.1B average of 60 analysts on Yahoo Finance",
+   "date": "2026-12-30",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
@@ -1388,6 +1392,66 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "The fall was shared across chip stocks and tied to no new company event, so it is noise for the cases."
+  },
+  {
+   "date": "2026-12-28",
+   "title": "AWS stops applying negotiated discounts to new bookings of the latest NVIDIA chips",
+   "source": "The Next Web, citing The Register",
+   "url": "https://thenextweb.com/news/aws-discounts-new-ai-chip-bookings-capacity-blocks",
+   "topic": "supply",
+   "step": "s2",
+   "leans": "strong-bull",
+   "note": "Firmer pricing on the newest chips fits demand running ahead of supply, but it is one seller and older chip rental indexes still disagree."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Broadcom reportedly lends Oracle up to $15.7B to buy OpenAI custom chips",
+   "source": "Quartz, citing The Information",
+   "url": "https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026",
+   "topic": "competition",
+   "step": "s2",
+   "leans": "base",
+   "note": "A chip supplier is funding a rival to NVIDIA hardware at an NVIDIA customer; the loan is in both filings but neither names the other, and nothing had been drawn by 30 November."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Analysts expect the five biggest buyers to spend a combined $1.2T in 2027",
+   "source": "StockAnalysis, citing the Financial Times",
+   "url": "https://stockanalysis.com/news/big-tech-capex-2027-outspend-sp-500/",
+   "topic": "capex",
+   "step": "s2",
+   "leans": "bull",
+   "note": "It compares with outlooks of about $820B now, but these are analyst estimates and none of the five has given a 2027 figure, so no s2 sign moves."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Fed minutes say financing costs led firms to rethink some marginal AI projects",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "bear",
+   "note": "Only a couple of officials said so, and several expected projects already under way to sustain investment; almost all saw more rate rises ahead, which keeps funding costs high."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "New York Times says Trump did not act on a 2025 warning about Megaspeed",
+   "source": "The Next Web, citing The New York Times",
+   "url": "https://thenextweb.com/news/trump-nvidia-spy-warning-megaspeed-nyt",
+   "topic": "export",
+   "step": "s1",
+   "leans": "base",
+   "note": "It keeps the export matter in the news without a new legal step against NVIDIA; the account rests partly on unnamed people and Megaspeed denies wrongdoing."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Shares fall 2.5% to $136.67 in a third day of losses for US stocks",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "The S&P 500 fell 0.8% on rate worries and no new company filing was found, so it is weak evidence for any case."
   }
  ],
  "lessons": [
@@ -1603,6 +1667,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-29",
    "summary": "Close $140.11 on 29 December, matched on the Yahoo Finance quote page and stockanalysis.com history; down 1.2% on the day and up 11.6% since 20 November, just below the strong bull line ($140.54). 7 news items (4 from 8 to 20 December missed earlier), 0 signs resolved, no checkpoints or actuals changed, no lessons added (nothing resolved, not a Friday). FY28 consensus checked and unchanged. The Google output plan does not resolve s2-base, because it is not a measured share of AI servers. The Financial Times report on OpenAI loan terms was read only through Fortune. Not confirmed: any official Q4 results date (Yahoo Finance shows 24 February 2027 as an estimate), and the direction of GPU rental prices, where two indexes disagree. Left out: a New York Times report of 29 December on Megaspeed and a report of an EU review of the Hugging Face deal, because the originals were not read. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "Close $136.67 on 30 December, matched on the Yahoo Finance quote page and stockanalysis.com history; down 2.5% on the day and up 8.9% since 20 November, between the strong bull ($140.92) and bull ($131.50) lines. 6 news items (1 from 28 December), 0 signs resolved, no checkpoints changed, FY28 consensus refreshed (revenue $727.1B, earnings unchanged at $16.64), no lessons added (nothing resolved, not a Friday). The $1.2T for 2027 is an analyst estimate, so the 2027 guidance actual stays empty. The New York Times, Financial Times, The Information and The Register reports were read only through other outlets. Not confirmed: any official Q4 results date (Yahoo Finance shows 24 February 2027 as an estimate), and the direction of GPU rental prices, where two indexes disagree. Left out: a reply by Elon Musk on SpaceX chip discounts, because the page could not be opened. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
   }
  ]
 };
