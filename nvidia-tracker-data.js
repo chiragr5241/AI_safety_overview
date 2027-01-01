@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "prices": [
   [
    "2026-11-20",
@@ -119,6 +119,10 @@ window.NV_TRACK = {
   [
    "2026-12-30",
    136.67
+  ],
+  [
+   "2026-12-31",
+   134.85
   ]
  ],
  "signals": [
@@ -426,7 +430,7 @@ window.NV_TRACK = {
    "metric": "FY28 consensus earnings a share",
    "expected": "$15.64 to $16.61 on 20 Nov",
    "actual": "$16.64 average of 57 analysts on Yahoo Finance, little changed from $16.68 30 days ago",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
@@ -434,7 +438,7 @@ window.NV_TRACK = {
    "metric": "FY28 consensus revenue",
    "expected": "$709B to $726B on 20 Nov; cases range $520B to $780B",
    "actual": "$727.1B average of 60 analysts on Yahoo Finance",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis/"
   },
   {
@@ -1452,6 +1456,36 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "The S&P 500 fell 0.8% on rate worries and no new company filing was found, so it is weak evidence for any case."
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Some NVIDIA distributors report more cancelled orders, one industry executive tells Reuters",
+   "source": "24/7 Wall St. via Yahoo Finance, citing Reuters",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-still-down-25-133734587.html",
+   "topic": "other",
+   "step": "s4",
+   "leans": "bear",
+   "note": "Lost orders would matter with $390B of supply commitments to use, but this is one unnamed source with no order count or value, and Reuters says the near-term financial effect may be limited."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Modal CEO says three-year GPU rentals now need up to 40 or 50% upfront",
+   "source": "TIKR via Yahoo Finance, citing Bloomberg",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/renting-gpus-now-means-paying-213639122.html",
+   "topic": "financing",
+   "step": "s3",
+   "leans": "none",
+   "note": "The share was about 30% six months earlier; it can mean strong demand or neoclouds leaning on customers for cash, and it reflects the deals of one buyer."
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Shares fall 1.3% to $134.85 on the last trading day of 2026",
+   "source": "The Motley Fool",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/",
+   "topic": "other",
+   "step": null,
+   "leans": "none",
+   "note": "The S&P 500 fell 0.9% the same day and no new company event was found, so it is noise for the cases."
   }
  ],
  "lessons": [
@@ -1671,6 +1705,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-30",
    "summary": "Close $136.67 on 30 December, matched on the Yahoo Finance quote page and stockanalysis.com history; down 2.5% on the day and up 8.9% since 20 November, between the strong bull ($140.92) and bull ($131.50) lines. 6 news items (1 from 28 December), 0 signs resolved, no checkpoints changed, FY28 consensus refreshed (revenue $727.1B, earnings unchanged at $16.64), no lessons added (nothing resolved, not a Friday). The $1.2T for 2027 is an analyst estimate, so the 2027 guidance actual stays empty. The New York Times, Financial Times, The Information and The Register reports were read only through other outlets. Not confirmed: any official Q4 results date (Yahoo Finance shows 24 February 2027 as an estimate), and the direction of GPU rental prices, where two indexes disagree. Left out: a reply by Elon Musk on SpaceX chip discounts, because the page could not be opened. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
+  },
+  {
+   "date": "2026-12-31",
+   "summary": "Close $134.85 on 31 December, matched on the Yahoo Finance quote page and stockanalysis.com history; down 1.3% on the day and up 7.4% since 20 November, between the strong bull ($141.31) and bull ($131.65) lines. 3 news items (2 from 17 and 29 December missed earlier), 0 signs resolved, no checkpoints changed, no lessons added (nothing resolved, not a Friday). FY28 consensus checked and unchanged. The export bill is due to become law on 1 January, so its checkpoint stays upcoming. The report of cancelled orders rests on one unnamed executive, so no sign moves. Not confirmed: whether OpenAI closed the last $9B of its round by its year-end target (the article in The Information is paywalled), any official Q4 results date, and the direction of GPU rental prices. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
   }
  ]
 };
