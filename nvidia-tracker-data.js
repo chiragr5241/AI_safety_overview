@@ -10,7 +10,7 @@ window.NV_TRACK = {
   "date": "2026-11-20",
   "close": 125.53
  },
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "prices": [
   [
    "2026-11-20",
@@ -393,7 +393,7 @@ window.NV_TRACK = {
   },
   {
    "id": "export-act",
-   "due": "2027-01-01",
+   "due": "2027-01-02",
    "what": "Export Controls Modernization Act becomes law without a signature",
    "status": "upcoming",
    "result": null,
@@ -1486,6 +1486,36 @@ window.NV_TRACK = {
    "step": null,
    "leans": "none",
    "note": "The S&P 500 fell 0.9% the same day and no new company event was found, so it is noise for the cases."
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Chip export bill is hours from becoming law; China is weighing rare earth limits",
+   "source": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/news/us-chip-curbs-china-set-143115081.html",
+   "topic": "export",
+   "step": null,
+   "leans": "none",
+   "note": "The bill tightens chip tracking and sales to China, and a Chinese rare earth ban could hit chip supply, but no early sign covers export law and Beijing has named no step yet."
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Analyst consensus has FY29 revenue near $916B, about 26% above FY28",
+   "source": "TIKR via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/warning-nvidia-investors-not-single-225016184.html",
+   "topic": "estimates",
+   "step": "s5",
+   "leans": "strong-bull",
+   "note": "It is close to the $936B of the strong bull case and far above the $612B of the base case, but it is a forecast by analysts, not an outlook from NVIDIA, and it slipped from about $923B on 29 December."
+  },
+  {
+   "date": "2026-12-09",
+   "title": "10-Q shows a December 2025 grand jury subpoena on Megaspeed and eight shareholder lawsuits",
+   "source": "StockAnalysis",
+   "url": "https://stockanalysis.com/news/nvidia-10-q-grand-jury-subpoena-export-fines/",
+   "topic": "legal",
+   "step": "s1",
+   "leans": "severe-bear",
+   "note": "Logged late. The subpoena came from federal prosecutors, not the SEC, and was served before the cases were set, so the severe bear sign stays partial."
   }
  ],
  "lessons": [
@@ -1607,6 +1637,13 @@ window.NV_TRACK = {
    "verdict": "partly",
    "text": "The bear case expected AI builders to raise debt at wider spreads. Data center bonds now average 257 basis points over Treasurys against 195 in the first quarter, while CoreWeave priced its December loan tighter than it was marketed.",
    "why": "The studies were right that financing was a weak link, but the strain shows up as a higher price for money, not a closed market, and it varies by borrower. That makes the base and bear readings of s3 somewhat more likely than the bull one. The averages cover few deals and data centers in general, so the sign is partial, and s3-bull stays partial beside it."
+  },
+  {
+   "date": "2027-01-01",
+   "about": "week",
+   "verdict": "partly",
+   "text": "At $134.85 on 31 December the stock sits between the strong bull ($141.31) and bull ($131.65) lines, above base ($125.25), bear ($120.86) and severe bear ($116.60). It fell 4.9% in the week and is up 7.4% since 20 November. One sign moved: s3-bear to partial on 28 December.",
+   "why": "The cases were right that financing would be a weak spot: data center bond spreads are wider, and OpenAI lenders want tougher terms. They were right that the probes would drag on. They were wrong to give export law no early sign, since it has driven much of the news. Expected FY28 earnings have barely moved, so the fall looks like confidence and a weak market rather than lower forecasts. Four sessions in a holiday week are noise. No case is favoured until the 2027 budgets and Q4 results arrive."
   }
  ],
  "runs": [
@@ -1709,6 +1746,10 @@ window.NV_TRACK = {
   {
    "date": "2026-12-31",
    "summary": "Close $134.85 on 31 December, matched on the Yahoo Finance quote page and stockanalysis.com history; down 1.3% on the day and up 7.4% since 20 November, between the strong bull ($141.31) and bull ($131.65) lines. 3 news items (2 from 17 and 29 December missed earlier), 0 signs resolved, no checkpoints changed, no lessons added (nothing resolved, not a Friday). FY28 consensus checked and unchanged. The export bill is due to become law on 1 January, so its checkpoint stays upcoming. The report of cancelled orders rests on one unnamed executive, so no sign moves. Not confirmed: whether OpenAI closed the last $9B of its round by its year-end target (the article in The Information is paywalled), any official Q4 results date, and the direction of GPU rental prices. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
+  },
+  {
+   "date": "2027-01-01",
+   "summary": "US market closed for New Year's Day, so no price was added; the last close is $134.85 on 31 December, shown on both Yahoo Finance and Investing.com, up 7.4% since 20 November. 3 news items (1 from 9 December missed earlier), 0 signs resolved, 1 lesson (weekly). FY28 consensus checked and unchanged. The export bill was not yet law at the time of this run: a statement from Senator Warren puts it at 12:00 a.m. Eastern on 2 January, so its checkpoint stays upcoming with that date. The grand jury subpoena was read through StockAnalysis, not in the 10-Q itself. Not confirmed: whether OpenAI closed the rest of its $20B round by year end, any official Q4 results date, and the direction of GPU rental prices. The pull was replaced by a fetch because reports.html has unrelated owner changes; local main was already current."
   }
  ]
 };
